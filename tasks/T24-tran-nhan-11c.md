@@ -53,9 +53,26 @@ main limit is label inconsistency on five class pairs, not the encoder. Caveats:
 |---|---|---|---|---|
 | T24.1 | Measure the ceiling, per-class F1, top confusions, A6 | done | Claude | this sheet |
 | T24.2 | Choose a model-side next step (author, 2026-11-26: **no relabelling, no data change** — only algorithm, training method, architecture) | done: test on Dense first, then RNN | author | — |
-| T24.3 | CafeBERT Dense `category`, chunked, 5 seeds, on rental 29: `base` (T23 config rerun on the same machine), `soft` (`--soft-labels`), `sce`, `gce` (paper defaults, not tuned). Rule fixed before reading: a variant counts only if it beats `base` by ≥ 0.01 mean dev macro-F1 over 5 seeds | doing | Claude | `scripts/vast_run_t24.sh`; run_ids `dl-cat-cafebert-dense-sal17chunk-t24{base,soft,sce,gce}-s{42..46}` |
-| T24.4 | Post-hoc logit adjustment, τ = 1 fixed, on `t24base` dev probabilities | todo | Claude | T24.3 |
-| T24.5 | Winners of T24.3–T24.4 on one RNN run each | todo | Claude | T24.3 |
+| T24.3 | CafeBERT Dense `category`, chunked, 5 seeds, on rental 29: `base` (T23 config rerun on the same machine), `soft` (`--soft-labels`), `sce`, `gce` (paper defaults, not tuned). Rule fixed before reading: a variant counts only if it beats `base` by ≥ 0.01 mean dev macro-F1 over 5 seeds | done — no variant passes | Claude | `scripts/vast_run_t24.sh`; run_ids `dl-cat-cafebert-dense-sal17chunk-t24{base,soft,sce,gce}-s{42..46}` |
+| T24.4 | Post-hoc logit adjustment, τ = 1 fixed, on `t24base` dev probabilities | done — fails | Claude | T24.3 |
+| T24.5 | Winners of T24.3–T24.4 on one RNN run each | dropped (no winner) | Claude | T24.3 |
+
+## T24.3–T24.4 results (dev, 2,422 rows, CafeBERT Dense chunked, 5 seeds, rental 29, `cpu`)
+
+| Variant | macro-F1 mean ± sd | Δ vs base (paired) | Seeds better |
+|---|---|---|---|
+| base (T23 config) | 0.6296 ± 0.0023 | — | — |
+| soft (`--soft-labels`) | 0.6300 ± 0.0029 | +0.0004 ± 0.0017 | 4/5 |
+| sce | 0.6233 ± 0.0044 | −0.0062 ± 0.0046 | 1/5 |
+| gce | 0.6226 ± 0.0059 | −0.0069 ± 0.0070 | 1/5 |
+| base + logit adjustment τ = 1 | 0.4532 ± 0.0015 | −0.1764 ± 0.0013 | 0/5 |
+
+`base` on rental 29 equals the desktop runs seed by seed (seed 42: 0.6304 on both; mean 0.6296 on both), so Dense on `cpu` is machine-independent here.
+No variant reaches the +0.01 rule. Soft targets are neutral. SCE and GCE lose macro-F1 but raise accuracy
+(gce micro-F1 0.669–0.673 vs base 0.659–0.667): they favour large classes, the under-fitting risk on small
+classes noted by the research. Logit adjustment collapses because the model is already trained with
+class weights: the prior is corrected twice.
+Source: `artifacts/dl-cat-cafebert-dense-sal17chunk-t24*-s4{2..6}/metrics.json`, `predictions_dev.parquet`; rows `*-t24*` in `docs/04-results.md`.
 
 ## Log
 
@@ -64,3 +81,4 @@ main limit is label inconsistency on five class pairs, not the encoder. Caveats:
 | 2026-11-26 | Claude | T24.1 measured; RNN `category` artifacts pulled to the Mac (PhoBERT, CafeBERT from the desktop; BamiBERT from rental 29) |
 | 2026-11-26 | Author | Rule: labels and data stay as they are; improvements come only from algorithm, method and model structure |
 | 2026-11-26 | Claude | Ensemble of existing RNN `category` runs on dev (probability average): PhoBERT+BamiBERT 0.6515, all three 0.6469, best single 0.6406 — chosen on dev, so optimistic. Deep-research weaknesses noted: soft targets mainly help calibration; GCE/SCE can underfit; logit adjustment targets balanced error, not macro-F1, and double-counts the prior with class weights; dev selection is optimistic. Code: `--soft-labels`, `--loss sce|gce` (`tests/test_t24_noisy.py`). T24.3 started on rental 29 |
+| 2026-11-26 | Claude | T24.3–T24.4 done on rental 29 (10:10–10:56 UTC): no variant passes; T24.5 dropped. 20 rows appended to `04-results.md`, workbook regenerated |
