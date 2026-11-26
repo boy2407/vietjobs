@@ -225,6 +225,10 @@ Sheet: **[tasks/T22-cot-moi-loc-xung-dot.md](tasks/T22-cot-moi-loc-xung-dot.md)*
 
 Sheets: **[tasks/T23-split-sal17.md](tasks/T23-split-sal17.md)** (the split, done) and **[tasks/T23-train-lai.md](tasks/T23-train-lai.md)** (90 runs: Dense, MTL Dense × 5 encoders × 5 seeds; RNN, MTL RNN × 5 encoders × 1 seed; one shared hyper-parameter set; every model scored on `test` and ext37k; one vast rental ≤ 15 USD; rows T23.0–T23.11b). Status kept there. Created 2026-11-24 (grilling session). Split exception: AGENTS.md Rule 5 item 7.
 
+### T24 — label-noise ceiling on `splits-sal17-11c`
+
+Sheet: **[tasks/T24-tran-nhan-11c.md](tasks/T24-tran-nhan-11c.md)**. Working ceiling ≈ 0.81 dev macro-F1 (train oracle on the 3 base columns); RNN errors concentrate on the same five class pairs that carry conflicting labels in `train`. Next step (T24.2) is the author's choice. Created 2026-11-26.
+
 ## 3. Rules that bind every task
 
 1. `SPLIT_SEED = 20260826` and the split fractions never change.
@@ -334,3 +338,4 @@ Sheets: **[tasks/T23-split-sal17.md](tasks/T23-split-sal17.md)** (the split, don
 | 2026-10-17 | Claude | Ran T2.6–T2.8 (main session, author's "thực hiện toàn bộ"). T2.6: cause found in `group_stratified_split` (largest groups first → `train`), numbers in the T2.6 row. T2.7: top-1-in-set computed post-hoc from `predictions_dev.parquet`. T2.8: `--soft-target` + `group_soft_targets` in `train_dl.py`, 3 runs `dl-cat-soft-cpu-s43..45` (`.venv-dl`, cpu, PhoBERT Dense h=256, eval=dev) — no improvement. `export_runs.py` regenerated. docs/00, 01, 06, 08, bao-cao ch.3 §3.5.2 and ch.4 §4.3.1 updated; detail in `tasks/user-stories/`. `pytest -q` 198 passed, 2 skipped. |
 | 2026-11-23 | Claude | Opened T22 (sheet `tasks/T22-cot-moi-loc-xung-dot.md`) after the author approved the R0–R4 plan: disclosed-only train/dev, train-only conflict filter, extra columns, oversampling. Nothing run yet |
 | 2026-11-24 | Claude | Split T23 retraining into rows T23.0–T23.11b (`tasks/T23-train-lai.md`) at the author's request (tach-task): Dense structures 5 seeds, RNN structures 1 seed, one shared hyper-parameter set so structures compare, every trained model scored on `test` and ext37k. Code first, cheap cpu Dense before the GPU token-cache stage, with a 15 USD cost check before T23.7 |
+| 2026-11-26 | Claude | Opened T24 (`tasks/T24-tran-nhan-11c.md`): label-noise ceiling ≈ 0.81 on `splits-sal17-11c` train, five class pairs behind most RNN errors on dev; next step left to the author |

@@ -17,3 +17,4 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T22 | Salary-disclosed train, conflict filter, extra columns, oversampling — CafeBERT Dense R0–R4 ([sheet](T22-cot-moi-loc-xung-dot.md)) | doing | Claude (main session) | 2026-11-23 |
 | T23 | Split `splits-sal17`: tin có lương, bỏ trùng 17 cột khác nhãn, chia lại 8:2→9:1 ([sheet](T23-split-sal17.md)) | doing | Claude (main session) | 2026-11-24 |
 | T23-train | Retrain 6 structures × 5 encoders on `splits-sal17-11c` (90 runs, Dense 5 seeds, shared hyper-parameters, test + ext37k), one vast rental ≤ 15 USD ([sheet](T23-train-lai.md)) | todo (author rents rental 28) | Claude (main session) | 2026-11-24 |
+| T24 | Label-noise ceiling and error sources on `splits-sal17-11c` (ceiling ≈ 0.81, five class pairs) ([sheet](T24-tran-nhan-11c.md)) | doing (T24.2: author decides) | Claude (main session) | 2026-11-26 |
