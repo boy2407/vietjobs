@@ -157,6 +157,19 @@ def conflict_free(df: pd.DataFrame) -> np.ndarray:
     return (n_labels <= 1).to_numpy()
 
 
+def group_soft_targets(df: pd.DataFrame, y_ids: np.ndarray, n_classes: int) -> np.ndarray:
+    """T24 — mục tiêu mềm ``[n, n_classes]``: phân bố nhãn của nhóm cùng ba cột đầu vào.
+
+    Nhãn gốc không đổi; chỉ mục tiêu của loss đổi. Tin đứng một mình hoặc nhóm một
+    nhãn cho đúng one-hot cũ. Chỉ gọi trên ``train`` — đếm cả ``dev`` là rò nhãn.
+    """
+    key = df.groupby(list(INPUT_FIELDS), dropna=False).ngroup().to_numpy()
+    counts = np.zeros((key.max() + 1, n_classes), dtype=np.float32)
+    np.add.at(counts, (key, y_ids), 1.0)
+    soft = counts[key]
+    return soft / soft.sum(axis=1, keepdims=True)
+
+
 def oversample(y: np.ndarray, n_min: int, seed: int) -> np.ndarray:
     """Chỉ số dòng sau khi lặp tin của lớp có ít hơn ``n_min`` dòng lên đúng ``n_min``.
 

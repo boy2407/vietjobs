@@ -72,6 +72,34 @@ class AsymHuberLoss(nn.Module):
 from .heads import BiGruLstmCnn, DenseHead, ResidualDenseHead, class_weights
 
 
+class NoisyLabelLoss(nn.Module):
+    """T24 — hai loss chống nhiễu nhãn, nhận mục tiêu cứng (chỉ số) hoặc mềm (phân bố).
+
+    ``sce``: α·CE + β·RCE, RCE = −Σ p·log(q) với log 0 thay bằng ``A = −4``
+    (Wang et al., ICCV 2019). ``gce``: (1 − Σ q·p^q_exp)/q_exp (Zhang & Sabuncu, 2018).
+    Trọng số lớp ``w`` nhân theo phân bố mục tiêu, giống ``CrossEntropyLoss(weight=)``.
+    Tham số để mặc định của bài báo — không chỉnh trên ``dev``.
+    """
+
+    def __init__(self, kind: str, n_classes: int, weight=None, alpha: float = 0.1,
+                 beta: float = 1.0, q: float = 0.7):
+        super().__init__()
+        self.kind, self.n, self.alpha, self.beta, self.q = kind, n_classes, alpha, beta, q
+        self.register_buffer("w", weight if weight is not None else torch.ones(n_classes))
+
+    def forward(self, logits, target):
+        t = target if target.dim() == 2 else nn.functional.one_hot(target, self.n).float()
+        sw = (t * self.w).sum(1)                      # trọng số mỗi dòng
+        p = torch.softmax(logits, 1)
+        if self.kind == "gce":
+            pt = (t * p.clamp_min(1e-7)).sum(1)
+            return (sw * (1 - pt ** self.q) / self.q).sum() / sw.sum()
+        ce = -(t * self.w * torch.log_softmax(logits, 1)).sum(1)
+        log_t = torch.where(t > 0, torch.log(t.clamp_min(1e-12)), torch.full_like(t, -4.0))
+        rce = -(p * log_t).sum(1)
+        return (self.alpha * ce.sum() + self.beta * (sw * rce).sum()) / sw.sum()
+
+
 def _git(*args: str) -> str:
     try:
         return subprocess.check_output(["git", *args], cwd=C.ROOT,
@@ -307,7 +335,10 @@ def build_parser() -> argparse.ArgumentParser:
                          "1/sqrt(N_c), hoặc effective number (1-b)/(1-b^N_c)")
     ap.add_argument("--cw-beta", type=float, default=0.9999,
                     help="beta của effective number; chỉ dùng với --cw-mode effective")
-    ap.add_argument("--loss", default="ce", choices=["ce", "focal", "quantile", "ahuber"],
+    ap.add_argument("--soft-labels", action="store_true",
+                    help="T24: mục tiêu = phân bố nhãn của nhóm cùng ba cột trên train")
+    ap.add_argument("--loss", default="ce",
+                    choices=["ce", "focal", "quantile", "ahuber", "sce", "gce"],
                     help="phân lớp (ce, focal) hoặc hồi quy lương (quantile, ahuber)")
     ap.add_argument("--focal-gamma", type=float, default=2.0,
                     help="gamma của focal loss; gamma=0 trùng CrossEntropyLoss")
@@ -366,6 +397,10 @@ def run(args: argparse.Namespace) -> dict:
     concat = (args.concat_encoder, args.concat_max_len) if args.concat_encoder else None
     if args.label_smoothing and (args.loss != "ce" or args.task == C.TASK_SALARY):
         raise SystemExit("--label-smoothing chỉ dùng với --loss ce của bài phân lớp")
+    if (args.soft_labels or args.loss in ("sce", "gce")) and args.task != C.TASK_CATEGORY:
+        raise SystemExit("--soft-labels / --loss sce|gce chỉ dùng cho bài category")
+    if args.soft_labels and args.loss == "focal":
+        raise SystemExit("--soft-labels không đi cùng --loss focal")
     if args.loss == "focal" and args.task == C.TASK_SALARY:
         raise SystemExit("--loss focal chỉ dùng cho phân lớp, salary đã dùng Huber")
     if args.loss in ("quantile", "ahuber") and args.task != C.TASK_SALARY:
@@ -405,6 +440,8 @@ def run(args: argparse.Namespace) -> dict:
         labels = sorted(set(ytr.tolist()))
         to_id = {lab: i for i, lab in enumerate(labels)}
         ytr_t = torch.tensor([to_id[v] for v in ytr], dtype=torch.long)
+        if args.soft_labels:
+            ytr_t = torch.from_numpy(XF.group_soft_targets(tr_df, ytr_t.numpy(), len(labels)))
         yev_ids = np.array([to_id.get(v, -1) for v in yev])
         out_dim = len(labels)
     else:
@@ -480,11 +517,14 @@ def run(args: argparse.Namespace) -> dict:
     else:
         w = None
         if args.class_weight:
-            counts = np.bincount(ytr_t.numpy(), minlength=out_dim).astype(np.float32)
+            counts = (ytr_t.numpy().sum(0) if ytr_t.dim() == 2
+                      else np.bincount(ytr_t.numpy(), minlength=out_dim)).astype(np.float32)
             w = torch.tensor(class_weights(counts, args.cw_mode, args.cw_beta)).to(device)
         if args.loss == "focal":
             loss_fn = FocalLoss(gamma=args.focal_gamma, alpha=w, task_type="multi-class",
                                 num_classes=out_dim)
+        elif args.loss in ("sce", "gce"):
+            loss_fn = NoisyLabelLoss(args.loss, out_dim, w).to(device)
         else:
             loss_fn = nn.CrossEntropyLoss(weight=w, label_smoothing=args.label_smoothing)
 
@@ -649,12 +689,15 @@ def run(args: argparse.Namespace) -> dict:
                 encoding="utf-8")
         with path.open("a", encoding="utf-8") as fh:
             loss_tag = (f",focal(g={args.focal_gamma:g})" if args.loss == "focal"
+                        else ",sce(a=0.1,b=1,A=-4)" if args.loss == "sce"
+                        else ",gce(q=0.7)" if args.loss == "gce"
                         else f",{args.loss}(tau={args.tau:g})" if args.loss in ("quantile", "ahuber")
                         else f",b={args.beta_sal:g}" if (is_reg and args.beta_sal != 1.0)
                         else "")
             cw_tag = ("" if not args.class_weight else ",cw" if args.cw_mode == "inverse"
                       else f",cw({args.cw_mode}" + (f",b={args.cw_beta:g}" if args.cw_mode == "effective" else "") + ")")
-            ls_tag = f",ls={args.label_smoothing:g}" if args.label_smoothing else ""
+            ls_tag = (f",ls={args.label_smoothing:g}" if args.label_smoothing else "") + (
+                ",soft(group3)" if args.soft_labels else "")
             enc_tag = (args.encoder + (f"+{args.concat_encoder}" if concat else "")
                        + (f"[last{args.layers}]" if args.layers > 1 else ""))
             base = (f"{enc_tag}-frozen+bigru-lstm-cnn(h={args.hidden},c={args.conv_channels},{args.branches}"
