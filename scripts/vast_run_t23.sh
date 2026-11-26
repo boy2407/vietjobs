@@ -7,7 +7,7 @@
 #
 # pooled: encode cache pooled last4 họ masked (train + dev), 5 encoder (T23.2).
 # dense : Dense cat, Dense sal, MTL Dense × seed 42–46, cpu (T23.3–T23.5).
-# rnn   : mỗi encoder encode cache token → RNN cat, RNN sal, MTL RNN seed 42, cuda → xoá cache token
+# rnn   : mỗi encoder encode cache token chia đoạn → RNN cat, RNN sal, MTL RNN seed 42, cuda → xoá cache token
 #         (T23.7–T23.10).
 # Chạy lại cùng lệnh là chạy tiếp: run đã có metrics.json bị bỏ qua; MTL RNN dùng --resume.
 # Không đọc test: chấm test + ext37k là bước riêng, tác giả gõ lệnh (Rule 5).
@@ -63,23 +63,23 @@ stage_dense() {
   done
 }
 
-stage_rnn() { # encoder
-  local e=$1 L=$(len $1)
-  say "ENCODE token last4 masked $e ($(df -h artifacts | tail -1 | awk '{print $4}') trong)"
+stage_rnn() { # encoder — chia đoạn như desktop (tác giả, 2026-11-25): các đoạn nối thành một dãy
+  local e=$1 L=$(len $1) R=sal17chunk-s42
+  say "ENCODE token last4 masked chunked $e ($(df -h artifacts | tail -1 | awk '{print $4}') trong)"
   $PY -m vietjobs.dl.encode --task salary --splits train dev --encoder $e --max-len $L \
-    --batch $(bs $e) --last4 --pooling none --device cuda 2>&1 | tee logs/t23-encode-tok-$e.txt
-  train dl-cat-$e-rnn-sal17-s42 train_dl --task category --encoder $e --max-len $L --head rnn \
+    --batch $(bs $e) --last4 --pooling none --chunked --device cuda 2>&1 | tee logs/t23-encode-tok-$e.txt
+  train dl-cat-$e-rnn-$R train_dl --task category --encoder $e --max-len $L --head rnn --chunked \
     $COMMON $CAT $RNN --device cuda --seed 42
-  train dl-sal-$e-rnn-sal17-s42 train_dl --task salary --encoder $e --max-len $L --head rnn \
+  train dl-sal-$e-rnn-$R train_dl --task salary --encoder $e --max-len $L --head rnn --chunked \
     $COMMON $SAL $RNN --device cuda --seed 42
-  say "TRAIN dl-mtl-$e-rnn-sal17-s42"
-  done_ dl-mtl-$e-rnn-sal17-s42 || $PY -m vietjobs.dl.train_mtl --encoder $e --max-len $L --head rnn \
-    $COMMON $MTL $RNN --device cuda --seed 42 --run-id dl-mtl-$e-rnn-sal17-s42 --resume 2>&1 \
-    | tee -a logs/dl-mtl-$e-rnn-sal17-s42.txt | grep -aE "^\[dl-|Error|Traceback" || true
-  [ -f artifacts/dl-mtl-$e-rnn-sal17-s42/metrics.json ] || { say "LOI MTL RNN $e"; exit 1; }
-  # Cache token chỉ là trung gian (encode lại được từ splits); ext37k token cache (T23.11b) là bước sau.
-  # Encoder chạy lần lượt nên chỉ cache token của encoder này còn trên đĩa (PhoBERT không có tiền tố tên).
-  find artifacts/embeddings -name "*masked-len${L}-last4-tok*.npy" -delete
+  say "TRAIN dl-mtl-$e-rnn-$R"
+  done_ dl-mtl-$e-rnn-$R || $PY -m vietjobs.dl.train_mtl --encoder $e --max-len $L --head rnn --chunked \
+    $COMMON $MTL $RNN --device cuda --seed 42 --run-id dl-mtl-$e-rnn-$R --resume 2>&1 \
+    | tee -a logs/dl-mtl-$e-rnn-$R.txt | grep -aE "^\[dl-|Error|Traceback" || true
+  [ -f artifacts/dl-mtl-$e-rnn-$R/metrics.json ] || { say "LOI MTL RNN $e"; exit 1; }
+  # Chỉ xoá cache token chia đoạn của encoder này; cache pooled "-chunk.npy" giữ lại.
+  find artifacts/embeddings -name "*masked-len${L}-last4-chunk-tok.f16.npy" -delete
+  find artifacts/embeddings -name "*masked-len${L}-last4-chunk-off.npy" -delete
   say "XONG RNN $e"
 }
 
