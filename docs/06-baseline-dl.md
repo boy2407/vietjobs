@@ -544,7 +544,7 @@ Ba run còn lại cùng cấu hình `-v2` (một seed, `cuda`). XLM-R chạy l�
 
 > **Nguồn số liệu:** `artifacts/dl-mtl-{pho,caf,vis,xlm,bam}-dense-last4-cw-s42{,-v2}/{metrics.json,metrics_test.json,external_37k/metrics.json}`; `artifacts/dl-sal-{pho,cafe,visobert,xlmr,bamibert}-dense-last4-b01-cw-s{42..46}-v2/` (cùng ba file); `artifacts/dl-mtl-{pho,caf,vis}-rnn-b01-cw-s42/`, `artifacts/dl-mtl-{caf,pho,xlm,vis,bam}-rnn-b01-cw-s42-v2/` (`metrics.json`, `metrics_test.json`, `external_37k/metrics.json`); các dòng `*-v2` trong [04-results.md](04-results.md); `logs/vast-dot20/` (log huấn luyện và chấm).
 
-### 5.10 T23 — sáu cấu trúc trên lược đồ chia v3 `splits-sal17-11c`, phần Dense (2026-11-25)
+### 5.10 T23 — sáu cấu trúc trên lược đồ chia v3 `splits-sal17-11c` (2026-11-25, RNN 2026-11-26)
 
 **Dữ liệu khác hẳn các mục trên.** Lược đồ v3 (AGENTS.md Rule 5 mục 7) chỉ giữ tin có công bố lương, loại xung đột nhãn trên 17 cột trước khi chia, rồi chia 8:2 → 9:1 với seed 20260826: train 21.801 / dev 2.422 / test 6.056. Văn bản là 3 cột `*_masked` gốc, với 8 trường thêm nối vào `requirements_masked`. Cả hai bài đọc họ `masked` (`category` qua `--family masked`). Không so được số ở mục này với bất kỳ mục nào ở trên, vì `dev` và `test` đều khác.
 
@@ -584,7 +584,18 @@ Ba run còn lại cùng cấu hình `-v2` (một seed, `cuda`). XLM-R chạy l�
 
 **Đọc kết quả.** Encoder càng bị cắt nhiều thì càng được lợi. PhoBERT, mất 21,4 % token khi cắt bỏ, được lợi rõ nhất ở bài lương: MAE giảm khoảng 0,06 triệu và R² log tăng khoảng 0,02 ở cả 5 seed, cả Dense lẫn MTL. Ở bài ngành, PhoBERT chỉ tăng +0,002, nằm trong nhiễu. CafeBERT (mất 5,2 % token) tăng F1-macro Dense +0,0064 ở cả 5 seed, khoảng 2 lần độ lệch chuẩn của hiệu số, và giảm MAE MTL ở cả 5 seed. XLM-R chỉ đổi rõ ở MTL lương. ViSoBERT không đổi rõ. BamiBERT gần như không đổi, đúng với việc chỉ 0,24 % số tin của nó dài hơn 1024 token. Sau khi cắt đoạn, CafeBERT dẫn đầu bài ngành (0,6296) và PhoBERT dẫn đầu bài lương (MAE 4,087 Dense, 4,053 MTL), nhưng khoảng cách lương giữa PhoBERT và CafeBERT (0,016 Dense, 0,010 MTL) nhỏ hơn độ lệch chuẩn giữa seed.
 
+**Phần RNN (T23.7–T23.10, cắt đoạn).** Đầu RNN BiGRU-LSTM-CNN (`--hidden 100 --conv-channels 50`) đọc vector từng token `last4` thay cho vector gộp. Mọi đoạn của một tin được nối thành một dãy, không có trần độ dài. Cache lưu token thật, không đệm, và batch được đệm theo tin dài nhất trong batch. Cấu hình còn lại giống phần Dense; seed 42, `cuda`. PhoBERT và CafeBERT chạy trên desktop (RTX 5060 8 GB, torch 2.11.0+cu128); BamiBERT chạy trên vast đợt 29 (RTX 5060 Ti 16 GB, torch 2.14.1+cu132). Mức lệch giữa hai máy chưa đo. Kết quả trên `dev` (2.422 tin), một seed:
+
+| Encoder | RNN ngành F1-macro | RNN lương MAE (triệu) | RMSE (triệu) | R² log | MTL RNN F1-macro | MTL MAE | MTL R² log |
+|---|---|---|---|---|---|---|---|
+| PhoBERT | 0,6330 (best 15/27) | **3,540** (75/80) | 7,520 | 0,652 | **0,6399** | 3,72 | 0,618 |
+| CafeBERT | **0,6406** (19/31) | ⛔ | ⛔ | ⛔ | ⛔ | ⛔ | ⛔ |
+| BamiBERT | 0,6402 (24/36) | 3,553 (51/63) | **7,242** | **0,653** | 0,6298 | **3,70** | **0,629** |
+
+**Đọc kết quả.** RNN hơn Dense cắt đoạn ở mọi ô đã đo. Bài lương tăng nhiều nhất: MAE giảm khoảng 0,55 triệu và R² log tăng khoảng 0,09 so với trung bình 5 seed Dense, ở cả PhoBERT và BamiBERT. Bài ngành tăng +0,013 (PhoBERT), +0,011 (CafeBERT), +0,026 (BamiBERT). Ba encoder RNN ngành nằm trong khoảng 0,633–0,641; với một seed và `dev` 2.422 tin, khoảng cách này chưa đủ để xếp hạng. Lần chạy RNN lương CafeBERT đầu tiên dừng ở epoch 53 khi máy desktop khởi động lại (tốt nhất epoch 52, MAE 3,568), không để lại `best.pt`; nó đang được chạy lại từ đầu.
+
+> ⛔ **CHƯA CÓ SỐ LIỆU** (T23.8–T23.10): RNN lương và MTL RNN của CafeBERT; cả ba cấu trúc RNN của XLM-R và ViSoBERT.
 > ⛔ **CHƯA CÓ SỐ LIỆU** (T23.6, T23.6b): `test` và `ext37k` của 150 run Dense (cắt bỏ và cắt đoạn).
 > ⛔ **CHƯA CÓ SỐ LIỆU** (T23): mốc không mô hình trên `splits-sal17-11c`.
 
-> **Nguồn số liệu:** `artifacts/dl-{cat,sal,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-dense-sal17{,chunk}-s{42..46}/metrics.json` và `env.json`; các dòng `*-dense-sal17-*` và `*-dense-sal17chunk-*` trong [04-results.md](04-results.md); cổng vector trùng: `logs/t23-chunk-gate.txt` (đầu ra của `logs/chunk_gate.py`, desktop, 2026-11-25); phần bị cắt: `artifacts/embeddings/splits-sal17-11c/*-train-masked-len*-last4.json` (`truncated_frac`) và `logs/t23-truncation.txt` (đầu ra của `logs/measure_trunc.py`, train và dev, máy desktop, 2026-11-25).
+> **Nguồn số liệu:** `artifacts/dl-{cat,sal,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-dense-sal17{,chunk}-s{42..46}/metrics.json` và `env.json`; `artifacts/dl-{cat,sal,mtl}-{phobert,cafebert,bamibert}-rnn-sal17chunk-s42/metrics.json` (những run đã có); các dòng `*-dense-sal17-*`, `*-dense-sal17chunk-*` và `*-rnn-sal17chunk-*` trong [04-results.md](04-results.md); run chết: `logs/desktop/dl-sal-cafebert-rnn-sal17chunk-s42-chet-0445.txt`; cổng vector trùng: `logs/t23-chunk-gate.txt` (đầu ra của `logs/chunk_gate.py`, desktop, 2026-11-25); phần bị cắt: `artifacts/embeddings/splits-sal17-11c/*-train-masked-len*-last4.json` (`truncated_frac`) và `logs/t23-truncation.txt` (đầu ra của `logs/measure_trunc.py`, train và dev, máy desktop, 2026-11-25).
