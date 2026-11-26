@@ -35,6 +35,7 @@ scikit-learn 1.9.1, transformers 4.46.3.
 | 2 | venv: torch của image + numpy, pandas, scikit-learn, transformers 4.46.3, pyarrow, sentencepiece, protobuf, scipy; ghi phiên bản vào đây | xong |
 | 3 | Đẩy `src/`, `scripts/`, `data/processed/manifest.json`, `splits-sal17-11c/{train,dev,manifest}`, `docs/04-results.md` | xong |
 | 4 | `tmux new -s t23` → `bash scripts/vast_run_t23.sh rnn:bamibert` | đang chạy |
+| 4b | `tmux new -s t23b` → chờ `t23` xong → `bash scripts/vast_run_t23.sh rnn:xlmr rnn:visobert` (tác giả, 2026-11-26: chạy song song với desktop) | xếp hàng 09:28 UTC |
 | 5 | Kéo `artifacts/dl-*-bamibert-rnn-sal17chunk-s42` + `logs/` về Mac (tar qua ssh), kiểm `best.pt` | chưa |
 | 6 | Checklist `vast/README.md` → destroy | chưa |
 
@@ -42,6 +43,6 @@ scikit-learn 1.9.1, transformers 4.46.3.
 
 | Run | Kết quả dev | Epoch tốt nhất | Thời gian |
 |---|---|---|---|
-| dl-cat-bamibert-rnn-sal17chunk-s42 | | | |
-| dl-sal-bamibert-rnn-sal17chunk-s42 | | | |
+| dl-cat-bamibert-rnn-sal17chunk-s42 | macroF1 0.6402 | 24/36 | 02:48–04:33 |
+| dl-sal-bamibert-rnn-sal17chunk-s42 | MAE 3.55tr, RMSE 7.24, R2log 0.653 | 51/63 | 04:33–07:35 |
 | dl-mtl-bamibert-rnn-sal17chunk-s42 | | | |
