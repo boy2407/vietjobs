@@ -52,10 +52,11 @@ main limit is label inconsistency on five class pairs, not the encoder. Caveats:
 | ID | What | Status | Owner | Evidence |
 |---|---|---|---|---|
 | T24.1 | Measure the ceiling, per-class F1, top confusions, A6 | done | Claude | this sheet |
-| T24.2 | Choose the next step: relabel conflicting groups (train/dev), merge or redefine the five pairs, or fine-tune an encoder — changes the data, so later rows do not compare with T23 | todo | author | — |
+| T24.2 | Choose a model-side next step (author, 2026-11-26: **no relabelling, no data change** — only algorithm, training method, architecture) | todo | author | — |
 
 ## Log
 
 | Date | Who | What |
 |---|---|---|
 | 2026-11-26 | Claude | T24.1 measured; RNN `category` artifacts pulled to the Mac (PhoBERT, CafeBERT from the desktop; BamiBERT from rental 29) |
+| 2026-11-26 | Author | Rule: labels and data stay as they are; improvements come only from algorithm, method and model structure |
