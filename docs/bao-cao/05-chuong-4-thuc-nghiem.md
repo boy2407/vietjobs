@@ -482,6 +482,33 @@ Chỉ CafeBERT Dense tăng ở cả 5 seed, khoảng 2 lần độ lệch chuẩ
 
 > **Nguồn số liệu:** `artifacts/dl-{cat,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-dense-sal17{,chunk}-s{42..46}/metrics.json`, `env.json`; các dòng `*-dense-sal17-*` và `*-dense-sal17chunk-*` trong [04-results.md](../04-results.md); cổng vector trùng: `logs/t23-chunk-gate.txt`; Bảng 4.21: `artifacts/embeddings/splits-sal17-11c/*-train-masked-len*-last4.json` (`truncated_frac`) và `logs/t23-truncation.txt`.
 
+### 4.3.4. T23 — phân loại bằng đầu RNN trên lược đồ v3 (cắt đoạn)
+
+Cùng dữ liệu, cùng xử lý tiếng Việt và cùng siêu tham số chung như §4.3.3; chỉ đổi đầu phân loại.
+
+**Hồ sơ lần chạy (Quy tắc 10).**
+1. *Đã chạy:* T23.7–T23.10, từ 25/11 đến 28/11/2026, một seed (42), trên `cuda`. Lệnh `powershell -ExecutionPolicy Bypass -File scripts\run_t23_windows.ps1 rnn:<encoder>` trên máy desktop (RTX 5060 8 GB, torch 2.11.0+cu128) cho PhoBERT, CafeBERT, XLM-R, ViSoBERT; `scripts/vast_run_t23.sh` trên vast đợt 29 (RTX 5060 Ti 16 GB, torch 2.14.1+cu132) cho BamiBERT. Đọc `train` và `dev`, chấm `dev` (2.422 tin). `run_id`: `dl-cat-{enc}-rnn-sal17chunk-s42` và `dl-mtl-{enc}-rnn-sal17chunk-s42`.
+2. *Mô hình:* encoder đóng băng, vectơ từng token `last4` (không gộp); đầu BiGRU-LSTM-CNN (§3.7) với `--hidden 100 --conv-channels 50`. Cùng AdamW, lr 3e-4, weight decay 0,01, dropout 0,3, tối đa 80 epoch, `patience` 12; CE với trọng số lớp *effective number* β 0,999 và label smoothing 0,05. MTL RNN dùng trunk RNN chung, α = 5.
+3. *Xử lý dữ liệu:* như §4.3.3 mục 3.
+4. *Xử lý tiếng Việt:* như §4.3.3 mục 4, nhưng tin dài không bị cắt: các đoạn dài `max_len` được nối thành một dãy token duy nhất, không trần độ dài (`--pooling none --chunked`). Cache lưu token thật, không đệm; batch được đệm theo tin dài nhất trong batch.
+5. *Phân tích tiền xử lý và mốc:* ⛔ **CHƯA CÓ SỐ LIỆU** (T23): mốc không mô hình trên lược đồ v3. Mốc so sánh là Dense cắt đoạn ở Bảng 4.24.
+
+**Bảng 4.26: Phân loại bằng đầu RNN trên `dev` lược đồ v3, một seed; Δ so với trung bình 5 seed Dense cắt đoạn (Bảng 4.24); ngoặc là epoch tốt nhất / số epoch đã chạy**
+
+| Encoder | RNN F1-macro | Δ | RNN F1-macro bỏ lớp "nhóm nghề khác" | MTL RNN F1-macro |
+|---|---|---|---|---|
+| PhoBERT | 0,6330 (15/27) | +0,013 | 0,6676 | **0,6399** |
+| CafeBERT | **0,6406** (19/31) | +0,011 | **0,6688** | 0,6320 |
+| XLM-R | 0,6290 (19/31) | +0,012 | 0,6612 | 0,6284 |
+| ViSoBERT | 0,6210 (16/28) | +0,040 | 0,6563 | 0,6167 |
+| BamiBERT | 0,6402 (24/36) | +0,026 | 0,6664 | 0,6298 |
+
+Đầu RNN cao hơn Dense cắt đoạn ở cả 5 encoder, từ +0,011 đến +0,040. CafeBERT và BamiBERT dẫn đầu, cách nhau 0,0004; với một seed, khoảng cách này không đủ để xếp hạng. ViSoBERT vẫn thấp nhất. Đa nhiệm chỉ giúp PhoBERT (+0,007); với bốn encoder còn lại, MTL RNN thấp hơn RNN đơn nhiệm.
+
+> ⛔ **CHƯA CÓ SỐ LIỆU** (T23.11, T23.11b): `test` và `ext37k` của các run trên.
+
+> **Nguồn số liệu:** `artifacts/dl-{cat,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-rnn-sal17chunk-s42/metrics.json`; các dòng `*-rnn-sal17chunk-s42` trong [04-results.md](../04-results.md).
+
 ---
 
 ## 4.4. Kết quả bài toán ước lượng mức lương
@@ -772,6 +799,26 @@ PhoBERT được lợi rõ nhất: MAE giảm khoảng 0,06 triệu ở cả 5 s
 > ⛔ **CHƯA CÓ SỐ LIỆU** (T23.6, T23.6b): `test` và `ext37k` của các run trên.
 
 > **Nguồn số liệu:** `artifacts/dl-{sal,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-dense-sal17{,chunk}-s{42..46}/metrics.json`; các dòng `*-dense-sal17-*` và `*-dense-sal17chunk-*` trong [04-results.md](../04-results.md).
+
+### 4.4.7. T23 — ước lượng lương bằng đầu RNN trên lược đồ v3 (cắt đoạn)
+
+Cùng đợt chạy, cùng dữ liệu, cùng xử lý tiếng Việt và cùng đầu RNN như §4.3.4. Khác ở hàm mất mát: SmoothL1 β 0,1 với `--class-weight` như §4.4.6; `run_id` `dl-sal-{enc}-rnn-sal17chunk-s42`. MTL RNN là cùng 5 run ở Bảng 4.26, đọc phần lương.
+
+**Bảng 4.27: Ước lượng lương bằng đầu RNN trên `dev` lược đồ v3, một seed; Δ MAE so với trung bình 5 seed Dense cắt đoạn (Bảng 4.25)**
+
+| Encoder | RNN MAE (triệu) | Δ | RNN RMSE (triệu) | RNN R² log | MTL RNN MAE (triệu) | MTL RNN R² log |
+|---|---|---|---|---|---|---|
+| PhoBERT | **3,540** (75/80) | −0,547 | 7,519 | 0,652 | 3,716 | 0,618 |
+| CafeBERT | 3,610 (32/44) | −0,493 | **7,177** | 0,650 | **3,508** | **0,658** |
+| XLM-R | 3,556 (75/80) | −0,581 | 7,339 | **0,655** | 3,683 | 0,631 |
+| ViSoBERT | 3,715 (79/80) | −0,813 | 7,499 | 0,621 | 3,737 | 0,605 |
+| BamiBERT | 3,553 (51/63) | −0,606 | 7,242 | 0,653 | 3,700 | 0,629 |
+
+Đầu RNN giảm MAE 0,49–0,81 triệu so với Dense cắt đoạn ở cả 5 encoder, mức lợi lớn hơn nhiều so với bài phân loại. Đầu RNN đọc vectơ từng token đến hết tin, nên thấy được con số và điều kiện lương nằm ở phần cuối tin, trong khi vectơ gộp trung bình làm nhòe chúng. MAE thấp nhất là MTL RNN CafeBERT (3,508 triệu); ở bốn encoder còn lại, đa nhiệm cho MAE cao hơn đơn nhiệm. Ba run PhoBERT, XLM-R, ViSoBERT đạt tốt nhất ở epoch 75–79 trên trần 80, nên con số của chúng có thể còn giảm khi nới trần epoch. Lần chạy RNN lương CafeBERT đầu tiên dừng ở epoch 53 khi desktop khởi động lại (tốt nhất epoch 52, MAE 3,568) và không để lại `best.pt`; bảng ghi lần chạy lại từ đầu.
+
+> ⛔ **CHƯA CÓ SỐ LIỆU** (T23.11, T23.11b): `test` và `ext37k` của các run trên.
+
+> **Nguồn số liệu:** `artifacts/dl-{sal,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-rnn-sal17chunk-s42/metrics.json`; các dòng `*-rnn-sal17chunk-s42` trong [04-results.md](../04-results.md); run chết: `logs/desktop/dl-sal-cafebert-rnn-sal17chunk-s42-chet-0445.txt`.
 
 ## 4.5. Phân tích lỗi
 
