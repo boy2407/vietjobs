@@ -1,0 +1,160 @@
+{
+  "part2_n": 14,
+  "part2_correct": 2,
+  "part3": {
+    "scope": "train+dev+test splits-sal17-11c",
+    "n_all": 30279,
+    "n_ge100": 71,
+    "min": 100.0,
+    "q1": 105.0,
+    "median": 125.0,
+    "q3": 163.75,
+    "max": 500.0,
+    "by_category": [
+      {
+        "category": "kinh_doanh_bán_hàng_chăm_sóc_khách_hàng",
+        "count": 23,
+        "median": 150.0
+      },
+      {
+        "category": "xây_dựng_kiến_trúc_bất_động_sản",
+        "count": 12,
+        "median": 176.25
+      },
+      {
+        "category": "marketing_truyền_thông_quảng_cáo_nội_dung",
+        "count": 10,
+        "median": 120.0
+      },
+      {
+        "category": "tài_chính_kế_toán_ngân_hàng_bảo_hiểm",
+        "count": 9,
+        "median": 130.0
+      },
+      {
+        "category": "du_lịch_nhà_hàng_khách_sạn_dịch_vụ",
+        "count": 5,
+        "median": 100.0
+      },
+      {
+        "category": "y_tế_dược_chăm_sóc_sức_khỏe_công_nghệ_sinh_học",
+        "count": 3,
+        "median": 125.0
+      },
+      {
+        "category": "công_nghệ_thông_tin_kỹ_thuật_số",
+        "count": 2,
+        "median": 108.75
+      },
+      {
+        "category": "logistics_vận_tải_chuỗi_cung_ứng",
+        "count": 2,
+        "median": 114.5
+      },
+      {
+        "category": "nhóm_nghề_khác",
+        "count": 2,
+        "median": 105.0
+      },
+      {
+        "category": "sản_xuất_lao_động_phổ_thông_cơ_khí",
+        "count": 2,
+        "median": 148.5
+      },
+      {
+        "category": "nhân_sự_hành_chính_pháp_chế_tư_vấn",
+        "count": 1,
+        "median": 140.0
+      }
+    ]
+  },
+  "part1": {
+    "run_id": "dl-mtl-cafebert-rnn-sal17chunk-s42",
+    "n_ext": 1000,
+    "n_dev": 2422,
+    "ext_cat": {
+      "f1_macro": 0.6137981874685827,
+      "f1_micro": 0.657,
+      "accuracy": 0.657,
+      "f1_weighted": 0.6600214430125656,
+      "n": 1000,
+      "f1_macro_no_junk": 0.6401009584556411
+    },
+    "dev_cat": {
+      "f1_macro": 0.6319899632285313,
+      "f1_micro": 0.67588769611891,
+      "accuracy": 0.67588769611891,
+      "f1_weighted": 0.6719771351828051,
+      "n": 2422,
+      "f1_macro_no_junk": 0.6670680926867767
+    },
+    "ext_sal": {
+      "mae_trieu": 7.1446095283226185,
+      "rmse_trieu": 11.345477044759743,
+      "mape": 0.3582730088612059,
+      "r2_log": -0.4986323563095605,
+      "r2_raw": -0.17017713512050858,
+      "within_10pct": 0.12,
+      "within_20pct": 0.265,
+      "within_3_trieu": 0.331,
+      "n": 1000,
+      "bias_trieu": -6.1802157335424415,
+      "by_band": {
+        "0-10": {
+          "n": 127,
+          "mae": 2.4425707712323645,
+          "bias": 0.13243387699127196
+        },
+        "10-20": {
+          "n": 578,
+          "mae": 4.454411293478573,
+          "bias": -3.550220534380744
+        },
+        "20-30": {
+          "n": 192,
+          "mae": 9.47656553318103,
+          "bias": -8.878930522302786
+        },
+        "30-inf": {
+          "n": 103,
+          "mae": 23.691773852098336,
+          "bias": -23.691773852098336
+        }
+      }
+    },
+    "dev_sal": {
+      "mae_trieu": 3.5078076469595305,
+      "rmse_trieu": 7.047259581261627,
+      "mape": 0.2136057464894689,
+      "r2_log": 0.6582401394844055,
+      "r2_raw": 0.5196590289220837,
+      "within_10pct": 0.32947976878612717,
+      "within_20pct": 0.6003303055326177,
+      "within_3_trieu": 0.6469859620148638,
+      "n": 2422,
+      "bias_trieu": -1.3308185338974,
+      "by_band": {
+        "0-10": {
+          "n": 464,
+          "mae": 1.8823330402374268,
+          "bias": 1.1188160181045532
+        },
+        "10-20": {
+          "n": 1477,
+          "mae": 2.4521708488464355,
+          "bias": -0.463420569896698
+        },
+        "20-30": {
+          "n": 361,
+          "mae": 5.46136474609375,
+          "bias": -3.2528302669525146
+        },
+        "30-inf": {
+          "n": 120,
+          "mae": 16.90915298461914,
+          "bias": -15.69690990447998
+        }
+      }
+    }
+  }
+}
