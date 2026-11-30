@@ -24,7 +24,7 @@ dữ liệu đã làm sạch `data/processed/splits-sal17-11c`. Kết quả ghi 
 - [x] Yêu cầu 1: bảng số + 6 hình (CM, đường lương, MAE/sai số theo khoảng)
 - [x] Yêu cầu 2: phân tích lớp bị nhầm
 - [x] Yêu cầu 3: tứ phân vị lương ≥ 100tr + 2 hình
-- [ ] Tạo tab "Tuần 9 - V3", tải hình lên Drive, gắn `=IMAGE`
+- [x] Tạo tab "Tuần 9 - V3", tải hình lên Drive, gắn `=IMAGE`
 - [x] Tạo task đo lại EDA trong docs theo Rule 8 mới
 
 ## Nhật ký
@@ -35,3 +35,4 @@ dữ liệu đã làm sạch `data/processed/splits-sal17-11c`. Kết quả ghi 
   phân lớp ext macro-F1 0,6138 (dev v3 0,6320); lương ext MAE 7,14 tr, sai lệch TB −6,18 (dev 3,51, −1,33).
   Yêu cầu 2: dev v3 có 14 tin `nhóm_nghề_khác`, đúng 2/14. Yêu cầu 3: 71/30.279 tin ≥ 100 tr, Q1 105, trung vị 125, Q3 163,75.
   Hình ở `docs/figures/t26/` (`scripts/t26_ext37k_1k_v3.py`, `scripts/t26_tuan9_v3.py`).
+- 2026-11-30: tab "Tuần 9 - V3" (sheetId 1149707758) tạo xong; 9 hình trên Drive, chia sẻ "ai có link".
