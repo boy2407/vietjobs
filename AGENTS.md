@@ -283,7 +283,14 @@ Adding a chapter file means editing **three** places: the status table in
 
 ## Rule 8 — data analysis is measured on the original file
 
-Every **descriptive** number about the dataset is measured on
+**2026-11-30 (author): the "original file" is now the cleaned data** — the union
+of `train`, `dev` and `test` in `data/processed/splits-sal17-11c` (split scheme v3,
+**30,279 rows**, every row salary-disclosed). Descriptive numbers are measured
+after cleaning and preprocessing, not on the raw file. Numbers measured before
+this date on `data/raw/VietJobs.csv` (47,707 rows) are kept as written, and say
+so in their scope. Re-measuring `docs/05` and §3.5 on v3 is tracked in `tasks/`.
+
+Previously: every **descriptive** number about the dataset is measured on
 `data/raw/VietJobs.csv` after exact de-duplication — **47,707 rows** — and never
 on a split. `scripts/analyze_data.py` is the only producer of those numbers.
 
