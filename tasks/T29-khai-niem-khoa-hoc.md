@@ -33,3 +33,4 @@
 =======
 >>>>>>> parent of 5567b65 (tasks: T25 outline 4.1 becomes the proposed model; T29 log)
 - 2026-12-02 — mistake found: the Doc's approved MỤC LỤC already puts the proposed system in Ch.3 §3.4 and has 2.4 = "Hàm mất mát chống nhãn nhiễu", 2.1.4 = cắt bỏ/cắt đoạn. Reverted the 4.1 rename (Doc + T25). The body's new 2.4 "Đánh giá và chẩn đoán" does not match the outline; placement to be decided with the author.
+- 2026-12-02 — author chose to keep the evaluation concepts as a new 2.5 (after the outline's 2.4 loss-for-noisy-labels). Metrics subsection removed from Ch.2 and saved to `T29-nhap-4.1-do-do.md` for §4.1; equations renumbered (2.1)–(2.2); reference to 2.4.3 → 2.5.2; 2.5 lines added to the Doc's MỤC LỤC and T25 outline. In the body the section still shows as 2.4 until T25 writes 2.4.
