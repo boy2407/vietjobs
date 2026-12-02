@@ -18,3 +18,6 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T23 | Split `splits-sal17`: tin có lương, bỏ trùng 17 cột khác nhãn, chia lại 8:2→9:1 ([sheet](T23-split-sal17.md)) | doing | Claude (main session) | 2026-11-24 |
 | T23-train | Retrain 6 structures × 5 encoders on `splits-sal17-11c` (90 runs, Dense 5 seeds, shared hyper-parameters, test + ext37k), one vast rental ≤ 15 USD ([sheet](T23-train-lai.md)) | todo (author rents rental 28) | Claude (main session) | 2026-11-24 |
 | T24 | Label-noise ceiling and error sources on `splits-sal17-11c` (ceiling ≈ 0.81, five class pairs) ([sheet](T24-tran-nhan-11c.md)) | doing (T24.2: author decides) | Claude (main session) | 2026-11-26 |
+| T25 | Sắp lại mục lục khóa luận theo ghi chú đỏ, viết lại theo v3 — khung chờ review ([sheet](T25-muc-luc-v3.md)) | doing (Ch1 xong, chờ viết Ch2) | Claude (main session) | 2026-12-02 |
+| T26 | Tuần 9 làm lại trên dữ liệu sạch v3 bằng CafeBERT MTL-RNN, tab "Tuần 9 - V3", đổi Rule 8 ([sheet](T26-tuan9-v3-cafebert.md)) | done | Claude (main session) | 2026-11-30 |
+| T27 | Đo lại phân tích dữ liệu trên dữ liệu sạch v3 theo Rule 8 mới ([sheet](T27-eda-v3.md)) | todo | Claude (main session) | 2026-11-30 |
