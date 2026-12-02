@@ -110,9 +110,17 @@ Computational Linguistics (ACL)*, 2020, pp. 8440–8451.
 [18] D. Q. Nguyen, T. Pham, C. Tran, and L. T. Nguyen, "BamiBERT: A new BERT-based
 language model for Vietnamese," arXiv preprint arXiv:2607.02259, 2026.
 
+### Công trình liên quan khác
+
+[19] L. T. Nguyen, K. V. Nguyen, and N. L.-T. Nguyen, "SMTCE: A social media text
+classification evaluation benchmark and BERTology models for Vietnamese," in *Proc.
+36th Pacific Asia Conf. Language, Information and Computation (PACLIC)*, Manila,
+Philippines, 2022, pp. 282–291.
+
 > **Nguồn mục tham khảo:** [13], [14] đọc từ trang đầu bản PDF arXiv; [15]–[18] đọc
 > từ trang arXiv, ACL Anthology và trang mô hình Hugging Face (2026-11-22). Số trang
-> của [15] lấy từ bibtex trên trang mô hình CafeBERT.
+> của [15] lấy từ bibtex trên trang mô hình CafeBERT. [19] đọc toàn văn (2026-11-27);
+> thông tin mục lấy từ ACL Anthology `2022.paclic-1.31` (2026-12-01).
 >
 > **Đánh số:** số thứ tự sẽ được xếp lại theo lần trích đầu tiên khi lắp bản cuối.
 

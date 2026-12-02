@@ -11,3 +11,4 @@ Rule 8 đổi ngày 2026-11-30: số mô tả đo trên `splits-sal17-11c` (trai
 
 ## Nhật ký
 - 2026-11-30: tạo từ T26.
+- 2026-12-02: số Ch1 đo tạm trên v3 vào `artifacts/eda/ch1-v3.json` (lệch lớp, skew, tỷ lệ khoảng, eta², ví dụ tiêu đề); T27 phải tái sinh các số này từ `analyze_data.py`.
