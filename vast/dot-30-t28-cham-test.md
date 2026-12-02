@@ -2,7 +2,7 @@
 
 **Task:** T28 ([tasks/T28-cham-test-vast.md](../tasks/T28-cham-test-vast.md)), gộp T23.6, T23.6b, T23.11, T23.11b.
 **Script:** `scripts/score_t28.py` (75 Dense + 10 RNN đơn nhiệm), `scripts/score_t23_mtl_rnn.py` (5 MTL RNN).
-**Trạng thái:** T28 xong; đang chạy T30 (train h256), chưa destroy.
+**Trạng thái:** T28 và T30 xong, kết quả đã ở Mac; chưa destroy (chờ tác giả).
 
 **Mô hình chốt (chọn trên dev, trước khi mở test):** `dl-mtl-cafebert-rnn-sal17chunk-s42`.
 Điểm test không dùng để chọn lại.
@@ -77,5 +77,9 @@ Số test là test-informed; không dùng để chọn lại mô hình.
 
 | Bước | Việc | Trạng thái |
 |---|---|---|
-| 8 | `t30.sh` trong tmux `t30`: encode token cắt đoạn CafeBERT train+dev, train `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` | đang chạy (08:46 UTC) |
-| 9 | Chấm ext37k run h256; phép thử dev bỏ 8 trường | chưa |
+| 8 | `t30.sh` trong tmux `t30`: encode token cắt đoạn CafeBERT train+dev, train `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` | xong 12:28 UTC, 80/80 epoch, 3 giờ 32 phút |
+| 9 | Chấm ext37k run h256 (`scripts/t30_ext37k.py`, cổng dev KHỚP); phép thử dev bỏ 8 trường | xong; `metrics.json`, `best.pt`, `best_sal.pt`, `external_37k/` ở Mac, `torch.load` được |
+
+| Run | Dev F1 | Dev MAE | Ext37k F1 strict | Ext37k MAE | R² log | ρ |
+|---|---|---|---|---|---|---|
+| `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` | 0,6425 | 3,480 | 0,6291 | 5,994 | 0,093 | 0,646 |
