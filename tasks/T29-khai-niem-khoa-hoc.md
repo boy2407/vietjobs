@@ -37,3 +37,10 @@
 - 2026-12-02 — human-level performance removed from 2.5.1 (not measured; author: do not write what was not done). Heading now "Mốc so sánh: mô hình đối chứng và sai số Bayes" in body and MỤC LỤC.
 - 2026-12-02 — wrote 2.1.4 (cắt bỏ vs cắt đoạn; code: `dl/encode.py` _encode_chunked / encode_tokens_chunked) and 2.4 (soft labels `extra.group_soft_targets`, SCE α 0.1 β 1 A −4, GCE q 0.7 from `train_dl.NoisyLabelLoss`, logit adjustment τ 1) in the Doc. Equations: (2.1)–(2.2) in 2.4, 2.5 renumbered (2.3)–(2.4). ✍️ marker: original papers of SCE/GCE/logit adjustment not in the reference list. Body numbering now matches MỤC LỤC; the four 2.5.x headings still need Tab.
 - 2026-12-02 — indented the four 2.5.x headings via the author's Chrome (Tab in the Docs UI); API check: all four at list level 2 → 2.5.1–2.5.4. Ch.2 body now matches MỤC LỤC. Waiting for the author's review of Ch.2.
+- 2026-12-02 — Ch.3 pass 1 of 3 (title, 3.1, 3.2) written in the Doc (backup `1_SCRjmX9golcov7oix_D--bsirEaS18y1XaRR_LPhuk`).
+  All numbers on v3 from `scripts/t29_ch3_v3.py` → `artifacts/eda/ch3-v3.json` (groups 23,578; repost rows 11,990 = 39.6 %;
+  salary IQR fence 28, 1,948 above, 13 > 200, 115 < 2; split shift χ² 414.44, PSI 0.0739 / 0.0645; rows/group 1.43 / 1.00 / 1.02)
+  plus T23 (5,220 conflicts, 30,279) and T24 (3,665 groups, 8,316 rows, oracle 0.8133 / 0.9742). New: 3.2.2 Lọc v3,
+  3.2.4 Tiền xử lý tiếng Việt (Bảng 3.4), Bảng 3.6 class share per split; old split Bảng 3.3 removed (⛔ T21 on v3);
+  Bảng 3.1 roles fixed for 11 columns; dev size of nhóm_nghề_khác 25 → 14; tables renumbered 3.3–3.9.
+  Next: pass 2 (3.3 EDA on v3 = T27), pass 3 (3.4 Mô tả hệ thống). Waiting for review.
