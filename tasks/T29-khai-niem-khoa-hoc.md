@@ -26,6 +26,10 @@
   equations (2.1)–(2.6), no new references. The five 2.4.x headings sit at list level 1; the author
   presses Tab on each to make them 2.4.1–2.4.5 (the Docs API cannot set list nesting). Waiting for review.
 - 2026-12-02 — review fixes on the Doc: Ch.2 opening now names 2.4; 2.4.5 second paragraph shortened (no repeat of 2.4.3); added unnumbered H1 "PHỤ LỤC" before Phụ lục B so it leaves Ch.3. Open: where the proposed model is presented (author to decide).
+<<<<<<< HEAD
 - 2026-12-02 — author chose option A: 2.4.1 keeps the metric definitions; Ch.4 §4.1 renamed "Mô hình đề xuất" in the Doc's contents list and in T25's outline.
 - 2026-12-02 — removed the generic intro paragraph under 2.4 (author: too general); 2.4 heading now leads straight into 2.4.1.
 - 2026-12-02 — shortened 2.4.2 (3 → 2 paragraphs) and 2.4.5 (2 → 1 paragraph), generic sentences removed.
+=======
+>>>>>>> parent of 5567b65 (tasks: T25 outline 4.1 becomes the proposed model; T29 log)
+- 2026-12-02 — mistake found: the Doc's approved MỤC LỤC already puts the proposed system in Ch.3 §3.4 and has 2.4 = "Hàm mất mát chống nhãn nhiễu", 2.1.4 = cắt bỏ/cắt đoạn. Reverted the 4.1 rename (Doc + T25). The body's new 2.4 "Đánh giá và chẩn đoán" does not match the outline; placement to be decided with the author.
