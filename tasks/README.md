@@ -23,3 +23,4 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T27 | Đo lại phân tích dữ liệu trên dữ liệu sạch v3 theo Rule 8 mới ([sheet](T27-eda-v3.md)) | todo | Claude (main session) | 2026-11-30 |
 | T28 | Chấm test + ext37k cho 90 run v3 trên vast.ai (gộp T23.6, T23.6b, T23.11, T23.11b) ([sheet](T28-cham-test-vast.md)) | doing (đã chấm 165 run, đang ghi sổ) | Claude | 2026-12-02 |
 | T29 | Course concepts into the thesis + presentation summary ([sheet](T29-khai-niem-khoa-hoc.md)) | doing (summary done, chapters pending) | Claude (main session) | 2026-12-02 |
+| T30 | MTL RNN CafeBERT v3 hidden 256 / conv 64, chẩn đoán lệch lương ext37k ([sheet](T30-mtl-rnn-h256.md)) | doing | Claude | 2026-12-02 |

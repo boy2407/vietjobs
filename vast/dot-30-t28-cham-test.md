@@ -2,7 +2,7 @@
 
 **Task:** T28 ([tasks/T28-cham-test-vast.md](../tasks/T28-cham-test-vast.md)), gộp T23.6, T23.6b, T23.11, T23.11b.
 **Script:** `scripts/score_t28.py` (75 Dense + 10 RNN đơn nhiệm), `scripts/score_t23_mtl_rnn.py` (5 MTL RNN).
-**Trạng thái:** XONG, kết quả đã ở Mac, chờ destroy.
+**Trạng thái:** T28 xong; đang chạy T30 (train h256), chưa destroy.
 
 **Mô hình chốt (chọn trên dev, trước khi mở test):** `dl-mtl-cafebert-rnn-sal17chunk-s42`.
 Điểm test không dùng để chọn lại.
@@ -72,3 +72,10 @@ ssh -p PORT root@IP "cd /workspace/vietjobs && tar czf - artifacts/dl-*sal17*/me
 | dl-mtl-visobert-rnn-sal17chunk-s42 | 0.5929 | 4.176 | 0.6102 | 5.512 |
 
 Số test là test-informed; không dùng để chọn lại mô hình.
+
+## T30 trên cùng máy
+
+| Bước | Việc | Trạng thái |
+|---|---|---|
+| 8 | `t30.sh` trong tmux `t30`: encode token cắt đoạn CafeBERT train+dev, train `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` | đang chạy (08:46 UTC) |
+| 9 | Chấm ext37k run h256; phép thử dev bỏ 8 trường | chưa |
