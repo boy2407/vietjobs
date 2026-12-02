@@ -10,7 +10,7 @@
 - [ ] Ch.3 §3.2: label-conflict groups (T24 numbers)
 - [ ] Ch.4: new bias–variance section; name data mismatch in §4.8; orthogonalization in §3.8.3; human-level `⛔`
 - [ ] Ch.2 §2.3 / Ch.4: transfer-learning comparison; Ch.5 §5.2: end-to-end choice
-- [ ] Coordinate with T25 (outline v3 is being rewritten) before editing chapters
+- [x] Coordinate with T25: write into the thesis Google Doc (`18Dee72O…`), not `docs/bao-cao/`
 
 **Done when** every checklist topic has a section or a `⛔` line in the thesis, each number with its source.
 
@@ -18,3 +18,6 @@
 - 2026-12-02 — measured: train 1.43 rows/group vs dev 1.00 / test 1.02 (repost groups land in train);
   χ² 414.4 p<0.001, PSI train–dev 0.074; dev F1 drops 0.01–0.015 from best to last epoch; seed std 0.002–0.006.
   Summary written to markdown and Google Doc. Chapter edits not started (T25 restructuring in progress).
+- 2026-12-02 — author approved the Google Doc outline. Topics go into it chapter by chapter
+  (Ch.2 new §2.4 + paragraphs in 2.1/2.2; Ch.3 §3.2 label conflicts, §3.4 split-shift table; Ch.4 when built).
+  One chapter per turn, stop for the author's review before the next.
