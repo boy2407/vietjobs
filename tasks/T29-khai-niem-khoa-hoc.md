@@ -26,3 +26,4 @@
   equations (2.1)–(2.6), no new references. The five 2.4.x headings sit at list level 1; the author
   presses Tab on each to make them 2.4.1–2.4.5 (the Docs API cannot set list nesting). Waiting for review.
 - 2026-12-02 — review fixes on the Doc: Ch.2 opening now names 2.4; 2.4.5 second paragraph shortened (no repeat of 2.4.3); added unnumbered H1 "PHỤ LỤC" before Phụ lục B so it leaves Ch.3. Open: where the proposed model is presented (author to decide).
+- 2026-12-02 — author chose option A: 2.4.1 keeps the metric definitions; Ch.4 §4.1 renamed "Mô hình đề xuất" in the Doc's contents list and in T25's outline.

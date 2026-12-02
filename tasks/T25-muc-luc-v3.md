@@ -70,7 +70,8 @@ Quyết định chốt trong phiên grilling 2026-11-27 (Q1–Q21): sửa thẳn
 *(Đánh số: ghi chú đỏ ghi "3.6", nhưng sau khi gộp 3.2–3.4 thì mục mô tả hệ thống thành 3.4.)*
 
 ### Chương 4. CÀI ĐẶT THỬ NGHIỆM VÀ KẾT QUẢ
-- **4.1 Độ đo đánh giá**: macro-F1, `f1_macro_no_junk`, accuracy; MAE, RMSE, R² log. Quy tắc so sánh hai mô hình; chênh dưới 0,005 coi là ngang.
+- **4.1 Mô hình đề xuất** *(đổi 2026-12-02, T29: độ đo đã định nghĩa ở 2.4.1)*: sơ đồ tổng thể 11 cột đã che lương → bộ mã hóa đóng băng → Dense/RNN → hai đầu ra; lựa chọn của đề tài và lý do (CafeBERT, cắt đoạn, RNN theo [14], đa nhiệm, hàm mất mát). Gom các câu "đề tài dùng…" ở Ch.2 về đây.
+- *(4.2 thêm 1–2 câu: độ đo chính và ngưỡng 0,005 coi là ngang; định nghĩa dẫn về 2.4.1.)*
 - **4.2 Thiết lập tham số** *(4.4 cũ, chỉ dạng bảng)*: bộ tham số chung lr 3e-4, wd 0,01, dropout 0,3, 80 epoch, patience 12.
   - 4.2.1 Đầu Dense (hidden 256)
   - 4.2.2 Đầu RNN (h=100, c=50)
