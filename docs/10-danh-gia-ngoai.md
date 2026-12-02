@@ -9,6 +9,8 @@ bộ tin tuyển dụng do người khác thu thập, tiền xử lý khác, gá
 
 > **Trạng thái 2026-09-17:** đã chạy với bảng ánh xạ 60 → 16 ở trạng thái `draft`
 > — mọi con số dưới đây là **số tham khảo** (T7.1).
+>
+> **Trạng thái 2026-12-02:** bảng ánh xạ vẫn `draft`, chưa duyệt; §4.1 (T28, lược đồ v3) chấm trên cùng bảng đó.
 
 ---
 
@@ -250,6 +252,24 @@ Hai điều bất thường trong phân bố dự đoán:
 Tệp chi tiết: `artifacts/dl-cat-s2/external_37k/{gold,test}/` gồm
 `metrics.json`, `dedup_report.json`, `per_class_strict.csv`,
 `confusions_strict.csv`, `predictions.parquet`.
+
+### 4.1. Lược đồ v3: 165 run và mô hình chốt (T28, 2026-12-02)
+
+Mỗi run trên `splits-sal17-11c` được chấm trên `ext37k-sal.csv` sau khử trùng: **6.114 tin**. Văn bản vào là ba cột `*_masked`, ghép như `dl/text.py`. Ngành chấm strict trên **2.814 tin** đơn nhãn, qua bảng ánh xạ 60 → 16 vẫn chưa duyệt. Lương là nhãn bạc (§3, precision 97,0 %). Số của mọi run nằm ở [06-baseline-dl.md](06-baseline-dl.md) §5.10 và trong `04-results.md` (dòng `-ext37k`).
+
+**Bảng 10.3: Năm MTL RNN cắt đoạn, seed 42, trên ext37k (6.114 tin)**
+
+| Encoder | F1 strict | MAE (triệu) | R² log | ρ Spearman | Lệch trung bình (triệu) | Dự đoán/thật, trung vị |
+|---|---|---|---|---|---|---|
+| **CafeBERT (chốt)** | 0,6206 | 7,310 | −0,503 | 0,638 | −6,573 | 0,63 |
+| PhoBERT | 0,6134 | 5,941 | 0,147 | 0,608 | −3,572 | — |
+| XLM-R | **0,6279** | 5,350 | 0,303 | 0,630 | −2,604 | — |
+| BamiBERT | 0,6242 | **5,150** | **0,387** | **0,664** | +0,402 | 1,04 |
+| ViSoBERT | 0,6102 | 5,512 | 0,253 | 0,526 | — | — |
+
+**Mô hình chốt đoán lương thấp một cách hệ thống trên ext37k.** Thứ tự cao thấp vẫn đúng (ρ 0,638), nhưng mức bị dời: R² log âm, và bù một hằng số trên thang log đưa MAE từ 7,310 về 5,290. Lệch tăng theo mức lương: nhóm lương thật 18–25 triệu (1.687 tin, trung vị 22) được đoán trung vị 12,3 triệu; nhóm trên 40 triệu (148 tin, trung vị 50) được đoán 19,8. Theo ngành, lệch log trung vị lớn nhất ở công nghệ thông tin (−0,73, 94 tin) và giáo dục (−0,55, 102 tin). Trên `dev` cùng mô hình chỉ lệch nhẹ (tỉ lệ 0,946), nên lệch xuất hiện khi đổi nguồn dữ liệu. Nguyên nhân chưa được kiểm.
+
+> **Nguồn số liệu:** `artifacts/dl-mtl-{enc}-rnn-sal17chunk-s42/external_37k/metrics.json`; lệch và phân nhóm từ `external_37k/predictions.parquet` (`scripts/t28_ext_bias.py`, 4 encoder, không có ViSoBERT) và `predictions_dev.parquet`.
 
 ## 5. Vì sao không so trực tiếp với Qwen-14B zero-shot
 
