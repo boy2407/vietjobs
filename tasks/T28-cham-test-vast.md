@@ -23,10 +23,10 @@ Quyết định chốt trong phiên grilling 2026-12-02 (tác giả "yes hết t
 
 - [x] Script chấm cho RNN đơn nhiệm (cat, sal) và cho Dense, có cổng dev như `scripts/score_t23_mtl_rnn.py`
 - [x] `vast/dot-30-t28-cham-test.md` (CHƯA THUÊ) và dòng mới trong `vast/README.md`; sửa trạng thái đợt 29
-- [ ] Tác giả thuê máy; tải lên code, splits, artifacts cần cho 90 run
-- [ ] Cổng dev qua cho cả 90 run
-- [ ] Tác giả gõ lệnh `--confirm-test`; chấm test và ext37k
-- [ ] Kéo về Mac và qua checklist `vast/README.md` trước khi destroy
+- [x] Tác giả thuê máy; tải lên code, splits, artifacts cần cho 90 run
+- [x] Cổng dev qua cho cả 90 run
+- [x] Tác giả gõ lệnh `--confirm-test`; chấm test và ext37k
+- [x] Kéo về Mac và qua checklist `vast/README.md` trước khi destroy
 - [ ] Cập nhật sổ sách (mục 6); `pytest -q` xanh; commit theo từng phần ≤ 100 dòng
 
 **Xong khi:** cả 90 run có `metrics_test.json` và `external_37k/metrics.json` trên Mac, mọi file ở mục 6
@@ -38,6 +38,7 @@ mang số mới, và máy đã destroy.
 |---|---|---|
 | 2026-12-02 | Claude | Tạo task sau grilling; chốt mô hình `dl-mtl-cafebert-rnn-sal17chunk-s42` trên dev |
 | 2026-12-02 | Claude | `scripts/score_t28.py`; cổng dev thử trên Mac cho 30 Dense PhoBERT: KHỚP 30/30. `vast/dot-30` (CHƯA THUÊ); đợt 29 → đã destroy. Chờ tác giả thuê máy |
+| 2026-12-02 | Claude | Đợt 30 (RTX 5080, m:124691): phạm vi thật 165 run (150 Dense + 15 RNN). Cổng dev KHỚP 165/165. Tác giả tự gõ lệnh chấm test (hook chặn Claude); 165 `metrics_test.json` + 165 ext37k về Mac. Mô hình chốt test F1 0,6174 / MAE 3,932. Còn: destroy, sổ sách mục 6 |
 
 ## Prompt cho session mới
 

@@ -50,4 +50,4 @@ ssh -p PORT root@IP "cd /workspace/vietjobs && tar czf - artifacts/<run_glob> lo
 | 27 | [dot-27-t22-r6-rnn.md](dot-27-t22-r6-rnn.md) | T22 — R6-RNN: BiGRU-LSTM-CNN lương, một text + 6 trường, 5 encoder, seed 42 | `scripts/vast_run_t22_r6rnn.sh` | ĐÃ DỪNG (bỏ R6), chờ destroy |
 | 28 | [dot-28-t23-train-lai.md](dot-28-t23-train-lai.md) | T23 — 6 cấu trúc last4 × 5 encoder trên `splits-sal17-11c` (90 run) | `scripts/vast_run_t23.sh` | KHÔNG THUÊ — chạy trên desktop Windows |
 | 29 | [dot-29-t23-bamibert-rnn-chunk.md](dot-29-t23-bamibert-rnn-chunk.md) | T23 — BamiBERT RNN cắt đoạn (cat, sal, MTL), seed 42 | `scripts/vast_run_t23.sh rnn:bamibert` | XONG, đã destroy |
-| 30 | [dot-30-t28-cham-test.md](dot-30-t28-cham-test.md) | T28 — chấm `test` + ext37k cho 90 run v3 | `scripts/score_t28.py`, `scripts/score_t23_mtl_rnn.py` | CHƯA THUÊ |
+| 30 | [dot-30-t28-cham-test.md](dot-30-t28-cham-test.md) | T28 — chấm `test` + ext37k cho 90 run v3 | `scripts/score_t28.py`, `scripts/score_t23_mtl_rnn.py` | XONG, kết quả ở Mac, chờ destroy |

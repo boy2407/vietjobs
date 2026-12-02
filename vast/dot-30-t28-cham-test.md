@@ -2,7 +2,7 @@
 
 **Task:** T28 ([tasks/T28-cham-test-vast.md](../tasks/T28-cham-test-vast.md)), gộp T23.6, T23.6b, T23.11, T23.11b.
 **Script:** `scripts/score_t28.py` (75 Dense + 10 RNN đơn nhiệm), `scripts/score_t23_mtl_rnn.py` (5 MTL RNN).
-**Trạng thái:** ĐANG CHẠY cổng dev (từ 2026-12-02).
+**Trạng thái:** XONG, kết quả đã ở Mac, chờ destroy.
 
 **Mô hình chốt (chọn trên dev, trước khi mở test):** `dl-mtl-cafebert-rnn-sal17chunk-s42`.
 Điểm test không dùng để chọn lại.
@@ -31,10 +31,10 @@ Con số 90 của T23 có trước khi thêm Dense cắt đoạn (T23.5c). Cổn
 ## Lệnh (thay PORT, IP)
 
 ```bash
-# tải lên
+# tải lên (zsh không tách $(ls ...) chứa nhiều dòng trong một biến: dùng mảng R=($(ls -d ...)); "${R[@]}")
 tar czf - src scripts requirements-dl.txt data/processed/manifest.json data/processed/splits-sal17-11c \
   data/external/vietjobs37k/ext37k-sal.csv data/external/vietjobs37k/crosswalk_60_to_16.json \
-  $(ls -d artifacts/dl-*-dense-sal17-s4? artifacts/dl-*-dense-sal17chunk-s4? artifacts/dl-*-rnn-sal17chunk-s42)  # zsh: dùng mảng R=($(...)); "${R[@]}" \
+  $(ls -d artifacts/dl-*-dense-sal17-s4? artifacts/dl-*-dense-sal17chunk-s4? artifacts/dl-*-rnn-sal17chunk-s42) \
   | ssh -p PORT root@IP 'mkdir -p /workspace/vietjobs && cd /workspace/vietjobs && tar xzf -'
 
 # trên máy: venv như Đợt 29 (torch của image + pyarrow, protobuf, sentencepiece, scipy, underthesea)
@@ -56,7 +56,19 @@ ssh -p PORT root@IP "cd /workspace/vietjobs && tar czf - artifacts/dl-*sal17*/me
 | 1 | Thuê máy; kiểm `nvidia-smi`, `df -h /workspace`, `free -g` | xong |
 | 2 | venv + ghi phiên bản thư viện vào đây | xong |
 | 3 | Tải lên (165 thư mục run, 165 `best.pt`) | xong |
-| 4 | Cổng dev 165 run (KHỚP/LỆCH), `logs/t28-gate.txt`, tmux `gate` | đang chạy |
-| 5 | Tác giả chạy `--confirm-test` | chưa |
-| 6 | Kéo về Mac, đủ 90 `metrics_test.json` + `external_37k/metrics.json` | chưa |
-| 7 | Checklist `vast/README.md` → báo destroy | chưa |
+| 4 | Cổng dev 165 run, `logs/t28-gate.txt`: KHỚP 165/165 (Dense 150, RNN 10, MTL RNN 5) | xong |
+| 5 | Tác giả chạy `--confirm-test` (một lệnh, tmux `test`, 07:09 UTC), `logs/t28-test.txt` | xong |
+| 6 | Kéo về Mac: 165 `metrics_test.json` + 165 `external_37k/metrics.json` | xong |
+| 7 | Checklist `vast/README.md`: đợt này không train, `best.pt`/`metrics.json` gốc đã ở Mac từ trước → báo destroy | xong |
+
+## Run (MTL RNN, seed 42; số từ `metrics_test.json`, `external_37k/metrics.json`)
+
+| Run | Test macro-F1 | Test MAE | Ext37k F1 strict | Ext37k MAE |
+|---|---|---|---|---|
+| **dl-mtl-cafebert-rnn-sal17chunk-s42 (chốt)** | 0.6174 | 3.932 | 0.6206 | 7.310 |
+| dl-mtl-phobert-rnn-sal17chunk-s42 | 0.6254 | 3.969 | 0.6134 | 5.941 |
+| dl-mtl-xlmr-rnn-sal17chunk-s42 | 0.6216 | 4.034 | 0.6279 | 5.350 |
+| dl-mtl-bamibert-rnn-sal17chunk-s42 | 0.6215 | 4.029 | 0.6242 | 5.150 |
+| dl-mtl-visobert-rnn-sal17chunk-s42 | 0.5929 | 4.176 | 0.6102 | 5.512 |
+
+Số test là test-informed; không dùng để chọn lại mô hình.
