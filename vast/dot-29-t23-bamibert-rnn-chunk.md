@@ -2,7 +2,7 @@
 
 **Task:** T23.7–T23.10, phần BamiBERT ([tasks/T23-train-lai.md](../tasks/T23-train-lai.md)).
 **Script:** `scripts/vast_run_t23.sh rnn:bamibert`.
-**Trạng thái:** ĐANG CHẠY (từ 2026-11-26 02:42 UTC).
+**Trạng thái:** XONG, đã destroy (tác giả xác nhận 2026-12-02).
 
 **Vì sao thuê.** Desktop Windows (RTX 5060 8 GB, RAM 31 GB) chạy RNN CafeBERT 395–490 s/epoch,
 đo 2026-11-25: VRAM tràn 7,4 GB sang RAM, RAM trống còn 3–5 GB nên cache token (17,3 GB) bị đọc
