@@ -28,3 +28,4 @@
 - 2026-12-02 — review fixes on the Doc: Ch.2 opening now names 2.4; 2.4.5 second paragraph shortened (no repeat of 2.4.3); added unnumbered H1 "PHỤ LỤC" before Phụ lục B so it leaves Ch.3. Open: where the proposed model is presented (author to decide).
 - 2026-12-02 — author chose option A: 2.4.1 keeps the metric definitions; Ch.4 §4.1 renamed "Mô hình đề xuất" in the Doc's contents list and in T25's outline.
 - 2026-12-02 — removed the generic intro paragraph under 2.4 (author: too general); 2.4 heading now leads straight into 2.4.1.
+- 2026-12-02 — shortened 2.4.2 (3 → 2 paragraphs) and 2.4.5 (2 → 1 paragraph), generic sentences removed.
