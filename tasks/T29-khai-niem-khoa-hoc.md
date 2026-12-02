@@ -1,0 +1,20 @@
+# T29 — course concepts (bias/variance, mismatch, orthogonalization…) written into the thesis
+
+**Goal.** Cover the 12 course topics and 8 data points from the supervisor's checklist in
+`docs/bao-cao/`, and keep a presentation summary. Opened 2026-12-02 at the author's request.
+
+- [x] Gap audit of `docs/bao-cao/` against the checklist
+- [x] Measure on v3 (read-only): class share per split, χ², PSI, rows/group, best epoch vs last epoch, seed spread
+- [x] Summary `docs/bao-cao/tom-tat-thuyet-trinh.md` + the author's Google Doc
+- [ ] Ch.3 §3.4: v3 split + class-share-per-split table + mismatch cause (rows/group)
+- [ ] Ch.3 §3.2: label-conflict groups (T24 numbers)
+- [ ] Ch.4: new bias–variance section; name data mismatch in §4.8; orthogonalization in §3.8.3; human-level `⛔`
+- [ ] Ch.2 §2.3 / Ch.4: transfer-learning comparison; Ch.5 §5.2: end-to-end choice
+- [ ] Coordinate with T25 (outline v3 is being rewritten) before editing chapters
+
+**Done when** every checklist topic has a section or a `⛔` line in the thesis, each number with its source.
+
+## Log
+- 2026-12-02 — measured: train 1.43 rows/group vs dev 1.00 / test 1.02 (repost groups land in train);
+  χ² 414.4 p<0.001, PSI train–dev 0.074; dev F1 drops 0.01–0.015 from best to last epoch; seed std 0.002–0.006.
+  Summary written to markdown and Google Doc. Chapter edits not started (T25 restructuring in progress).
