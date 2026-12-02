@@ -596,7 +596,30 @@ Ba run còn lại cùng cấu hình `-v2` (một seed, `cuda`). XLM-R chạy l�
 
 **Đọc kết quả.** RNN hơn Dense cắt đoạn ở mọi ô, ở cả 5 encoder. Bài lương tăng nhiều nhất: MAE giảm 0,49–0,81 triệu và R² log tăng khoảng 0,08–0,17 so với trung bình 5 seed Dense. Bài ngành tăng ít hơn: +0,013 (PhoBERT), +0,011 (CafeBERT), +0,012 (XLM-R), +0,040 (ViSoBERT), +0,026 (BamiBERT). CafeBERT và BamiBERT dẫn bài ngành (0,6406 và 0,6402); ViSoBERT thấp nhất ở cả ba cấu trúc. Đa nhiệm chỉ hơn đơn nhiệm ở hai ô: ngành với PhoBERT (+0,007) và lương với CafeBERT (MAE −0,10 triệu, MAE thấp nhất của mục này). Ba run lương PhoBERT, XLM-R, ViSoBERT có epoch tốt nhất 75–79 trên trần 80. Lần chạy RNN lương CafeBERT đầu tiên dừng ở epoch 53 khi desktop khởi động lại (tốt nhất epoch 52, MAE 3,568), không để lại `best.pt`; bảng ghi lần chạy lại từ đầu. Các run MTL không ghi `env.json`.
 
-> ⛔ **CHƯA CÓ SỐ LIỆU** (T23.6, T23.6b): `test` và `ext37k` của 150 run Dense (cắt bỏ và cắt đoạn).
+**Chấm `test` và ext37k (T28, Đợt 30, 2026-12-02).** Mô hình chốt `dl-mtl-cafebert-rnn-sal17chunk-s42` được chọn trên `dev` trước khi mở `test`. Mỗi run chấm `test` đúng một lần từ `best.pt` đã lưu, không huấn luyện lại; số dưới đây là test-informed và không dùng để chọn lại mô hình. Trước khi chấm, cả 165 run qua cổng: nhúng lại `dev` trên máy chấm (RTX 5080) và so với `metrics.json`; mọi run lệch dưới 1e-3. Ext37k: 6.114 tin sau khử trùng; ngành chấm strict trên 2.814 tin đơn nhãn qua bảng ánh xạ 60 → 16 chưa duyệt; lương là nhãn bạc trích bằng regex (precision 97,0 %, [10-danh-gia-ngoai.md](10-danh-gia-ngoai.md) §3.4). "(chốt)" chỉ áp dụng cho cột MTL RNN.
+
+**Dense cắt đoạn (cấu hình chính), trung bình ± sd trên 5 seed — `test` (6.056 tin) và ext37k:**
+
+| Encoder | Ngành F1 test | Ngành F1 ext37k | Lương MAE test | Lương MAE ext37k | MTL F1 test | MTL MAE test | MTL F1 ext37k | MTL MAE ext37k |
+|---|---|---|---|---|---|---|---|---|
+| PhoBERT | 0,6073 ± 0,0021 | 0,5408 ± 0,0147 | 4,402 ± 0,032 | 6,429 ± 0,426 | 0,6061 ± 0,0049 | 4,354 ± 0,049 | 0,5442 ± 0,0123 | 6,422 ± 0,281 |
+| CafeBERT | 0,6192 ± 0,0034 | 0,5418 ± 0,0370 | 4,345 ± 0,058 | 6,113 ± 0,362 | 0,6176 ± 0,0049 | 4,301 ± 0,024 | 0,5457 ± 0,0280 | 5,800 ± 0,450 |
+| XLM-R | 0,6008 ± 0,0029 | 0,5300 ± 0,0182 | 4,487 ± 0,034 | 5,544 ± 0,252 | 0,5974 ± 0,0036 | 4,457 ± 0,021 | 0,5146 ± 0,0194 | 5,527 ± 0,139 |
+| ViSoBERT | 0,5787 ± 0,0033 | 0,5123 ± 0,0072 | 4,748 ± 0,023 | 6,056 ± 0,353 | 0,5690 ± 0,0064 | 4,714 ± 0,056 | 0,5143 ± 0,0160 | 6,185 ± 0,277 |
+| BamiBERT | 0,6037 ± 0,0030 | 0,5559 ± 0,0119 | 4,461 ± 0,033 | 6,169 ± 0,139 | 0,5999 ± 0,0044 | 4,475 ± 0,036 | 0,5477 ± 0,0132 | 6,082 ± 0,307 |
+
+**RNN cắt đoạn, seed 42 — `test` và ext37k:**
+
+| Encoder | RNN ngành F1 test | ext37k | RNN lương MAE test | ext37k | MTL RNN F1 test | MAE test | F1 ext37k | MAE ext37k | ρ ext37k |
+|---|---|---|---|---|---|---|---|---|---|
+| PhoBERT | 0,6277 | 0,6544 | 3,832 | 5,552 | 0,6254 | 3,969 | 0,6134 | 5,941 | 0,608 |
+| **CafeBERT** (chốt) | 0,6314 | 0,6296 | 3,961 | 6,599 | 0,6174 | 3,932 | 0,6206 | 7,310 | 0,638 |
+| XLM-R | 0,6211 | 0,6223 | 3,909 | 6,013 | 0,6216 | 4,034 | 0,6279 | 5,350 | 0,630 |
+| ViSoBERT | 0,6156 | 0,6236 | 4,021 | 6,905 | 0,5929 | 4,176 | 0,6102 | 5,512 | 0,526 |
+| BamiBERT | 0,6195 | 0,6294 | 3,871 | 5,851 | 0,6215 | 4,029 | 0,6242 | 5,150 | 0,664 |
+
+**Đọc kết quả.** Trên `test`, thứ tự giữa các cấu trúc giữ như trên `dev`: RNN hơn Dense ở mọi encoder, rõ nhất ở bài lương (MAE 3,83–4,18 so với 4,30–4,75 triệu). Mô hình chốt có MAE `test` thấp nhất trong năm MTL RNN (3,932) nhưng macro-F1 `test` (0,6174) thấp hơn PhoBERT, XLM-R và BamiBERT. Trên ext37k, mô hình chốt có MAE kém nhất nhóm MTL RNN (7,310) dù Spearman ρ cao thứ hai (0,638): nó đoán lương thấp hơn thực tế một cách hệ thống — dự đoán/thật trung vị 0,63, lệch trung bình −6,57 triệu; trên `dev` tỉ lệ này là 0,946. Bù một hằng số trên thang log đưa MAE về 5,290. BamiBERT gần như không lệch (tỉ lệ 1,04, lệch +0,40 triệu).
+
 > ⛔ **CHƯA CÓ SỐ LIỆU** (T23): mốc không mô hình trên `splits-sal17-11c`.
 
-> **Nguồn số liệu:** `artifacts/dl-{cat,sal,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-dense-sal17{,chunk}-s{42..46}/metrics.json` và `env.json`; `artifacts/dl-{cat,sal,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-rnn-sal17chunk-s42/metrics.json`; các dòng `*-dense-sal17-*`, `*-dense-sal17chunk-*` và `*-rnn-sal17chunk-*` trong [04-results.md](04-results.md); run chết: `logs/desktop/dl-sal-cafebert-rnn-sal17chunk-s42-chet-0445.txt`; cổng vector trùng: `logs/t23-chunk-gate.txt` (đầu ra của `logs/chunk_gate.py`, desktop, 2026-11-25); phần bị cắt: `artifacts/embeddings/splits-sal17-11c/*-train-masked-len*-last4.json` (`truncated_frac`) và `logs/t23-truncation.txt` (đầu ra của `logs/measure_trunc.py`, train và dev, máy desktop, 2026-11-25).
+> **Nguồn số liệu:** `artifacts/dl-{cat,sal,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-dense-sal17{,chunk}-s{42..46}/metrics.json`, `metrics_test.json`, `external_37k/metrics.json` (cả RNN); `external_37k/predictions.parquet` của 4 MTL RNN (`scripts/t28_ext_bias.py`) và `env.json`; `artifacts/dl-{cat,sal,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-rnn-sal17chunk-s42/metrics.json`; các dòng `*-dense-sal17-*`, `*-dense-sal17chunk-*` và `*-rnn-sal17chunk-*` trong [04-results.md](04-results.md); run chết: `logs/desktop/dl-sal-cafebert-rnn-sal17chunk-s42-chet-0445.txt`; cổng vector trùng: `logs/t23-chunk-gate.txt` (đầu ra của `logs/chunk_gate.py`, desktop, 2026-11-25); phần bị cắt: `artifacts/embeddings/splits-sal17-11c/*-train-masked-len*-last4.json` (`truncated_frac`) và `logs/t23-truncation.txt` (đầu ra của `logs/measure_trunc.py`, train và dev, máy desktop, 2026-11-25).
