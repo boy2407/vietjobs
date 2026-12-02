@@ -21,3 +21,7 @@
 - 2026-12-02 — author approved the Google Doc outline. Topics go into it chapter by chapter
   (Ch.2 new §2.4 + paragraphs in 2.1/2.2; Ch.3 §3.2 label conflicts, §3.4 split-shift table; Ch.4 when built).
   One chapter per turn, stop for the author's review before the next.
+- 2026-12-02 — Ch.2 written in the thesis Doc (backup copy `14wdAUDripR3ammNmlB_7uIYm7dGEmIFuWtY3gVDORWs`):
+  transfer-learning paragraph in 2.1, end-to-end paragraph in 2.2, new 2.4 with five subsections and
+  equations (2.1)–(2.6), no new references. The five 2.4.x headings sit at list level 1; the author
+  presses Tab on each to make them 2.4.1–2.4.5 (the Docs API cannot set list nesting). Waiting for review.
