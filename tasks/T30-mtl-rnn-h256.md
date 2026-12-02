@@ -17,7 +17,7 @@ Quyết định trong phiên grilling 2026-12-02 (tác giả "bắt đầu train
 - [ ] Encode cache token cắt đoạn CafeBERT (train + dev) trên máy
 - [ ] Train run h256, có `metrics.json` + `best.pt` + `best_sal.pt`
 - [ ] Chấm ext37k cho run h256
-- [ ] Phép thử dev bỏ 8 trường
+- [x] Phép thử dev bỏ 8 trường
 - [ ] Kéo về Mac, ghi `04-results.md`, `docs/06` §5.10, file đợt 30
 
 ## Nhật ký
@@ -25,3 +25,4 @@ Quyết định trong phiên grilling 2026-12-02 (tác giả "bắt đầu train
 | Date | Who | What |
 |---|---|---|
 | 2026-12-02 | Claude | Tạo task; encode + train chạy trong tmux `t30` trên máy Đợt 30 từ 08:46 UTC |
+| 2026-12-02 | Claude | Phép thử `scripts/t30_dev_3cot.py` (dev v3, 2.422 tin, bỏ 8 trường phụ): CafeBERT MTL RNN MAE 3,508 → 5,992, R² log 0,658 → −0,111, dự đoán/thật 0,950 → 0,682, F1 0,6320 → 0,6043; BamiBERT MAE 3,700 → 4,289, R² log 0,629 → 0,538, tỉ lệ 0,983 → 1,061. Log `logs/t30-dev3cot.txt` |
