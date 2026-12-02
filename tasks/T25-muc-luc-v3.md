@@ -48,7 +48,7 @@ Quyết định chốt trong phiên grilling 2026-11-27 (Q1–Q21): sửa thẳn
   - 2.2.3 Học đa nhiệm
 - **2.3 Hàm mất mát cho dữ liệu lệch lớp và lương lệch phải**: CE + trọng số lớp hiệu dụng (β 0,999) + làm mịn nhãn 0,05; SmoothL1 β 0,1 + trọng số mẫu; α = 5.
 - **2.4 Hàm mất mát chống nhãn nhiễu** *(mục mới, theo T24)*: soft label, SCE, GCE, logit adjustment. Chỉ lý thuyết; kết quả nằm ở Ch4.
-- **2.5 Đánh giá và chẩn đoán mô hình** *(thêm 2026-12-02, T29, tác giả chọn)*: 2.5.1 mốc so sánh (đối chứng, con người, sai số Bayes); 2.5.2 độ lệch và phương sai, công thức (2.1)–(2.2); 2.5.3 phân tích lỗi, nhãn sai, lệch dữ liệu; 2.5.4 trực giao hóa. Chỉ lý thuyết; độ đo vẫn ở 4.1. Đã viết trên Doc.
+- **2.5 Đánh giá và chẩn đoán mô hình** *(thêm 2026-12-02, T29, tác giả chọn)*: 2.5.1 mốc so sánh (đối chứng, sai số Bayes; không có hiệu năng con người vì không đo); 2.5.2 độ lệch và phương sai, công thức (2.1)–(2.2); 2.5.3 phân tích lỗi, nhãn sai, lệch dữ liệu; 2.5.4 trực giao hóa. Chỉ lý thuyết; độ đo vẫn ở 4.1. Đã viết trên Doc.
 
 ### Chương 3. DỮ LIỆU VÀ HỆ THỐNG ĐỀ XUẤT
 - **3.1 Nguồn dữ liệu và kiểm toán dữ liệu**: VietJobs.csv có 48.092 tin, 18 cột, sha256 ghi trong manifest. Bảng nhóm trường.
