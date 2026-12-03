@@ -2,7 +2,7 @@
 
 **Task:** T32 ([tasks/T32-mtl-rnn-h256-4enc.md](../tasks/T32-mtl-rnn-h256-4enc.md)).
 **Script:** `scripts/vast_run_t32.sh` (encode cắt đoạn → train MTL RNN → ext37k → dev bỏ 8 trường, từng encoder).
-**Trạng thái:** ĐANG CHẠY (tmux `t32`, từ 01:28 UTC 2026-12-03).
+**Trạng thái:** MẤT MÁY — ssh bị đóng từ sau 03:47 UTC 2026-12-03, không vào lại được; không kéo được gì về Mac. Chuyển sang Đợt 32.
 
 **Máy cần:** đĩa ≥ 150 GB. Tham chiếu: CafeBERT h256 mất 3 giờ 32 phút trên RTX 5080 (Đợt 30);
 BamiBERT max-len 1024 lâu hơn. Tác giả thuê.
@@ -46,8 +46,8 @@ ssh -p PORT root@IP "cd /workspace/vietjobs && tar czf - artifacts/dl-mtl-*-rnn-
 | 1 | Thuê máy; kiểm `nvidia-smi`, `df -h / /workspace`, `free -g` | xong |
 | 2 | venv, `pytest -q`, ghi phiên bản thư viện vào đây | xong |
 | 3 | Tải lên (263 MB, thiếu `splits-sal17/dev.csv`) | xong |
-| 4 | `vast_run_t32.sh` trong tmux `t32`: phobert → visobert → bamibert (xlmr chuyển sang desktop, 02:25 UTC dừng sau epoch 22 rồi chạy lại `vast_run_t32.sh phobert visobert bamibert`; PhoBERT chạy tiếp từ epoch 23 bằng `--resume`) | đang chạy |
-| 5 | Kéo về Mac, `torch.load` `best.pt` + `best_sal.pt` | chưa |
+| 4 | `vast_run_t32.sh` trong tmux `t32`: phobert → visobert → bamibert (xlmr chuyển sang desktop, 02:25 UTC dừng sau epoch 22 rồi chạy lại `vast_run_t32.sh phobert visobert bamibert`; PhoBERT chạy tiếp từ epoch 23 bằng `--resume`) | dừng: mất máy ở PhoBERT epoch 56 (lần đọc cuối 03:47 UTC: F1 tốt nhất 0,6390 epoch 19, MAE 3,548 epoch 45; số giữa chừng, không có `metrics.json`) |
+| 5 | Kéo về Mac, `torch.load` `best.pt` + `best_sal.pt` | không làm được (mất máy) |
 | 6 | Tác giả chấm `test` (`scripts/t30_test.py --confirm-test`), kéo `metrics_test.json` | chưa |
 | 7 | Checklist `vast/README.md` → báo tác giả destroy | chưa |
 
