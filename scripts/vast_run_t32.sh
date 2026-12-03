@@ -16,7 +16,7 @@ export PYTHONPATH=src VIETJOBS_SPLITS=splits-sal17-11c
 PY=${PY:-/venv/main/bin/python}
 TMP=${TMP:-/workspace/tmp32}
 mkdir -p logs artifacts $TMP
-LOG=logs/t32.txt
+LOG=${LOG:-logs/t32.txt}
 say() { echo "[$(date -u +%H:%M)] $*" | tee -a $LOG; }
 
 COMMON="--last4 --lr 3e-4 --weight-decay 0.01 --dropout 0.3 --epochs 80 --patience 12"
@@ -48,13 +48,13 @@ run_enc() {
     say "BO QUA ext37k $rid (da co)"
   else
     say "EXT37K $rid"
-    $PY scripts/t30_ext37k.py --tmp $TMP $rid 2>&1 | tee -a logs/t32-ext.txt | grep -aE "DEV|EXT|Error" || true
+    $PY scripts/t30_ext37k.py --tmp $TMP $rid 2>&1 | tee -a ${LOG%.txt}-ext.txt | grep -aE "DEV|EXT|Error" || true
   fi
-  if grep -q "^$rid dev3cot" logs/t32-dev3cot.txt 2>/dev/null; then
+  if grep -q "^$rid dev3cot" ${LOG%.txt}-dev3cot.txt 2>/dev/null; then
     say "BO QUA dev3cot $rid (da co)"
   else
     say "DEV3COT $rid"
-    $PY scripts/t30_dev_3cot.py --tmp $TMP $rid 2>&1 | tee -a logs/t32-dev3cot.txt | grep -aE "^dl-|Error" || true
+    $PY scripts/t30_dev_3cot.py --tmp $TMP $rid 2>&1 | tee -a ${LOG%.txt}-dev3cot.txt | grep -aE "^dl-|Error" || true
   fi
   # Cache token của encoder này: train/dev trong artifacts/embeddings, dev/dev3cot/ext37k trong $TMP.
   find artifacts/embeddings -name "*masked-len${L}-last4-chunk-tok.f16.npy" -delete
