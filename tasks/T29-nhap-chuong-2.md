@@ -147,8 +147,9 @@ lớn gấp 10 lần nặng gấp 100 lần, nên vài tin bất thường đủ
 
 ### 2.4. Xử lý nhãn nhiễu
 
-Mục 3.2 cho thấy có những tin giống hệt nhau về nội dung nhưng lại được gán vào các ngành
-khác nhau. Đó là nhãn nhiễu: người đăng tin chọn ngành theo cách hiểu riêng. Đề tài không
+Nhãn nhiễu là nhãn không khớp với nội dung của mẫu. Với tin tuyển dụng, nhãn ngành do
+người đăng tin tự chọn theo cách hiểu riêng, nên cùng một nội dung có thể mang những nhãn
+ngành khác nhau. Đề tài không
 sửa nhãn, mà thử hai cách thay đổi cách học để mô hình bớt bị nhãn nhiễu ảnh hưởng. Cả hai
 được thử trên CafeBERT với đầu Dense, mỗi cách 5 lần với 5 hạt giống ngẫu nhiên.
 
