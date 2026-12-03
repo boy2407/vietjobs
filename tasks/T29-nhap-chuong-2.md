@@ -145,7 +145,7 @@ mà đoán log1p(lương); phép log nén các mức lương cao lại gần ph�
 sai số bình phương bằng hàm Huber [8] (SmoothL1). Sai số bình phương phạt một sai lệch
 lớn gấp 10 lần nặng gấp 100 lần, nên vài tin bất thường đủ để kéo lệch cả mô hình. Hàm Huber phạt theo bình phương khi sai ít, nhưng chỉ phạt tuyến tính khi sai nhiều.
 
-### 2.4. Hàm mất mát chống nhãn nhiễu
+### 2.4. Xử lý nhãn nhiễu
 
 Mục 3.2 cho thấy có những tin giống hệt nhau về nội dung nhưng lại được gán vào các ngành
 khác nhau. Đó là nhãn nhiễu: người đăng tin chọn ngành theo cách hiểu riêng. Đề tài không
