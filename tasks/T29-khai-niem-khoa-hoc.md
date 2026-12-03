@@ -68,3 +68,5 @@
   results from the final model `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (dev 0.6425 / 3.48 tr, 37.7 % below the
   5.586 tr median floor of `floors-sal17-11c.json`; test 0.6262 / 3.85 tr); placeholder line removed.
   VietJobs-37K left out pending the author (crosswalk still marked draft in its 04-results row).
+- 2026-12-03 — author: VietJobs-37K goes into the abstract — macro-F1 0.6291 (strict, 2,814 rows), MAE 5.99 tr
+  (6,114 rows), from `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/external_37k/metrics.json`.
