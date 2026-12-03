@@ -1,0 +1,56 @@
+# Đợt 31 — T32: MTL RNN h256 / conv 64 cho 4 encoder
+
+**Task:** T32 ([tasks/T32-mtl-rnn-h256-4enc.md](../tasks/T32-mtl-rnn-h256-4enc.md)).
+**Script:** `scripts/vast_run_t32.sh` (encode cắt đoạn → train MTL RNN → ext37k → dev bỏ 8 trường, từng encoder).
+**Trạng thái:** CHƯA THUÊ.
+
+**Máy cần:** đĩa ≥ 150 GB. Tham chiếu: CafeBERT h256 mất 3 giờ 32 phút trên RTX 5080 (Đợt 30);
+BamiBERT max-len 1024 lâu hơn. Tác giả thuê.
+
+**Máy thuê:** —
+
+## File tải lên
+
+- `src/`, `scripts/`, `tests/`, `resources/`, `requirements-dl.txt`, `pyproject.toml`, `docs/04-results.md`
+- `data/processed/manifest.json`, `data/processed/splits-sal17-11c/` (train, dev, test, manifest; `test.csv` chỉ đọc)
+- `data/processed/splits-sal17/dev.csv` (dev bỏ 8 trường)
+- `data/external/vietjobs37k/ext37k-sal.csv`, `crosswalk_60_to_16.json`
+- `artifacts/dl-mtl-{phobert,xlmr,visobert,bamibert}-rnn-sal17chunk-s42/config.json` (diff cấu hình)
+
+## Lệnh (thay PORT, IP)
+
+```bash
+# tải lên
+tar czf - src scripts tests resources requirements-dl.txt pyproject.toml docs/04-results.md \
+  data/processed/manifest.json data/processed/splits-sal17-11c data/processed/splits-sal17/dev.csv \
+  data/external/vietjobs37k/ext37k-sal.csv data/external/vietjobs37k/crosswalk_60_to_16.json \
+  artifacts/dl-mtl-{phobert,xlmr,visobert,bamibert}-rnn-sal17chunk-s42/config.json \
+  | ssh -p PORT root@IP 'mkdir -p /workspace/vietjobs && cd /workspace/vietjobs && tar xzf -'
+
+# trên máy, trong tmux t32
+cd /workspace/vietjobs && bash scripts/vast_run_t32.sh 2>&1 | tee -a logs/t32.txt
+
+# kéo về
+ssh -p PORT root@IP "cd /workspace/vietjobs && tar czf - artifacts/dl-mtl-*-rnn-sal17chunk-h256-s42 logs" | tar xzf - -C .
+```
+
+## Bước
+
+| Bước | Việc | Trạng thái |
+|---|---|---|
+| 1 | Thuê máy; kiểm `nvidia-smi`, `df -h / /workspace`, `free -g` | chưa |
+| 2 | venv, `pytest -q`, ghi phiên bản thư viện vào đây | chưa |
+| 3 | Tải lên | chưa |
+| 4 | `vast_run_t32.sh` trong tmux `t32`: phobert → xlmr → visobert → bamibert | chưa |
+| 5 | Kéo về Mac, `torch.load` `best.pt` + `best_sal.pt` | chưa |
+| 6 | Tác giả chấm `test` (`scripts/t30_test.py --confirm-test`), kéo `metrics_test.json` | chưa |
+| 7 | Checklist `vast/README.md` → báo tác giả destroy | chưa |
+
+## Run (seed 42; số từ `metrics.json`, `external_37k/metrics.json`)
+
+| Run | Dev F1 | Dev MAE | Epoch tốt nhất (F1 / MAE) | Ext37k F1 strict | Ext37k MAE | Thời gian |
+|---|---|---|---|---|---|---|
+| dl-mtl-phobert-rnn-sal17chunk-h256-s42 | | | | | | |
+| dl-mtl-xlmr-rnn-sal17chunk-h256-s42 | | | | | | |
+| dl-mtl-visobert-rnn-sal17chunk-h256-s42 | | | | | | |
+| dl-mtl-bamibert-rnn-sal17chunk-h256-s42 | | | | | | |

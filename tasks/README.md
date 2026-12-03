@@ -25,3 +25,4 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T29 | Course concepts into the thesis + presentation summary ([sheet](T29-khai-niem-khoa-hoc.md)) | doing (summary done, chapters pending) | Claude (main session) | 2026-12-02 |
 | T30 | MTL RNN CafeBERT v3 hidden 256 / conv 64, chẩn đoán lệch lương ext37k ([sheet](T30-mtl-rnn-h256.md)) | doing | Claude | 2026-12-02 |
 | T31 | So sánh hai bộ dữ liệu v2 (`splits/`) và v3 (`splits-sal17-11c/`): bước dựng, đầu vào, phân bố, run CafeBERT ([sheet](T31-so-sanh-v2-v3.md)) | done | Claude (main session) | 2026-12-02 |
+| T32 | MTL RNN h256 / conv 64 cho PhoBERT, XLM-R, ViSoBERT, BamiBERT trên v3, chẩn đoán sau T30 ([sheet](T32-mtl-rnn-h256-4enc.md)) | doing (chờ thuê Đợt 31) | Claude | 2026-12-03 |

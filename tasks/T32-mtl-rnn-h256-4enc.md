@@ -1,0 +1,46 @@
+# T32 — MTL RNN h256 / conv 64 cho 4 encoder còn lại (chẩn đoán)
+
+Tác giả giao 2026-12-03, sau T30 ([sheet](T30-mtl-rnn-h256.md)).
+
+## Mục tiêu
+
+T30 cho thấy CafeBERT MTL RNN h256 / conv 64 hơn h100 / conv 50 trên dev (F1 0,6425 vs 0,6320;
+MAE 3,480 vs 3,508), test (F1 0,6262 vs 0,6174; MAE 3,847 vs 3,932) và ext37k (MAE 5,994 vs 7,310).
+T32 kiểm xem hiệu ứng đó có lặp lại ở PhoBERT, XLM-R, ViSoBERT, BamiBERT không.
+
+**Chỉ chẩn đoán:** không thay mô hình chốt `dl-mtl-cafebert-rnn-sal17chunk-s42` (chọn trên dev trước
+khi mở test). Không chọn lại mô hình dựa trên `test` hay ext37k. Số v3 không so trực tiếp với số trên
+`splits/` (v2) (AGENTS.md Rule 5 mục 7).
+
+## Cấu hình
+
+Lược đồ v3 (`VIETJOBS_SPLITS=splits-sal17-11c`), cắt đoạn, `last4`, cùng loss, 80 epoch, patience 12,
+seed 42 — giống hệt run h100 `dl-mtl-{enc}-rnn-sal17chunk-s42`, chỉ đổi `--hidden 100 → 256`,
+`--conv-channels 50 → 64`. Script: `scripts/vast_run_t32.sh`; máy: Đợt 31
+([vast/dot-31-t32-mtl-rnn-h256.md](../vast/dot-31-t32-mtl-rnn-h256.md)).
+
+| Encoder | max-len | batch encode | Run ID |
+|---|---|---|---|
+| phobert | 256 | 64 | `dl-mtl-phobert-rnn-sal17chunk-h256-s42` |
+| xlmr | 512 | 32 | `dl-mtl-xlmr-rnn-sal17chunk-h256-s42` |
+| visobert | 512 | 32 | `dl-mtl-visobert-rnn-sal17chunk-h256-s42` |
+| bamibert | 1024 | 16 | `dl-mtl-bamibert-rnn-sal17chunk-h256-s42` |
+
+## Checklist
+
+- [x] Script `scripts/vast_run_t32.sh`, sheet này, file Đợt 31 (`CHƯA THUÊ`)
+- [ ] Thuê máy (tác giả), upload, `pytest -q`, ghi phiên bản thư viện
+- [ ] 4 run có `metrics.json` + `best.pt` + `best_sal.pt`
+- [ ] `config.json` mỗi run chỉ khác run h100 ở `hidden`, `conv_channels`, `run_id`
+- [ ] Ext37k (`scripts/t30_ext37k.py`, cổng dev KHỚP) và dev bỏ 8 trường (`scripts/t30_dev_3cot.py`)
+- [ ] Kéo về, `torch.load` hai checkpoint mỗi run, ghi `04-results.md` (dòng dev + `-ext37k`)
+- [ ] Chấm `test` (tác giả gõ `scripts/t30_test.py --confirm-test`), dòng `-test` test-informed
+- [ ] `scripts/export_runs.py`; bảng h100 vs h256 cho 5 encoder
+- [ ] Checklist `vast/README.md` qua → báo tác giả destroy
+- [ ] `docs/06` §5.10 (chỉ khi tác giả bảo)
+
+## Nhật ký
+
+| Date | Who | What |
+|---|---|---|
+| 2026-12-03 | Claude | Tạo task, script `scripts/vast_run_t32.sh` (giai đoạn rnn của `vast_run_t23.sh`, chỉ MTL, thêm chấm ext37k + dev bỏ 8 trường sau mỗi run, xoá cache token theo encoder). Chờ thuê máy |
