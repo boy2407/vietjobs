@@ -46,3 +46,9 @@ Splitting a posting that is longer than the encoder's length limit into consecut
 non-overlapping pieces so that every token of the posting is read; a posting that fits in one
 piece is read exactly as under cắt bỏ.
 _Avoid_: cắt trượt, sliding window (the pieces do not overlap)
+
+**Trần xấp xỉ** (approximate ceiling):
+The macro-F1 reached on train by predicting, for every posting, the majority label among the
+postings with the same title, description and requirements; best for accuracy, not a strict upper
+bound on macro-F1.
+_Avoid_: cận trên, trần (without qualification)
