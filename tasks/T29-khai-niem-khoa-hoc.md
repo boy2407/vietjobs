@@ -49,3 +49,7 @@
   `scripts/t29_variance_v3.py` → `artifacts/eda/variance-v3.json` (seed sd 0.0023–0.0068 macro-F1 over 14 five-seed
   families; best−last dev macro-F1 drop median 0.0110, range 0.0003–0.0299 over 81 runs; final model 0.0264, best epoch 19/80).
   Not yet written to the Doc (gws re-login pending).
+- 2026-12-03 — Ch.2 written into the Doc from `tasks/T29-nhap-chuong-2.md` (backup copy
+  `10I26PnKtZN7IpdBnhSC_RHFJiMMStaeLsgdv8PLPAAg`). Headings, numbering and heading ids kept; body replaced
+  section by section; equations (2.1)–(2.4) centred, italic, with sub/superscripts. 2.1.3 list turned into
+  prose and the 2.5 intro paragraph dropped (author removed a generic intro before). Waiting for review.

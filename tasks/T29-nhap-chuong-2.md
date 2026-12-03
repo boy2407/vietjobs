@@ -53,12 +53,10 @@ dẫn tới lựa chọn này.
 #### 2.1.3. Các bộ mã hóa đối chiếu: ViSoBERT, XLM-R, BamiBERT
 
 Để biết lựa chọn bộ mã hóa có đúng không, đề tài so sánh thêm ba mô hình, cả ba đều đọc
-văn bản chưa tách từ:
-
-- ViSoBERT [16]: học trên văn bản mạng xã hội tiếng Việt; đọc tối đa 512 token.
-- XLM-R [17] bản cơ sở: mô hình đa ngữ, cùng họ với CafeBERT nhưng nhỏ hơn (768 chiều);
-  đọc tối đa 512 token.
-- BamiBERT [18]: mô hình cho tiếng Việt; đọc tối đa 1.024 token.
+văn bản chưa tách từ. ViSoBERT [16] học trên văn bản mạng xã hội tiếng Việt và đọc tối đa
+512 token. XLM-R [17] bản cơ sở là mô hình đa ngữ, cùng họ với CafeBERT nhưng nhỏ hơn
+(768 chiều), đọc tối đa 512 token. BamiBERT [18] là mô hình cho tiếng Việt, đọc tối đa
+1.024 token.
 
 #### 2.1.4. Xử lý tin dài: cắt bỏ và cắt đoạn
 
@@ -189,9 +187,6 @@ SCE và GCE dùng tham số mặc định của bài báo gốc; điều chỉnh
 Không tham số nào được tinh chỉnh thêm. Tiêu chí chấp nhận được đặt trước khi xem kết quả; kết quả ở mục 4.6.
 
 ### 2.5. Đánh giá và chẩn đoán mô hình
-
-Có một con số đánh giá chưa đủ. Cần biết con số đó cao hay thấp so với cái gì, và nếu
-còn thấp thì vì sao, để biết nên sửa chỗ nào.
 
 #### 2.5.1. Mốc so sánh: mô hình đối chứng và sai số Bayes
 
