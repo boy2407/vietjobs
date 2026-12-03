@@ -44,3 +44,8 @@
   3.2.4 Tiền xử lý tiếng Việt (Bảng 3.4), Bảng 3.6 class share per split; old split Bảng 3.3 removed (⛔ T21 on v3);
   Bảng 3.1 roles fixed for 11 columns; dev size of nhóm_nghề_khác 25 → 14; tables renumbered 3.3–3.9.
   Next: pass 2 (3.3 EDA on v3 = T27), pass 3 (3.4 Mô tả hệ thống). Waiting for review.
+- 2026-12-03 — Ch.2 rewritten as a draft, `tasks/T29-nhap-chuong-2.md` (author's voice, no icons, v3 only), checked with
+  the new skills `kiem-tra-van` and `kiem-tra-chinh-xac`; 7 findings fixed. Variance signals now have a file:
+  `scripts/t29_variance_v3.py` → `artifacts/eda/variance-v3.json` (seed sd 0.0023–0.0068 macro-F1 over 14 five-seed
+  families; best−last dev macro-F1 drop median 0.0110, range 0.0003–0.0299 over 81 runs; final model 0.0264, best epoch 19/80).
+  Not yet written to the Doc (gws re-login pending).
