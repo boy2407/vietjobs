@@ -46,7 +46,7 @@ ssh -p PORT root@IP "cd /workspace/vietjobs && tar czf - artifacts/dl-mtl-*-rnn-
 | 1 | Thuê máy; kiểm `nvidia-smi`, `df -h / /workspace`, `free -g` | xong |
 | 2 | venv, `pytest -q`, ghi phiên bản thư viện vào đây | xong |
 | 3 | Tải lên (263 MB, thiếu `splits-sal17/dev.csv`) | xong |
-| 4 | `vast_run_t32.sh` trong tmux `t32`: phobert → xlmr → visobert → bamibert | đang chạy (01:28 UTC: encode phobert) |
+| 4 | `vast_run_t32.sh` trong tmux `t32`: phobert → visobert → bamibert (xlmr chuyển sang desktop, 02:25 UTC dừng sau epoch 22 rồi chạy lại `vast_run_t32.sh phobert visobert bamibert`; PhoBERT chạy tiếp từ epoch 23 bằng `--resume`) | đang chạy |
 | 5 | Kéo về Mac, `torch.load` `best.pt` + `best_sal.pt` | chưa |
 | 6 | Tác giả chấm `test` (`scripts/t30_test.py --confirm-test`), kéo `metrics_test.json` | chưa |
 | 7 | Checklist `vast/README.md` → báo tác giả destroy | chưa |

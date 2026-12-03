@@ -44,3 +44,4 @@ seed 42 — giống hệt run h100 `dl-mtl-{enc}-rnn-sal17chunk-s42`, chỉ đ�
 | Date | Who | What |
 |---|---|---|
 | 2026-12-03 | Claude | Tạo task, script `scripts/vast_run_t32.sh` (giai đoạn rnn của `vast_run_t23.sh`, chỉ MTL, thêm chấm ext37k + dev bỏ 8 trường sau mỗi run, xoá cache token theo encoder). Chờ thuê máy |
+| 2026-12-03 | Claude | Đợt 31 (RTX 5080) chạy từ 01:28 UTC; PhoBERT ~139 s/epoch. Tác giả: XLM-R train trên desktop Windows (cùng máy với run h100 của XLM-R; ext37k, dev bỏ 8 trường và `test` chấm trên desktop). 02:25 UTC dừng script vast ngay sau epoch 22 (đã ghi `last.pt`), chạy lại với `phobert visobert bamibert`; PhoBERT tiếp từ epoch 23 |
