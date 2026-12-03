@@ -149,7 +149,7 @@ lớn gấp 10 lần nặng gấp 100 lần, nên vài tin bất thường đủ
 
 Mục 3.2 cho thấy có những tin giống hệt nhau về nội dung nhưng lại được gán vào các ngành
 khác nhau. Đó là nhãn nhiễu: người đăng tin chọn ngành theo cách hiểu riêng. Đề tài không
-sửa nhãn, mà thử bốn cách thay đổi cách học để mô hình bớt bị nhãn nhiễu ảnh hưởng. Cả bốn
+sửa nhãn, mà thử hai cách thay đổi cách học để mô hình bớt bị nhãn nhiễu ảnh hưởng. Cả hai
 được thử trên CafeBERT với đầu Dense, mỗi cách 5 lần với 5 hạt giống ngẫu nhiên.
 
 **Nhãn mềm theo nhóm.** Các tin có cùng tiêu đề, mô tả và yêu cầu được gom thành nhóm.
@@ -157,34 +157,16 @@ Nếu một nhóm có ba tin, hai tin gán “kinh doanh” và một tin gán �
 mô hình được dạy cho mỗi tin trong nhóm là “2/3 kinh doanh, 1/3 dịch vụ”, thay vì một
 nhãn duy nhất. Tin không có bản sao giữ nguyên nhãn cũ.
 
-**Symmetric Cross-Entropy (SCE).** CE có một nhược điểm với nhãn sai: nếu nhãn sai mà mô
-hình lại đoán đúng, CE phạt rất nặng và kéo mô hình về phía nhãn sai. SCE cộng thêm một
-thành phần ngược chiều (RCE) có mức phạt bị chặn trên:
-
-L_SCE = α · CE + β · RCE,  RCE = −Σ_k p_k · log y_k        (2.2)
-
-với p là xác suất mô hình dự đoán, y là nhãn; log 0 được thay bằng A = −4 để tránh vô
-cực. Đề tài dùng α = 0,1 và β = 1.
-
-**Generalized Cross-Entropy (GCE).** GCE là một hàm nằm giữa CE và sai số tuyệt đối:
-
-L_GCE = (1 − p_y^q) / q,  q = 0,7        (2.3)
-
-Khi q gần 0, GCE giống CE: học nhanh nhưng dễ bị nhãn sai kéo đi. Khi q = 1, GCE thành
-sai số tuyệt đối: ít bị nhãn sai ảnh hưởng nhưng học chậm. q = 0,7 là điểm cân bằng
-giữa hai đầu.
-
 **Điều chỉnh logit sau huấn luyện.** Cách này không đổi quá trình học mà chỉ đổi bước
 dự đoán. Mô hình học trên dữ liệu lệch thường thiên vị ngành đông. Khi dự đoán, phần thiên
 vị đó được trừ bớt:
 
-ŷ = argmax_k (z_k − τ · log π_k),  τ = 1        (2.4)
+ŷ = argmax_k (z_k − τ · log π_k),  τ = 1        (2.2)
 
 với z_k là điểm mô hình cho ngành k và π_k là tỷ lệ ngành k trong tập huấn luyện. Ngành
 càng đông thì bị trừ càng nhiều.
 
-SCE và GCE dùng tham số mặc định của bài báo gốc; điều chỉnh logit dùng τ = 1 cố định.
-Không tham số nào được tinh chỉnh thêm. Tiêu chí chấp nhận được đặt trước khi xem kết quả; kết quả ở mục 4.6.
+Điều chỉnh logit dùng τ = 1 cố định, không tinh chỉnh thêm. Tiêu chí chấp nhận được đặt trước khi xem kết quả; kết quả ở mục 4.6.
 
 ### 2.5. Đánh giá và chẩn đoán mô hình
 

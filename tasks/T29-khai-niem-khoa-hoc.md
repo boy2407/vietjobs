@@ -57,3 +57,5 @@
   why BERT [19], then the two job/salary works [13], [14], then the gap. Bảng 1.1 and the world-research
   placeholder removed; MỤC LỤC lines 1.4.1/1.4.2 removed. Body numbering now matches MỤC LỤC (1.5 = thách thức).
   Backup `1-9QsobgwOtKqPF76yBpqh7Tv4DAhfQlXTRAWk7PGDfo`. Draft `tasks/T29-nhap-chuong-1-muc-1.4.md`.
+- 2026-12-03 — author: drop SCE and GCE from the thesis (the final model uses CE only). Removed from 2.4 in the
+  Doc and the draft; 2.4 keeps group soft labels and logit adjustment (both run in T24); logit equation now (2.2).
