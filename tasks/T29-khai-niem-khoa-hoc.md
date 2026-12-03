@@ -53,3 +53,7 @@
   `10I26PnKtZN7IpdBnhSC_RHFJiMMStaeLsgdv8PLPAAg`). Headings, numbering and heading ids kept; body replaced
   section by section; equations (2.1)–(2.4) centred, italic, with sub/superscripts. 2.1.3 list turned into
   prose and the 2.5 intro paragraph dropped (author removed a generic intro before). Waiting for review.
+- 2026-12-03 — Ch.1: 1.4 merged with its two sub-headings (which rendered as 1.5/1.6 in the body) into one 1.4:
+  why BERT [19], then the two job/salary works [13], [14], then the gap. Bảng 1.1 and the world-research
+  placeholder removed; MỤC LỤC lines 1.4.1/1.4.2 removed. Body numbering now matches MỤC LỤC (1.5 = thách thức).
+  Backup `1-9QsobgwOtKqPF76yBpqh7Tv4DAhfQlXTRAWk7PGDfo`. Draft `tasks/T29-nhap-chuong-1-muc-1.4.md`.
