@@ -47,7 +47,7 @@ Quyết định chốt trong phiên grilling 2026-11-27 (Q1–Q21): sửa thẳn
   - 2.2.2 BiGRU, BiLSTM và CNN
   - 2.2.3 Học đa nhiệm
 - **2.3 Hàm mất mát cho dữ liệu lệch lớp và lương lệch phải**: CE + trọng số lớp hiệu dụng (β 0,999) + làm mịn nhãn 0,05; SmoothL1 β 0,1 + trọng số mẫu; α = 5.
-- **2.4 Xử lý nhãn nhiễu** *(mục mới, theo T24)*: soft label, logit adjustment (SCE, GCE bỏ theo tác giả 2026-12-03). Chỉ lý thuyết; kết quả nằm ở Ch4.
+- **2.4 Xử lý nhãn nhiễu** *(mục mới, theo T24)*: soft label, SCE, GCE, logit adjustment (tác giả đưa SCE, GCE trở lại 2026-12-03). Chỉ lý thuyết; kết quả và lý do không chọn nằm ở 3.2.2.
 - **2.5 Đánh giá và chẩn đoán mô hình** *(thêm 2026-12-02, T29, tác giả chọn)*: 2.5.1 mốc so sánh (đối chứng, sai số Bayes; không có hiệu năng con người vì không đo); 2.5.2 độ lệch và phương sai, công thức (2.1)–(2.2); 2.5.3 phân tích lỗi, nhãn sai, lệch dữ liệu; 2.5.4 trực giao hóa. Chỉ lý thuyết; độ đo vẫn ở 4.1. Đã viết trên Doc.
 
 ### Chương 3. DỮ LIỆU VÀ HỆ THỐNG ĐỀ XUẤT
@@ -87,7 +87,7 @@ Quyết định chốt trong phiên grilling 2026-11-27 (Q1–Q21): sửa thẳn
   - 4.5.1 RNN đơn nhiệm (5 bộ mã hóa `⛔ XLM-R, ViSoBERT`)
   - 4.5.2 Đa nhiệm RNN
   - → **Lý do chọn mô hình chốt** `⛔`, theo quy tắc Q17.
-- **4.6 Thử nghiệm xử lý nhãn nhiễu (T24)**: base / soft / logit adjustment (SCE, GCE bỏ theo tác giả 2026-12-03). Không biến thể nào đạt mức +0,01 (vẫn báo cáo kết quả không đạt).
+- **4.6 Thử nghiệm xử lý nhãn nhiễu (T24)**: base / soft / SCE / GCE / logit adjustment. Từ 2026-12-03 kết quả đã viết ở 3.2.2 theo tác giả; mục này còn cần hay không do tác giả quyết. Thử trên CafeBERT Dense, cùng dữ liệu v3 với mô hình chốt; không biến thể nào đạt mức +0,01 nên không đưa lên mô hình chốt RNN đa nhiệm (tác giả chốt 2026-12-03; vẫn báo cáo kết quả không đạt).
 - **4.7 Kết quả end to end của mô hình chốt** *(5.4 cũ)*
   - 4.7.1 Kết quả trên dev
   - 4.7.2 Kết quả trên test `⛔ (T23.11)`

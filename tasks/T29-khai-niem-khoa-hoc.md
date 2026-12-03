@@ -71,3 +71,9 @@
 - 2026-12-03 — author: VietJobs-37K goes into the abstract — macro-F1 0.6291 (strict, 2,814 rows), MAE 5.99 tr
   (6,114 rows), from `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/external_37k/metrics.json`.
 - 2026-12-03 — author: the VietJobs-37K sentence also goes into 1.9 (Đóng góp).
+- 2026-12-03 — author (pasted plan + answers): SCE and GCE back in 2.4; 2.4 rewritten (random vs inconsistent
+  labels and the ceiling; soft labels q_k = n_{g,k}/n_g with weighted CE (2.2)–(2.3); SCE (2.4); GCE (2.5); logit
+  adjustment (2.6) with the double-correction note; acceptance rule). 3.2.2 extended: no-relabel rule, new Bảng 3.4
+  (five conflict pairs, `scripts/t24_pairs.py`), results of the four methods, why none was kept, three limitations.
+  Tables 3.4–3.9 renumbered 3.5–3.10. Backup `1iYu-zwWdqzt1--UehX2cphnB2Xj48pv5jMsTWJqt2l8`.
+  The DANH MỤC BẢNG is a Docs table-of-contents element: the author refreshes it in the Docs UI.

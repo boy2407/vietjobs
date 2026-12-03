@@ -36,14 +36,22 @@ def main() -> None:
         assert (pred == d["y_pred"].to_numpy()).all(), "proba columns not in sorted label order"
         adj = np.log(np.clip(proba, 1e-12, None)) - TAU * log_prior
         y = d["y_true"].map({c: i for i, c in enumerate(labels)}).to_numpy()
+        small = np.argsort(prior)[:5]  # the five smallest classes in train
         rows[s] = {"base": f1_score(y, proba.argmax(1), average="macro"),
-                   "adjusted": f1_score(y, adj.argmax(1), average="macro")}
+                   "adjusted": f1_score(y, adj.argmax(1), average="macro"),
+                   "share_true_in_5_smallest": float(np.isin(y, small).mean()),
+                   "share_pred_in_5_smallest_base": float(np.isin(proba.argmax(1), small).mean()),
+                   "share_pred_in_5_smallest_adjusted": float(np.isin(adj.argmax(1), small).mean())}
     base = np.array([r["base"] for r in rows.values()])
     adj = np.array([r["adjusted"] for r in rows.values()])
     out = {"tau": TAU, "prior": "train class share", "n_dev": int(len(y)), "per_seed": rows,
            "base_mean": base.mean(), "base_sd": base.std(ddof=1),
            "adjusted_mean": adj.mean(), "adjusted_sd": adj.std(ddof=1),
-           "delta_mean": (adj - base).mean(), "delta_sd": (adj - base).std(ddof=1)}
+           "delta_mean": (adj - base).mean(), "delta_sd": (adj - base).std(ddof=1),
+           "share_pred_in_5_smallest_adjusted_mean":
+               float(np.mean([r["share_pred_in_5_smallest_adjusted"] for r in rows.values()])),
+           "share_pred_in_5_smallest_base_mean":
+               float(np.mean([r["share_pred_in_5_smallest_base"] for r in rows.values()]))}
     OUT.write_text(json.dumps(out, indent=2, ensure_ascii=False))
     print(json.dumps({k: v for k, v in out.items() if k != "per_seed"}, indent=2))
 

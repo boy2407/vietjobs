@@ -146,27 +146,45 @@ lớn gấp 10 lần nặng gấp 100 lần, nên vài tin bất thường đủ
 
 ### 2.4. Xử lý nhãn nhiễu
 
-Nhãn nhiễu là nhãn không khớp với nội dung của mẫu. Với tin tuyển dụng, nhãn ngành do
-người đăng tin tự chọn theo cách hiểu riêng, nên cùng một nội dung có thể mang những nhãn
-ngành khác nhau. Đề tài không
-sửa nhãn, mà thử hai cách thay đổi cách học để mô hình bớt bị nhãn nhiễu ảnh hưởng. Cả hai
-được thử trên CafeBERT với đầu Dense, mỗi cách 5 lần với 5 hạt giống ngẫu nhiên.
+Nhãn nhiễu là nhãn không khớp với nội dung của mẫu. Có hai dạng cần phân biệt. Dạng thứ nhất là nhãn sai ngẫu nhiên: một số ít mẫu bị gán nhầm, rải rác và không theo quy luật. Mô hình học sâu chịu được dạng này ở mức thấp, vì các mẫu đúng xung quanh vẫn chiếm đa số. Dạng thứ hai là nhãn không nhất quán: cùng một nội dung nhưng được gán vào những lớp khác nhau. Với tin tuyển dụng, nhãn ngành do người đăng tin tự chọn theo cách hiểu riêng, nên dạng thứ hai xuất hiện thường xuyên.
 
-**Nhãn mềm theo nhóm.** Các tin có cùng tiêu đề, mô tả và yêu cầu được gom thành nhóm.
-Nếu một nhóm có ba tin, hai tin gán “kinh doanh” và một tin gán “dịch vụ”, thì đáp án mà
-mô hình được dạy cho mỗi tin trong nhóm là “2/3 kinh doanh, 1/3 dịch vụ”, thay vì một
-nhãn duy nhất. Tin không có bản sao giữ nguyên nhãn cũ.
+Nhãn không nhất quán tạo ra một mức trần cho mọi mô hình. Khi nhiều tin có cùng văn bản nhưng mang các nhãn khác nhau, mô hình chỉ đọc văn bản đó chỉ trả về được một nhãn cho cả nhóm. Cách tốt nhất là chọn nhãn chiếm đa số trong nhóm, và các tin mang nhãn còn lại chắc chắn bị tính sai. Vì vậy, gom các tin cùng văn bản rồi đoán nhãn đa số của mỗi nhóm cho ra mức trần mà dữ liệu cho phép (mục 2.5.1).
 
-**Điều chỉnh logit sau huấn luyện.** Cách này không đổi quá trình học mà chỉ đổi bước
-dự đoán. Mô hình học trên dữ liệu lệch thường thiên vị ngành đông. Khi dự đoán, phần thiên
-vị đó được trừ bớt:
+Đề tài không sửa nhãn, mà thử bốn cách thay đổi cách học hoặc cách dự đoán. Cả bốn được thử trên CafeBERT với đầu Dense, mỗi cách 5 lần với 5 hạt giống ngẫu nhiên.
 
-ŷ = argmax_k (z_k − τ · log π_k),  τ = 1        (2.2)
+**Nhãn mềm theo nhóm.** Các tin có cùng tiêu đề, mô tả và yêu cầu được gom thành một nhóm g. Thay vì một nhãn duy nhất, đáp án mà mô hình được dạy cho mỗi tin là phân bố nhãn của nhóm chứa nó:
 
-với z_k là điểm mô hình cho ngành k và π_k là tỷ lệ ngành k trong tập huấn luyện. Ngành
-càng đông thì bị trừ càng nhiều.
+q_k = n_{g,k} / n_g        (2.2)
 
-Điều chỉnh logit dùng τ = 1 cố định, không tinh chỉnh thêm. Tiêu chí chấp nhận được đặt trước khi xem kết quả; kết quả ở mục 4.6.
+với n_g là số tin của nhóm g trên tập huấn luyện và n_{g,k} là số tin trong nhóm mang nhãn k. Ví dụ, một nhóm có ba tin, hai tin gán “kinh doanh” và một tin gán “dịch vụ”, thì đáp án của cả ba tin là 2/3 “kinh doanh” và 1/3 “dịch vụ”. Tin không có bản sao, hoặc nhóm chỉ có một nhãn, giữ đáp án một nhãn như cũ. Phân bố q chỉ được tính trên tập huấn luyện, để tập dev không lọt vào quá trình học.
+
+Hàm mất mát vẫn là Cross-Entropy có trọng số lớp như mục 2.3, chỉ thay đáp án một nhãn bằng q:
+
+L = − Σ_k w_k · q_k · log p_k        (2.3)
+
+với p_k là xác suất mô hình gán cho lớp k và w_k là trọng số của lớp k. Làm mịn nhãn 0,05 vẫn được giữ như mô hình gốc.
+
+**Symmetric Cross-Entropy (SCE).** Cross-Entropy có một nhược điểm khi nhãn sai: nếu mô hình đoán đúng nội dung nhưng nhãn lại ghi sai, Cross-Entropy phạt rất nặng và kéo mô hình về phía nhãn sai. SCE cộng thêm một thành phần ngược chiều (RCE), có mức phạt bị chặn trên:
+
+L_{SCE} = α · CE + β · RCE,  RCE = − Σ_k p_k · log y_k        (2.4)
+
+với p là xác suất mô hình dự đoán và y là nhãn. Vì log 0 không xác định, log 0 được thay bằng A = −4. Đề tài dùng α = 0,1 và β = 1.
+
+**Generalized Cross-Entropy (GCE).** GCE là một hàm nằm giữa Cross-Entropy và sai số tuyệt đối:
+
+L_{GCE} = (1 − p_y^q) / q,  q = 0,7        (2.5)
+
+với p_y là xác suất mô hình gán cho nhãn của mẫu. Khi q gần 0, GCE giống Cross-Entropy: học nhanh nhưng dễ bị nhãn sai kéo đi. Khi q = 1, GCE thành sai số tuyệt đối: ít bị nhãn sai ảnh hưởng nhưng học chậm. Giá trị q = 0,7 nằm giữa hai đầu. SCE và GCE vẫn nhân trọng số lớp như mục 2.3, nhưng không dùng làm mịn nhãn.
+
+**Điều chỉnh logit sau huấn luyện.** Cách này không đổi quá trình học mà chỉ đổi bước dự đoán. Mô hình học trên dữ liệu lệch thường thiên vị lớp đông. Khi dự đoán, phần thiên vị đó được trừ bớt:
+
+ŷ = argmax_k (log p_k − τ · log π_k),  τ = 1        (2.6)
+
+với π_k là tỷ lệ lớp k trên tập huấn luyện. Lớp càng đông thì bị trừ càng nhiều. SCE và GCE dùng tham số mặc định của bài báo gốc, còn τ được giữ cố định bằng 1; không tham số nào được tinh chỉnh thêm.
+
+Cách này có một điểm cần lưu ý. Mô hình trong đề tài đã được huấn luyện với trọng số lớp (mục 2.3), tức là tỷ lệ lớp đã được bù một lần trong lúc học. Trừ thêm log π_k khi dự đoán là bù lần thứ hai, và có thể đẩy mô hình sang thiên vị các lớp nhỏ.
+
+Tiêu chí chấp nhận cho cả bốn cách được đặt trước khi xem kết quả: một cách chỉ được giữ nếu macro-F1 trung bình 5 hạt giống trên tập dev tăng ít nhất 0,01 so với mô hình gốc. Kết quả và lý do không chọn được trình bày ở mục 3.2.2.
 
 ### 2.5. Đánh giá và chẩn đoán mô hình
 
