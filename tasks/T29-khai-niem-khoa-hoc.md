@@ -77,3 +77,9 @@
   (five conflict pairs, `scripts/t24_pairs.py`), results of the four methods, why none was kept, three limitations.
   Tables 3.4–3.9 renumbered 3.5–3.10. Backup `1iYu-zwWdqzt1--UehX2cphnB2Xj48pv5jMsTWJqt2l8`.
   The DANH MỤC BẢNG is a Docs table-of-contents element: the author refreshes it in the Docs UI.
+- 2026-12-03 — author: split part B. 3.2.2 keeps the data side (no-relabel rule, Bảng 3.4 with train conflict
+  counts only) and points to 4.6; new "Chương 4" heading and 4.6 (typed numbering, not in the Docs list) hold
+  model errors per pair, the four results, why none was kept, limitations. 2.4 points to 4.6.
+  Incident: one write landed 16 characters off (the Doc changed between read and write); it broke the 3.2.3
+  heading, the 2.5 heading, the Table 3.4 caption and "Phụ lục B". All repaired the same session; later writes
+  use `writeControl.requiredRevisionId`. Backup before the split: `1tu2Zy5GhTg5zo0PC7oSAvu89p3RN2Bs2xZkM3WTikGg`.

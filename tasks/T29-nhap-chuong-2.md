@@ -184,7 +184,7 @@ với π_k là tỷ lệ lớp k trên tập huấn luyện. Lớp càng đông 
 
 Cách này có một điểm cần lưu ý. Mô hình trong đề tài đã được huấn luyện với trọng số lớp (mục 2.3), tức là tỷ lệ lớp đã được bù một lần trong lúc học. Trừ thêm log π_k khi dự đoán là bù lần thứ hai, và có thể đẩy mô hình sang thiên vị các lớp nhỏ.
 
-Tiêu chí chấp nhận cho cả bốn cách được đặt trước khi xem kết quả: một cách chỉ được giữ nếu macro-F1 trung bình 5 hạt giống trên tập dev tăng ít nhất 0,01 so với mô hình gốc. Kết quả và lý do không chọn được trình bày ở mục 3.2.2.
+Tiêu chí chấp nhận cho cả bốn cách được đặt trước khi xem kết quả: một cách chỉ được giữ nếu macro-F1 trung bình 5 hạt giống trên tập dev tăng ít nhất 0,01 so với mô hình gốc. Kết quả và lý do không chọn được trình bày ở mục 4.6.
 
 ### 2.5. Đánh giá và chẩn đoán mô hình
 
