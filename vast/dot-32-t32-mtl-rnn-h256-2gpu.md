@@ -2,7 +2,7 @@
 
 **Task:** T32 ([tasks/T32-mtl-rnn-h256-4enc.md](../tasks/T32-mtl-rnn-h256-4enc.md)). Thay Đợt 31 (mất máy).
 **Script:** `scripts/vast_run_t32.sh`, hai bản song song, mỗi bản một GPU, một `TMP`, một `LOG`.
-**Trạng thái:** XONG 2026-12-03 (train 05:00–12:05 UTC, test XLM-R chấm 12:45 UTC); kết quả đủ trên Mac, chờ tác giả destroy.
+**Trạng thái:** XONG 2026-12-03 (train 05:00–12:05 UTC, test XLM-R chấm 12:45 UTC); kết quả đủ trên Mac, tác giả đã tắt máy.
 
 **Máy thuê:** m:156126 (China, host 623333, instance 63805745), 2× RTX 5070 Ti 16 GB (băng thông VRAM báo 342,6 GB/s, DLPerf 56,8 — thấp bất thường),
 AMD EPYC 7452 (32/128 luồng), RAM 64 GB (container giới hạn 120 GB), PCIe 4.0 x16 (27 GB/s), NVMe, đĩa 150 GB, $0,335/giờ. Cùng CPU với Đợt 31
@@ -27,7 +27,7 @@ ViSoBERT và XLM-R cùng `max-len` 512: từ 05:12 UTC lệnh xoá cache lọc t
 | 3 | Hai tmux `t32a`, `t32b` | chạy từ 05:00 UTC 2026-12-03; HuggingFace tải trực tiếp được (không cần mirror) |
 | 4 | Mỗi run xong: kéo về Mac ngay, `torch.load` `best.pt` + `best_sal.pt` | xong: 4 run kéo về Mac, `torch.load` `best.pt` + `best_sal.pt` OK, `config.json` chỉ khác `hidden`, `conv_channels`, `run_id` so với run h100 |
 | 5 | Tác giả chấm `test` (`scripts/t30_test.py`, tác giả gõ), kéo `metrics_test.json` | xong: tác giả chấm test PhoBERT, BamiBERT, ViSoBERT, XLM-R trên GPU 0; `metrics_test.json` về Mac, dòng `-test` ghi vào `04-results.md` |
-| 6 | Checklist `vast/README.md` → báo tác giả destroy | chờ tác giả destroy (checklist mục 1–3 đạt; còn thiếu dev bỏ 8 trường vì máy không có `splits-sal17/dev.csv`) |
+| 6 | Checklist `vast/README.md` → báo tác giả destroy | tác giả đã tắt máy (checklist mục 1–3 đạt; còn thiếu dev bỏ 8 trường vì máy không có `splits-sal17/dev.csv`) |
 
 ## Run (seed 42; số từ `metrics.json`, `external_37k/metrics.json`)
 

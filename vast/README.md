@@ -52,4 +52,4 @@ ssh -p PORT root@IP "cd /workspace/vietjobs && tar czf - artifacts/<run_glob> lo
 | 29 | [dot-29-t23-bamibert-rnn-chunk.md](dot-29-t23-bamibert-rnn-chunk.md) | T23 — BamiBERT RNN cắt đoạn (cat, sal, MTL), seed 42 | `scripts/vast_run_t23.sh rnn:bamibert` | XONG, đã destroy |
 | 30 | [dot-30-t28-cham-test.md](dot-30-t28-cham-test.md) | T28 — chấm `test` + ext37k cho 90 run v3 | `scripts/score_t28.py`, `scripts/score_t23_mtl_rnn.py` | XONG, kết quả ở Mac, chờ destroy |
 | 31 | [dot-31-t32-mtl-rnn-h256.md](dot-31-t32-mtl-rnn-h256.md) | T32 — MTL RNN h256 / conv 64, 4 encoder (phobert, xlmr, visobert, bamibert) | `scripts/vast_run_t32.sh` | MẤT MÁY (ssh đóng từ 03:47 UTC), không có kết quả |
-| 32 | [dot-32-t32-mtl-rnn-h256-2gpu.md](dot-32-t32-mtl-rnn-h256-2gpu.md) | T32 — PhoBERT (train lại), ViSoBERT, BamiBERT; 2 GPU song song | `scripts/vast_run_t32.sh` | XONG 2026-12-03 (4 run, gồm XLM-R), kết quả ở Mac, chờ destroy |
+| 32 | [dot-32-t32-mtl-rnn-h256-2gpu.md](dot-32-t32-mtl-rnn-h256-2gpu.md) | T32 — PhoBERT (train lại), ViSoBERT, BamiBERT; 2 GPU song song | `scripts/vast_run_t32.sh` | XONG 2026-12-03 (4 run, gồm XLM-R), kết quả ở Mac, đã tắt |
