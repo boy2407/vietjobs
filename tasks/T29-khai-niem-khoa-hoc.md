@@ -64,3 +64,7 @@
   aligned with Ch.3 (train+dev 67.3 % / 21.6 %), repeated numbers kept once, linear probe removed (none on v3),
   noise-handling wording, final-model dev/test numbers in 1.9, [19] contrast sentence removed, 1.10 Ch.2 summary.
   Open: abstract still quotes `dl-mtl-cafebert-rnn-sal17chunk-s42` (h=100, 0.6320 / 3.51), not the final h256 model.
+- 2026-12-03 — Abstract (TÓM TẮT) fixed in the Doc: two stages as in 1.8, comparison bars without the linear probe,
+  results from the final model `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (dev 0.6425 / 3.48 tr, 37.7 % below the
+  5.586 tr median floor of `floors-sal17-11c.json`; test 0.6262 / 3.85 tr); placeholder line removed.
+  VietJobs-37K left out pending the author (crosswalk still marked draft in its 04-results row).
