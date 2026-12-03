@@ -2,12 +2,17 @@
 
 **Task:** T32 ([tasks/T32-mtl-rnn-h256-4enc.md](../tasks/T32-mtl-rnn-h256-4enc.md)).
 **Script:** `scripts/vast_run_t32.sh` (encode cắt đoạn → train MTL RNN → ext37k → dev bỏ 8 trường, từng encoder).
-**Trạng thái:** CHƯA THUÊ.
+**Trạng thái:** ĐANG CHẠY (tmux `t32`, từ 01:28 UTC 2026-12-03).
 
 **Máy cần:** đĩa ≥ 150 GB. Tham chiếu: CafeBERT h256 mất 3 giờ 32 phút trên RTX 5080 (Đợt 30);
 BamiBERT max-len 1024 lâu hơn. Tác giả thuê.
 
-**Máy thuê:** —
+**Máy thuê:** 1× RTX 5080 16 GB (driver 595.99.02, capability 12.0, PCIe 4.0 x16), AMD EPYC 7452 (128 luồng),
+giới hạn RAM container 85 GB, ổ `/workspace` 100 GB (tác giả chấp nhận dưới mức 150 GB). `ssh -p 59472 root@142.252.100.103`.
+Thư viện: Python 3.12.3, torch 2.14.1+cu132, numpy 2.5.5, pandas 3.1.2, scikit-learn 1.9.1, transformers 4.46.3,
+scipy 1.18.1, pyarrow 26.0.1, underthesea 9.5.0. `pytest -q`: 225 passed, 17 skipped.
+
+**Thiếu:** `data/processed/splits-sal17/dev.csv` không có trên Mac này, chưa tải lên → bước dev bỏ 8 trường sẽ lỗi, chạy lại khi có file.
 
 ## File tải lên
 
@@ -38,10 +43,10 @@ ssh -p PORT root@IP "cd /workspace/vietjobs && tar czf - artifacts/dl-mtl-*-rnn-
 
 | Bước | Việc | Trạng thái |
 |---|---|---|
-| 1 | Thuê máy; kiểm `nvidia-smi`, `df -h / /workspace`, `free -g` | chưa |
-| 2 | venv, `pytest -q`, ghi phiên bản thư viện vào đây | chưa |
-| 3 | Tải lên | chưa |
-| 4 | `vast_run_t32.sh` trong tmux `t32`: phobert → xlmr → visobert → bamibert | chưa |
+| 1 | Thuê máy; kiểm `nvidia-smi`, `df -h / /workspace`, `free -g` | xong |
+| 2 | venv, `pytest -q`, ghi phiên bản thư viện vào đây | xong |
+| 3 | Tải lên (263 MB, thiếu `splits-sal17/dev.csv`) | xong |
+| 4 | `vast_run_t32.sh` trong tmux `t32`: phobert → xlmr → visobert → bamibert | đang chạy (01:28 UTC: encode phobert) |
 | 5 | Kéo về Mac, `torch.load` `best.pt` + `best_sal.pt` | chưa |
 | 6 | Tác giả chấm `test` (`scripts/t30_test.py --confirm-test`), kéo `metrics_test.json` | chưa |
 | 7 | Checklist `vast/README.md` → báo tác giả destroy | chưa |
