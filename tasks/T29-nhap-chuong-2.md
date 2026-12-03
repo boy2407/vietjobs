@@ -46,8 +46,7 @@ thường, không báo lỗi, nhưng vectơ sẽ kém đi. Thứ hai, PhoBERT ch
 CafeBERT là mô hình cho tiếng Việt, được xây dựng tiếp từ XLM-R [17] bản lớn và giới
 thiệu cùng bộ đánh giá VLUE [15]. Vectơ của nó có 1.024 chiều. So với PhoBERT, CafeBERT
 tiện hơn ở hai điểm. Nó đọc thẳng văn bản chưa tách từ, vì bộ tách token của nó tự xử lý
-âm tiết. Và nó đọc được tới 512 token, gấp đôi PhoBERT, nên ít tin bị cắt hơn (số đo ở
-mục 3.3.4). CafeBERT là bộ mã hóa của mô hình chốt; Chương 4 trình bày các phép so sánh
+âm tiết. Và nó đọc được tới 512 token, gấp đôi PhoBERT. Tin tuyển dụng sau khi ghép các trường thường dài, nên giới hạn dài hơn giúp ít tin bị cắt hơn (mục 3.3.4). CafeBERT là bộ mã hóa của mô hình chốt; Chương 4 trình bày các phép so sánh
 dẫn tới lựa chọn này.
 
 #### 2.1.3. Các bộ mã hóa đối chiếu: ViSoBERT, XLM-R, BamiBERT
@@ -208,12 +207,11 @@ của từng ngành đặt cạnh số tin của ngành đó.
 
 Khi đọc lỗi, cần phân biệt mô hình sai với nhãn sai. Nếu một kiểu tin thường bị gán lúc
 vào ngành này, lúc vào ngành kia, thì mô hình sẽ “nhầm” đúng ở chỗ đó, và chính con số
-đánh giá cũng bị kéo xuống. Đề tài giữ nguyên nhãn và chỉ đo mức nhiễu (mục 3.2).
+đánh giá cũng bị kéo xuống. Đề tài giữ nguyên nhãn và chỉ đo mức nhiễu, để mọi cải thiện đến từ mô hình chứ không từ việc sửa dữ liệu (mức nhiễu đo ở mục 3.2).
 
 Lệch dữ liệu xảy ra khi tập huấn luyện và tập đánh giá không giống nhau về phân phối.
 Khi đó, kết quả trên dev thấp hơn trên train chưa chắc do học thuộc, mà có thể do hai tập
-vốn khác nhau. Đề tài so tỷ lệ các ngành giữa các tập (mục 3.2.5) và chấm thêm trên một bộ
-dữ liệu bên ngoài, VietJobs-37K (mục 4.9).
+vốn khác nhau. Đề tài so tỷ lệ các ngành giữa các tập, và chấm thêm trên một bộ dữ liệu bên ngoài, VietJobs-37K, để xem mô hình có giữ được kết quả trên dữ liệu không dùng khi huấn luyện (mục 3.2.5 và 4.9).
 
 #### 2.5.4. Chiến lược cải thiện trực giao
 
