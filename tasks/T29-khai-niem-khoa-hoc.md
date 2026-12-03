@@ -59,3 +59,8 @@
   Backup `1-9QsobgwOtKqPF76yBpqh7Tv4DAhfQlXTRAWk7PGDfo`. Draft `tasks/T29-nhap-chuong-1-muc-1.4.md`.
 - 2026-12-03 — author: drop SCE and GCE from the thesis (the final model uses CE only). Removed from 2.4 in the
   Doc and the draft; 2.4 keeps group soft labels and logit adjustment (both run in T24); logit equation now (2.2).
+- 2026-12-03 — Ch.1 checked with `kiem-tra-van` / `kiem-tra-chinh-xac`; 10 fixes written to the Doc (backup
+  `1rixEoop8EhAsgfaCd7NWyuuZRZw8VommsJX3_rG1wAQ`): unsourced title claim, target sentence split, PhoBERT cut
+  aligned with Ch.3 (train+dev 67.3 % / 21.6 %), repeated numbers kept once, linear probe removed (none on v3),
+  noise-handling wording, final-model dev/test numbers in 1.9, [19] contrast sentence removed, 1.10 Ch.2 summary.
+  Open: abstract still quotes `dl-mtl-cafebert-rnn-sal17chunk-s42` (h=100, 0.6320 / 3.51), not the final h256 model.
