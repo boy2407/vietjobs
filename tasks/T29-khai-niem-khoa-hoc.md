@@ -70,3 +70,4 @@
   VietJobs-37K left out pending the author (crosswalk still marked draft in its 04-results row).
 - 2026-12-03 — author: VietJobs-37K goes into the abstract — macro-F1 0.6291 (strict, 2,814 rows), MAE 5.99 tr
   (6,114 rows), from `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/external_37k/metrics.json`.
+- 2026-12-03 — author: the VietJobs-37K sentence also goes into 1.9 (Đóng góp).
