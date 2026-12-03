@@ -57,8 +57,11 @@ run_enc() {
     $PY scripts/t30_dev_3cot.py --tmp $TMP $rid 2>&1 | tee -a ${LOG%.txt}-dev3cot.txt | grep -aE "^dl-|Error" || true
   fi
   # Cache token của encoder này: train/dev trong artifacts/embeddings, dev/dev3cot/ext37k trong $TMP.
-  find artifacts/embeddings -name "*masked-len${L}-last4-chunk-tok.f16.npy" -delete
-  find artifacts/embeddings -name "*masked-len${L}-last4-chunk-off.npy" -delete
+  # Lọc theo tên encoder: ViSoBERT và XLM-R cùng len512, chạy song song trên hai GPU.
+  # PhoBERT là encoder mặc định, tên cache không có tiền tố.
+  local pre=$e-; [ $e = phobert ] && pre=
+  find artifacts/embeddings -name "${pre}*masked-len${L}-last4-chunk-tok.f16.npy" -delete
+  find artifacts/embeddings -name "${pre}*masked-len${L}-last4-chunk-off.npy" -delete
   rm -f $TMP/$e-*-tok.npy $TMP/$e-*-off.npy
   say "XONG $e"
 }
