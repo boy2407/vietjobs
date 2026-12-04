@@ -11,6 +11,8 @@ T32 kiểm xem hiệu ứng đó có lặp lại ở PhoBERT, XLM-R, ViSoBERT, B
 **Chỉ chẩn đoán:** không thay mô hình chốt `dl-mtl-cafebert-rnn-sal17chunk-s42` (chọn trên dev trước
 khi mở test). Không chọn lại mô hình dựa trên `test` hay ext37k. Số v3 không so trực tiếp với số trên
 `splits/` (v2) (AGENTS.md Rule 5 mục 7).
+Đổi 2026-12-04: mô hình chốt là CafeBERT h256 của T30, chọn trên dev; BamiBERT h256 ở đây hòa
+trên dev và được ghi là phương án tương đương ([ADR 0001](../docs/adr/0001-mo-hinh-chot.md)).
 
 ## Cấu hình
 
@@ -56,3 +58,4 @@ seed 42 — giống hệt run h100 `dl-mtl-{enc}-rnn-sal17chunk-s42`, chỉ đ�
 | 2026-12-03 | Claude | XLM-R h256 xong trên Đợt 32 (dừng sớm sau 53 epoch, 10295.1 s; F1 tốt nhất @21, MAE tốt nhất @41). Dev: macroF1=0,6381, MAE=3,60tr. ext37k strict: macroF1=0.6342, MAE=5.30tr, R2log=0.258, rho=0.646. Kéo về Mac, `torch.load` OK, `config.json` chỉ khác `hidden`, `conv_channels`, `run_id`. Chờ chấm test |
 | 2026-12-03 | Claude | Tác giả chấm test XLM-R h256 trên Đợt 32 GPU 0 (n=6056): macroF1=0.6198, MAE=3.95tr, R2log=0.623. Đã kéo `metrics_test.json`, ghi dòng `-test` (test-informed). Cả bốn encoder của Đợt 32 đã có dev, ext37k, test |
 | 2026-12-03 | Claude | Ghi 5 dòng h256 (PhoBERT, CafeBERT, XLM-R, ViSoBERT, BamiBERT) vào sheet Weekly Report: tab `Dashboard-v2` (dev, dòng 47–51) và `Score_v2` (test + ext37k, dòng 47–51, trước dòng Ghi chú chung); đọc lại đúng. `export_runs.py` chạy lại (870 lần chạy). Checklist `vast/README.md` mục 1–3 đạt, chờ tác giả destroy |
+| 2026-12-04 | Tác giả + Claude | Phiên grilling chốt mô hình: mô hình chốt đổi từ h100 `dl-mtl-cafebert-rnn-sal17chunk-s42` sang h256 `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (cao nhất trên dev: F1 0,6425, MAE 3,480). Bản h256 được chạy sau khi test của h100 đã mở; số test của nó là test-informed. Xem [ADR 0001](../docs/adr/0001-mo-hinh-chot.md), task [T34](T34-chot-mo-hinh.md) |
