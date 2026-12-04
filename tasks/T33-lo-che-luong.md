@@ -1,6 +1,6 @@
 # T33 — Lỗ hổng che lương trên v3 và ext37k
 
-Trạng thái: **todo (chờ tác giả quyết)** · Người làm: Claude (main session) · Cập nhật: 2026-12-04
+Trạng thái: **done (chọn (a): ghi hạn chế)** · Người làm: Claude (main session) · Cập nhật: 2026-12-04
 
 ## Mục tiêu
 
@@ -37,11 +37,11 @@ Script đo nằm ở scratchpad phiên làm việc, chưa đưa vào `scripts/`.
 
 ## Việc còn lại
 
-- [ ] Tác giả chọn: (a) ghi hạn chế trong nháp 3.2.3 (`T29-nhap-chuong-3.md`, thay câu
+- [x] Tác giả chọn (a), 2026-12-04: (a) ghi hạn chế trong nháp 3.2.3 (`T29-nhap-chuong-3.md`, thay câu
       "0 tin còn con số kèm đồng hoặc USD"), hoặc (b) sửa `mask_salary` (dùng chung
       `mask_salary_strict`), thêm test, dựng lại cột `*_masked`, train lại — làm mất hiệu
       lực mọi số v3 hiện có.
-- [ ] Nếu (b): đưa script đo vào `scripts/`, chạy lại, cập nhật Rule 3 / `test_no_leak.py`.
+- [ ] ~~Nếu (b):~~ không làm. đưa script đo vào `scripts/`, chạy lại, cập nhật Rule 3 / `test_no_leak.py`.
 
 ## Tiêu chí xong
 
@@ -51,3 +51,5 @@ Lựa chọn (a) hoặc (b) được ghi và thực hiện; số trong báo cáo
 
 - 2026-12-04: đo lỗ hổng trên v3, ảnh hưởng dev, và ext37k (log chi tiết trong
   `T29-khai-niem-khoa-hoc.md`, commit `03cd612`, `4bec414`). Tác giả bảo ghi lại, chưa sửa.
+- 2026-12-04: tác giả chọn (a). Đã ghi hạn chế vào 3.2.3 và sửa mục 2 của 3.4.3 trong
+  `T29-nhap-chuong-3.md`, thêm nguồn số liệu. Mã che lương giữ nguyên.

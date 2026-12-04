@@ -19,6 +19,7 @@ Quyết định của tác giả trong phiên 2026-12-04: thêm 3.4 theo T25; m�
 > - Độ dài token năm bộ mã hóa: `artifacts/eda/token_lengths-sal17-11c-5enc.json` (đo 2026-12-04).
 > - Kiến trúc và siêu tham số: `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/config.json`, `metrics.json`; `src/vietjobs/dl/heads.py` (`BiGruLstmCnn`, `MultiTaskRnn`), `train_mtl.py`, `encode.py` (`_pieces`, `RaggedTokens`), `train_dl.py` (`compute_salary_bin_weights`).
 > - Kiểm tra 0 tin còn con số kèm đồng/USD sau khi che: nhật ký `tasks/T23-split-sal17.md` (2026-11-24).
+> - Lỗ hổng che lương (188 tin, 127/25/36): `artifacts/eda/mask-leak-v3.json`; MAE dev có và không có tin lộ: `artifacts/eda/mask-leak-impact-dev.json`; ext37k 1/6.161: `artifacts/eda/mask-leak-ext37k.json` (đo 2026-12-04, task T33).
 
 ---
 
@@ -141,6 +142,15 @@ con số lương nhiều nhất, ở 10,65 % số dòng của tệp gốc (47.70
 Ràng buộc này được giữ bằng hai bộ kiểm thử tự động, tests/test_no_leak.py và
 tests/test_dl_text.py. Sau khi che, kiểm tra lại 11 cột bằng biểu thức chính quy cho 0
 tin còn con số kèm đồng hoặc USD.
+
+Phép kiểm tra này chưa phủ hết các cách viết lương, và đây là một hạn chế của đề tài. Hàm
+che nhận ra con số đi kèm đơn vị đồng, triệu hoặc USD. Hàm bỏ sót hai dạng: số tách hàng
+nghìn không ghi đơn vị (ví dụ `8.000.000`) và số viết tắt bằng m hoặc k (ví dụ `12m`).
+Khi đối chiếu văn bản đã che với nhãn lương của chính tin đó, 188 trên 30.279 tin (0,62 %)
+vẫn còn thấy mức lương của mình: 127 tin ở train, 25 ở dev, 36 ở test. Trên dev, bỏ 25 tin
+này ra thì MAE của mô hình chốt đổi từ 3,4804 thành 3,4878 triệu đồng. Ảnh hưởng của 127
+tin lộ trong train lên quá trình học chưa được đo. Tập ngoài ext37k được che bằng một hàm
+chặt hơn, chỉ 1 trên 6.161 tin còn thấy mức lương của mình.
 
 #### 3.2.4. Tiền xử lý tiếng Việt
 
@@ -364,8 +374,9 @@ liệu đã đo ở mục 3.2 và 3.3.
 1. **Học đa nhiệm ngành và lương.** Một thân RNN dùng chung, hai đầu ra (mục 2.2.3). Hai
    bài toán đọc cùng một tin và cùng 30.279 tin của v3, nên một mô hình phục vụ được cả
    hai.
-2. **Che lương chống rò rỉ.** Mọi con số lương trong 11 cột được thay bằng ký hiệu trước
-   khi vào bộ mã hóa (mục 3.2.3), vì cột phúc lợi nhắc lại con số lương ở 10,65 % số dòng.
+2. **Che lương chống rò rỉ.** Con số lương trong 11 cột được thay bằng ký hiệu trước khi
+   vào bộ mã hóa (mục 3.2.3), vì cột phúc lợi nhắc lại con số lương ở 10,65 % số dòng.
+   Hàm che còn sót 0,62 % số tin (mục 3.2.3).
 3. **Chia đoạn cho tin dài.** Tin dài hơn độ dài tối đa được chia đoạn thay vì cắt bỏ
    (mục 2.1.4), vì với CafeBERT 18,7 % tin train dài hơn 512 token (Bảng 3.9).
 4. **Hàm mất mát cho lệch lớp và lương lệch phải.** Trọng số lớp hiệu dụng và làm mịn nhãn
