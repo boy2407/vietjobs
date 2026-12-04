@@ -1,0 +1,64 @@
+# Quy ước viết báo cáo ĐATN
+
+File này dành cho mọi máy và mọi phiên làm việc viết báo cáo. Nó không phải một
+chương. Nó ghi các quy ước tác giả đã chốt, để máy nào `git pull` về cũng dùng
+chung một bộ. Muốn sửa quy ước thì sửa ở đây.
+
+## 1. Văn phong (chốt 2026-12-03, áp cho mọi chương)
+
+- Viết bằng giọng tác giả ("đề tài", câu trung tính), không dùng giọng giảng viên
+  ("ta", "chúng ta").
+- Đơn giản, dễ hiểu, theo trình tự: vấn đề → ý tưởng → định nghĩa/công thức → đề
+  tài dùng nó thế nào.
+- Không đặt icon trong văn bản (`⛔`, `✍️`…). Khi thiếu trích dẫn hay có số chưa
+  đo, báo tác giả trong chat, không ghi vào văn bản. Quy ước này thay cho dấu
+  `⛔`/`✍️` của AGENTS.md Rule 7 khi viết vào Doc.
+- Chỉ ghi việc đã làm. Nếu một đại lượng chưa được tính thì không đưa công thức
+  của nó vào.
+- Chỉ dùng dữ liệu v3 (`splits-sal17-11c`, run id có `sal17`). Không so với các
+  bộ chia khác, trừ khi tác giả yêu cầu. Thử nghiệm chỉ chạy trên bộ chia cũ thì
+  không kể.
+- Mô hình chốt là `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (đa nhiệm, thân RNN,
+  CafeBERT).
+- Văn bản nộp cho trường và câu trả lời trong chat đều viết ngắn: nêu việc đã làm
+  và kết quả đo được. Không liệt kê công cụ hay thư viện, trừ khi được hỏi.
+
+Kiểm tra từng chương bằng `/kiem-tra-van` và `/kiem-tra-chinh-xac` trước khi ghi
+vào Doc.
+
+## 2. Đọc mẫu thật trước khi viết
+
+Khi viết theo một quy ước chưa nắm (mẫu của trường, chuẩn trình bày), phải tìm và
+đọc mẫu thật trước, không đoán bố cục. Bài học từ 2026-08-29: đề cương viết theo
+bố cục tự nghĩ ra đã thiếu mục "Lý do chọn đề tài", và phần kế hoạch bị viết thành
+đoạn văn thay vì bảng.
+
+## 3. Ghi vào Google Doc báo cáo an toàn
+
+Doc báo cáo có id `18Dee72OQjqRkTHYu-vMBZmSZ1FKdpAOzrM3lQlo3pTw`. Tác giả có thể
+đang mở và sửa Doc cùng lúc. Khi ghi bằng `gws docs documents batchUpdate`:
+
+- Sao lưu trước bằng `gws drive files copy`.
+- Lệnh nào dựa trên vị trí thì phải kèm
+  `"writeControl": {"requiredRevisionId": <revisionId lúc đọc>}`. Khi chuỗi cần
+  thay là duy nhất, ưu tiên `replaceAllText` vì nó neo theo nội dung.
+- Đề mục đánh số dùng list `kix.list.44` ("Chương %0.", "%0.%1."). API không gắn
+  được đoạn mới vào list có sẵn. Muốn tạo mục mới thì chèn "text\n" vào đầu một
+  mục list có sẵn, và mục mới sẽ đứng trước mục đó.
+- Danh mục bảng/hình là mục lục tự động. Tác giả tự bấm làm mới trên giao diện.
+
+Lý do: ngày 2026-12-03 có một lần ghi bị lệch 16 ký tự, vì Doc thay đổi giữa lúc
+đọc và lúc ghi. Lần đó làm hỏng các đề mục 3.2.3, 2.5, chú thích Bảng 3.4 và
+"Phụ lục B".
+
+## 4. Tài liệu trên Drive
+
+- Đề cương ĐATN: file `.docx` có id `15PBIMLkoAiG9xwiwgPpM-kGScT6fmREb`. Khi ghi
+  đè bằng `gws drive files update ... --upload <file>`, phải có
+  `--json '{"mimeType":"application/vnd.openxmlformats-officedocument.wordprocessingml.document"}'`.
+  Thiếu dòng này thì Drive lưu sai mimeType thành `multipart/related`.
+- Sheet "Weekly Report" có id `14yGfv2RII0q69t-WEvcGtqT2J5guujwsb6Llm7vNuQ8`.
+  Tab `Việc cần làm` liệt kê việc cần làm. Kết quả T23 ghi ở cặp tab
+  ` Dashboard-v2` / `Score_v2`. Ghi số với `valueInputOption: RAW`.
+- Đọc và ghi bằng CLI `gws`. Token hết hạn định kỳ: chạy `gws auth login`, rồi
+  mở URL lệnh in ra. Mỗi máy phải đăng nhập riêng.

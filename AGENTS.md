@@ -238,6 +238,11 @@ to be assembled into the final Word document. Its control panel —
 chapter status, presentation spec, assembly procedure — is
 [docs/bao-cao/00-index.md](docs/bao-cao/00-index.md).
 
+**Read [docs/bao-cao/quy-uoc-viet.md](docs/bao-cao/quy-uoc-viet.md) before writing
+any chapter.** It holds the author's writing conventions (voice, no icons, split
+scheme v3 only, the chosen model) and how to write safely to the Google Doc. Where
+it differs from the markers below, it wins for text written into the Doc.
+
 **After every real change, update the matching chapter in the same working
 session**, exactly as Rule 1 requires for `docs/`:
 
