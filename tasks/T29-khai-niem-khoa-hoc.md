@@ -97,3 +97,7 @@
   dev MAE 3.4804 with those rows, 3.4878 without (25 leaked rows: 2.775) → `artifacts/eda/mask-leak-impact-dev.json`.
   Draft 3.2.3 sentence "0 tin còn con số kèm đồng hoặc USD" is true but incomplete. Author to decide: state the
   limitation, or fix the mask (re-encode and retrain every v3 run).
+- 2026-12-04 — same check on ext37k (6,161 rows of `ext37k-sal.csv`): its input uses `external.mask_salary_strict`,
+  own salary figure visible in 1 row → `artifacts/eda/mask-leak-ext37k.json`. Every ext37k row carries `<SALARY>`
+  (silver salary is read from the text) vs 3,940 of 30,279 v3 rows. ext37k text has only 3 columns (no 8 extra
+  fields), already measured in T30 (dev MAE 3.480 → 5.046 without them).
