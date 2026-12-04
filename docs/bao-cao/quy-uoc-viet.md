@@ -19,7 +19,17 @@ chung một bộ. Muốn sửa quy ước thì sửa ở đây.
   bộ chia khác, trừ khi tác giả yêu cầu. Thử nghiệm chỉ chạy trên bộ chia cũ thì
   không kể.
 - Mô hình chốt là `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (đa nhiệm, thân RNN,
-  CafeBERT).
+  CafeBERT). Lý do (chốt 2026-12-04, [ADR 0001](../adr/0001-mo-hinh-chot.md)): cao nhất
+  trên dev về macro-F1 (0,6425) và MAE (3,480). Chênh dưới 0,008 macro-F1 trên dev coi
+  là hòa; khi hòa chọn mô hình đơn giản hơn, nên một mô hình đa nhiệm thay cho hai mô
+  hình đơn nhiệm. BamiBERT h256 hòa trên dev (0,6420; 3,510), ghi là phương án tương đương.
+- Đề tài có hai bài toán: phân loại nghề và ước lượng lương, chỉ trên tin có công bố
+  lương. Bài toán `disclosed` không còn trong đề tài.
+- Phần `test` chỉ ghi điểm của mô hình chốt. Các lần chấm `test` khác là ngoài lề,
+  không đưa vào báo cáo. ext37k dùng để nêu giới hạn, không dùng để chọn mô hình.
+- Đầu vào là văn bản một tin tuyển dụng. Khi tin chỉ có tiêu đề, mô tả, yêu cầu (thiếu
+  địa điểm, kinh nghiệm, hình thức, phúc lợi…), MAE lương trên dev tăng 3,480 → 5,046,
+  macro-F1 0,6425 → 0,6234 (T30). Ghi ở mục hạn chế §6.3.
 - Văn bản nộp cho trường và câu trả lời trong chat đều viết ngắn: nêu việc đã làm
   và kết quả đo được. Không liệt kê công cụ hay thư viện, trừ khi được hỏi.
 

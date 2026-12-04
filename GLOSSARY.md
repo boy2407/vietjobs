@@ -6,10 +6,11 @@ terms the thesis and its defence use with one fixed meaning.
 ## Language
 
 **Mô hình chốt** (final model):
-The single training run of the multi-task CafeBERT model with an RNN body that the thesis
-reports as its result. The run keeps two checkpoints: one picked by macro-F1 on dev for the
-classification head, one picked by MAE on dev for the salary head.
-_Avoid_: "CafeBERT với bốn đầu", best model
+The single training run of the multi-task CafeBERT model with an RNN body (hidden 256) on
+data v3 that the thesis reports as its result, and the only model whose test score the thesis
+reports. The run keeps two checkpoints: one picked by macro-F1 on dev for the classification
+head, one picked by MAE on dev for the salary head.
+_Avoid_: "CafeBERT với bốn đầu", best model, the hidden-100 run (an earlier choice, superseded)
 
 **Cấu hình CafeBERT** (CafeBERT configuration):
 One of the four CafeBERT set-ups compared before choosing the final model: Dense for
