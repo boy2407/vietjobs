@@ -26,3 +26,4 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T30 | MTL RNN CafeBERT v3 hidden 256 / conv 64, chẩn đoán lệch lương ext37k ([sheet](T30-mtl-rnn-h256.md)) | doing | Claude | 2026-12-02 |
 | T31 | So sánh hai bộ dữ liệu v2 (`splits/`) và v3 (`splits-sal17-11c/`): bước dựng, đầu vào, phân bố, run CafeBERT ([sheet](T31-so-sanh-v2-v3.md)) | done | Claude (main session) | 2026-12-02 |
 | T32 | MTL RNN h256 / conv 64 cho PhoBERT, XLM-R, ViSoBERT, BamiBERT trên v3, chẩn đoán sau T30 ([sheet](T32-mtl-rnn-h256-4enc.md)) | doing (Đợt 31 đang chạy) | Claude | 2026-12-03 |
+| T33 | Lỗ hổng che lương: 188/30.279 tin v3 còn lộ mức lương, ext37k 1/6.161 — chờ quyết ghi hạn chế hay sửa che ([sheet](T33-lo-che-luong.md)) | todo (chờ tác giả quyết) | Claude (main session) | 2026-12-04 |
