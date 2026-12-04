@@ -83,3 +83,11 @@
   Incident: one write landed 16 characters off (the Doc changed between read and write); it broke the 3.2.3
   heading, the 2.5 heading, the Table 3.4 caption and "Phụ lục B". All repaired the same session; later writes
   use `writeControl.requiredRevisionId`. Backup before the split: `1tu2Zy5GhTg5zo0PC7oSAvu89p3RN2Bs2xZkM3WTikGg`.
+- 2026-12-04 — Ch.3 draft `tasks/T29-nhap-chuong-3.md` (3.1–3.4, new 3.4 system description), not yet in the Doc.
+  Author decisions: add 3.4 per T25; 3.3 measured on v3 (30,279); 3.3.4 per encoder; 3.2.2 says four methods;
+  count by rows, the 34,899 groups of the raw file dropped. Measured read-only: token lengths of five encoders
+  on v3 train/dev → `artifacts/eda/token_lengths-sal17-11c-5enc.json`; `scripts/t24_pairs.py` re-run →
+  `artifacts/eda/t24-pairs.json`; multi-label groups in train (3,665 groups, 8,316 rows) →
+  `artifacts/eda/t24-conflict-groups.json`. Checked with kiem-tra-van, kiem-tra-chinh-xac, soi-lap-luan.
+  Open for the author: architecture figure for 3.4.1 (none matches h256/c64), Gini/Zipf, salary mean/max/percentiles
+  and EDA figures on v3 (T27). Waiting for review before writing to the Doc.
