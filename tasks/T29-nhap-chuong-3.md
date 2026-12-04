@@ -39,20 +39,18 @@ Bảng 3.1: Các nhóm trường dữ liệu
 
 | Nhóm | Cột | Vai trò |
 |---|---|---|
-| Văn bản | tiêu đề, mô tả, yêu cầu | Đầu vào |
-| Trường phụ | 8 cột: địa điểm, bằng cấp, kỹ năng kỹ thuật, ngôn ngữ, kinh nghiệm, giờ làm, hợp đồng, phúc lợi | Đầu vào, nối sau yêu cầu |
+| Văn bản | tiêu đề, mô tả, yêu cầu | Đầu vào (3 cột) |
+| Trường phụ | địa điểm, bằng cấp, kỹ năng kỹ thuật, ngôn ngữ, kinh nghiệm, giờ làm, hợp đồng, phúc lợi | Đầu vào (8 cột), nối sau yêu cầu |
 | Không dùng | soft_skills, country | Bỏ |
-| Nhãn | category, salary_min, salary_max | Đáp án |
+| Nhãn | category, salary_mid (trung điểm của salary_min và salary_max) | Đáp án |
 
 Toàn bộ các cột được đọc dưới dạng chuỗi, chỉ chuỗi rỗng mới được coi là giá trị khuyết.
 Để thư viện tự suy kiểu sẽ âm thầm biến "01" thành 1, hoặc biến "NA" thành giá trị khuyết.
 
-Mô hình đọc 11 cột: ba trường văn bản chính là tiêu đề, mô tả và yêu cầu, cùng tám
-trường phụ là địa điểm, bằng cấp, kỹ năng kỹ thuật, ngôn ngữ, kinh nghiệm, giờ làm, hình
-thức hợp đồng và phúc lợi. Tám trường phụ được viết thành chữ có nhãn và nối vào cuối
-trường yêu cầu (mục 3.2.4). Trên dữ liệu v3 (30.279 tin), địa điểm, kinh nghiệm và hình
-thức hợp đồng được điền ở mọi tin, bằng cấp ở 99,09 %, giờ làm ở 90,99 %, kỹ năng kỹ
-thuật ở 86,6 % và ngôn ngữ ở 21,44 %. Trường trống được bỏ qua khi nối.
+Mô hình đọc 11 cột đầu vào (Bảng 3.1), ghép thành một chuỗi theo mục 3.2.4. Trên dữ liệu v3
+(30.279 tin), địa điểm, kinh nghiệm và hình thức hợp đồng được điền ở mọi tin, bằng cấp ở
+99,09 %, giờ làm ở 90,99 %, kỹ năng kỹ thuật ở 86,6 % và ngôn ngữ ở 21,44 %. Trường trống
+được bỏ qua khi nối.
 
 ### 3.2. Tiền xử lý dữ liệu
 

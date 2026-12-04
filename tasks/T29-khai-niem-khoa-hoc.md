@@ -115,3 +115,6 @@
 - 2026-12-04 — Bảng 3.1 shortened (author's request) in the draft and the Doc: 4 rows Văn bản / Trường phụ /
   Không dùng / Nhãn. Backup copy `1jfK6IIsD79igHz3q1h3Kw-6opGjX3fxaRmbeaUN6eyk`. The 14 /kiem-tra-van findings
   on the Doc's Ch.3 are with the author, not applied.
+- 2026-12-04 — Bảng 3.1 and the paragraph after it rewritten (author approved): input counts (3 + 8 = 11 columns)
+  in the table, label column is `salary_mid` (the model predicts the midpoint only), paragraph keeps only the
+  "11 columns" sentence and fill rates. Draft and Doc. Backup copy `1QNXbBGEW9zr1XJrJixHzlpdBF5bBe8S2IoFF5lxAQ0Y`.
