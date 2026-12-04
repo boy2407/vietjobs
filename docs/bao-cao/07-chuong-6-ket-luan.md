@@ -91,7 +91,7 @@ Các việc còn lại, theo thứ tự ưu tiên của [09-lo-trinh.md](../09-l
    phân loại.
 3. **Hệ thống minh hoạ** (mục tiêu 4): nối đường học sâu vào `predict.py`, tạo tệp
    ánh xạ bài toán → mô hình, đo độ trễ suy luận (mục tiêu 3).
-4. **Chất lượng nhãn và dữ liệu:** đo trần nhiễu nhãn, quyết định lớp
+4. **Chất lượng nhãn và dữ liệu:** quyết định lớp
    `nhóm_nghề_khác`, xử lý tin lương ở hai biên, đo thiên lệch chọn mẫu, duyệt bảng
    ánh xạ 60 → 16 rồi chấm lại §4.8 bằng mô hình cuối.
 5. **Đuôi phải của mạng lương:** thử hàm mất mát bất đối xứng hoặc dự đoán phân vị.

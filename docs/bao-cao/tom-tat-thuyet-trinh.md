@@ -24,8 +24,6 @@
 **Nhớ:** mô hình không thể giỏi hơn nhãn mà nó được học.
 - Trùng: bỏ trùng hoàn toàn, rồi gom tin đăng lại thành nhóm (`group_id`).
 - Nhãn mâu thuẫn: trong train còn 3.665 nhóm tin cùng tiêu đề–mô tả–yêu cầu nhưng mang nhiều nhãn (8.316 tin).
-- Hệ quả: **trần nhiễu nhãn ≈ 0,81 macro-F1** — có mô hình hoàn hảo cũng không vượt được.
-
 ### 4. Chia Train/Dev/Test 🟡 (§3.4 — cần cập nhật v3)
 **Nhớ:** train để học, dev để chọn, test để nói thật — và test chỉ được nhìn **một lần**.
 - Chia hai tầng: train:test = 8:2, rồi train:dev = 9:1, seed 20260826.
@@ -62,15 +60,12 @@
 ### 9. Hiệu năng con người (Human-level) ⛔ (chưa viết)
 **Nhớ:** con người là ước lượng gần nhất của sai số tối thiểu (Bayes error).
 - Chưa có người gán nhãn lại → không có số human-level.
-- **Thay thế đo được:** trần nhiễu nhãn ≈ 0,81 đóng vai "mức tốt nhất có thể".
-
 ---
 
 ## Phần C. Chẩn đoán — "mô hình hỏng ở đâu"
 
 ### 10. Bias & Variance ❌ → mới đo, cần viết mục riêng ở Ch.4
-**Nhớ:** khoảng cách tới trần = bias tránh được; khoảng cách train–dev = variance.
-- **Bias tránh được (lớn):** mô hình tốt nhất 0,6406 vs trần 0,81 → hụt khoảng **0,17**. Đây là vấn đề chính → *thiếu khớp*.
+**Nhớ:** khoảng cách train–dev = variance.
 - **Variance (nhỏ):** độ lệch chuẩn giữa 5 seed chỉ 0,002–0,006 macro-F1.
 - **Dấu hiệu quá khớp nhẹ:** train loss vẫn giảm sau epoch tốt nhất, còn dev F1 tụt 0,01–0,015 (vd CafeBERT Dense 0,6231 → 0,6127). Dừng sớm (patience 12) giữ lại checkpoint tốt nhất.
 - ⛔ Chưa ghi macro-F1 trên train từng epoch, nên chưa có con số train–dev trực tiếp.
@@ -112,10 +107,9 @@
 
 ---
 
-## Ba câu chốt khi thuyết trình
-1. **Dữ liệu đặt trần:** nhiễu nhãn giới hạn phân loại ở ≈ 0,81 macro-F1.
-2. **Vấn đề là bias, không phải variance:** hụt 0,17 so với trần, seed chỉ dao động 0,002–0,006.
-3. **Mỗi cải tiến chỉ đổi một yếu tố**, và chỉ được tính khi vượt dao động giữa các seed.
+## Hai câu chốt khi thuyết trình
+1. **Vấn đề không nằm ở variance:** seed chỉ dao động 0,002–0,006.
+2. **Mỗi cải tiến chỉ đổi một yếu tố**, và chỉ được tính khi vượt dao động giữa các seed.
 
 > **Nguồn số liệu:** `data/processed/splits-sal17-11c/{train,dev,test}.csv` (số dòng, phân phối lớp,
 > χ², PSI, tin/nhóm, trung vị lương; đo 2026-12-02); `artifacts/dl-*-sal17*-s{42..46}/history.jsonl`

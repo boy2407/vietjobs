@@ -103,8 +103,8 @@ trước lẫn phần sau nó. Sau đó, một lớp tích chập một chiều 
 để bắt các cụm từ ngắn có ý nghĩa.
 
 Đầu RNN của đề tài theo kiến trúc của Tran, Vo và Luu [14]. Chuỗi vectơ token đi song
-song qua hai nhánh, một nhánh BiGRU và một nhánh BiLSTM. Mỗi nhánh có một lớp tích chập,
-rồi được tóm lại bằng hai phép gộp: lấy trung bình và lấy giá trị lớn nhất, bỏ qua phần
+song qua hai nhánh, một nhánh BiGRU và một nhánh BiLSTM. Mỗi nhánh có một lớp tích chập với
+hàm kích hoạt GELU, rồi được tóm lại bằng hai phép gộp: lấy trung bình và lấy giá trị lớn nhất, bỏ qua phần
 đệm. Kết quả hai nhánh được ghép lại, chuẩn hóa, rồi đưa qua hai lớp kết nối đầy đủ để
 ra kết quả.
 
@@ -116,7 +116,9 @@ chung và hai đầu ra. Khi phần thân phải phục vụ cả hai việc, n�
 diễn tổng quát hơn, và việc này giúp hạn chế việc học thuộc lòng của việc kia.
 
 Trong đề tài, phần thân (Dense hoặc RNN) tách thành một đầu phân loại 16 ngành và một
-đầu ước lượng lương. Mô hình chốt của đề tài là mô hình đa nhiệm có phần thân RNN, đọc
+đầu ước lượng lương. Với thân RNN, phần dùng chung dừng ở bước ghép hai nhánh; mỗi đầu
+ra có lớp chuẩn hóa và hai lớp kết nối đầy đủ riêng. Với thân Dense, phần dùng chung gồm
+lớp chuẩn hóa và lớp ẩn 256 nút; mỗi đầu ra có lớp 128 nút riêng. Mô hình chốt của đề tài là mô hình đa nhiệm có phần thân RNN, đọc
 vectơ của CafeBERT. Mô hình học bằng cách giảm tổng hai sai số:
 
 L = CE(ngành) + α · SmoothL1(lương),  α = 5        (2.1)
@@ -124,6 +126,9 @@ L = CE(ngành) + α · SmoothL1(lương),  α = 5        (2.1)
 CE là sai số phân loại, SmoothL1 là sai số ước lượng lương (cả hai được giải thích ở mục
 2.3). Hệ số α cân bằng độ lớn giữa hai phần. Trong sai số lương, mỗi tin được nhân với một
 trọng số theo khoảng lương của nó, để khoảng lương ít tin không bị bỏ quên.
+Lương được chia thành bảy khoảng: dưới 6, 6–10, 10–15, 15–20, 20–30, 30–50 và trên 50
+triệu đồng. Trọng số của mỗi khoảng tính theo cùng công thức với trọng số lớp ở mục 2.3,
+rồi được chuẩn hóa để trung bình bằng 1.
 
 ### 2.3. Hàm mất mát cho dữ liệu lệch lớp và lương lệch phải
 
@@ -135,14 +140,17 @@ thì bị phạt càng nặng. CE coi mọi tin như nhau. Khi một ngành có 
 nhỏ nhất chỉ hơn một trăm tin, mô hình chỉ cần làm tốt ngành lớn là sai số đã thấp, và ngành nhỏ bị bỏ
 quên. Mô hình chốt dùng hai điều chỉnh. Một là trọng số lớp: tin của ngành ít mẫu được
 tính nặng hơn, theo công thức w ∝ (1 − β)/(1 − βⁿ) với n là số tin của ngành và β = 0,999.
-Hai là làm mịn nhãn 0,05: thay vì bắt mô hình tin 100 % vào nhãn, 5 % xác suất được chia
+Các trọng số được nhân chung một hệ số để trung bình theo tin bằng 1, nhờ vậy độ lớn của
+sai số vẫn ngang CE thông thường. Hai là làm mịn nhãn 0,05: thay vì bắt mô hình tin 100 % vào nhãn, 5 % xác suất được chia
 đều cho cả 16 ngành, để một nhãn sai không kéo mô hình đi quá xa.
 
 **Ước lượng lương.** Lương bị lệch phải: phần lớn tin trả mức vừa phải, một ít tin trả
 rất cao (mục 3.3.2). Đề tài làm hai việc. Thứ nhất, mô hình không đoán lương trực tiếp
 mà đoán log1p(lương); phép log nén các mức lương cao lại gần phần còn lại. Thứ hai, thay
-sai số bình phương bằng hàm Huber [8] (SmoothL1). Sai số bình phương phạt một sai lệch
-lớn gấp 10 lần nặng gấp 100 lần, nên vài tin bất thường đủ để kéo lệch cả mô hình. Hàm Huber phạt theo bình phương khi sai ít, nhưng chỉ phạt tuyến tính khi sai nhiều.
+sai số bình phương bằng hàm SmoothL1, tức hàm Huber [8] chia cho tham số β; đề tài dùng
+β = 0,1. Sai số bình phương phạt một sai lệch lớn gấp 10 lần nặng gấp 100 lần, nên vài
+tin bất thường đủ để kéo lệch cả mô hình. Hàm này phạt theo bình phương khi sai số nhỏ
+hơn β, và chỉ phạt tuyến tính khi sai số lớn hơn β.
 
 ### 2.4. Xử lý nhãn nhiễu
 
