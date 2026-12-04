@@ -315,3 +315,72 @@ Kết quả so sánh hai cách trên dev ở mục 4.4.4.
 
 > ⛔ **CHƯA CÓ SỐ LIỆU** (T27): Hình 3.4 phân bố độ dài token trên v3 (hình hiện có `eda-07-do-dai-token.png` đo trên tập chia cũ).
 
+### 3.4. Mô tả hệ thống
+
+#### 3.4.1. Kiến trúc tổng thể
+
+Hệ thống nhận một tin tuyển dụng thô và trả về hai kết quả: nhóm ngành trong 16 nhóm và
+mức lương tính bằng triệu đồng mỗi tháng. Tin đi qua bốn khối theo thứ tự.
+
+1. **Tiền xử lý.** Tin đi qua các bước ở Bảng 3.5 và thành một chuỗi 11 cột đã che lương.
+2. **Bộ mã hóa đóng băng.** CafeBERT tách chuỗi thành token và chia thành các đoạn 512
+   token. Mỗi đoạn cho một vectơ 1024 chiều cho mỗi token, lấy trung bình bốn lớp ẩn
+   cuối. Token của mọi đoạn được nối liền thành một dãy. Bộ mã hóa không được huấn luyện;
+   các vectơ được tính một lần và lưu lại.
+3. **Thân RNN dùng chung.** Dãy vectơ qua lớp SpatialDropout 0,2, rồi đi song song qua hai
+   nhánh BiGRU và BiLSTM, mỗi nhánh 256 nút ẩn mỗi chiều. Sau mỗi nhánh là một lớp tích
+   chập một chiều, rồi gộp trung bình và gộp cực đại, bỏ qua phần đệm. Lớp tích chập có
+   cửa sổ 3, 64 kênh và hàm kích hoạt GELU. Bốn vectơ gộp được ghép thành một vectơ 256
+   chiều.
+4. **Hai đầu ra.** Mỗi đầu có lớp chuẩn hóa LayerNorm, một lớp kết nối đầy đủ 256 nút với
+   GELU và dropout 0,3, rồi lớp ra: 16 giá trị cho ngành, một giá trị cho log1p của lương.
+   Lương dự đoán được quy đổi ngược về triệu đồng.
+
+> ⛔ **HÌNH CHƯA CÓ**: Hình 3.5 kiến trúc tổng thể. Không hình nào trong `docs/figures/` vẽ mô hình chốt (h256, c64); chờ tác giả chọn.
+
+Mô hình học bằng hàm mất mát (2.1), với trọng số lớp và trọng số theo khoảng lương như mô
+tả ở mục 2.3. Sai số lương chỉ tính trên tin có công bố lương. Các siêu tham số huấn
+luyện được liệt kê ở mục 4.2. Mỗi đầu ra giữ trọng số ở epoch tốt nhất của riêng nó trên
+dev: đầu ngành ở epoch 19 theo macro-F1, đầu lương ở epoch 78 theo MAE.
+
+#### 3.4.2. Phần kế thừa
+
+Đề tài kế thừa hai thành phần.
+
+- **Bộ mã hóa tiền huấn luyện.** Năm bộ mã hóa PhoBERT, CafeBERT, ViSoBERT, XLM-R và
+  BamiBERT (mục 2.1) được dùng nguyên trọng số đã công bố, không huấn luyện lại.
+- **Đầu mạng BiGRU‖BiLSTM→CNN của Tran, Vo và Luu [14].** Bài báo dùng đầu mạng này để dự
+  đoán chức danh từ mô tả công việc tiếng Việt, trên các bộ mã hóa mBERT, XLM-R, PhoBERT
+  và DistilBERT. Đề tài giữ cách ghép hai nhánh BiGRU và BiLSTM song song, lớp tích chập
+  sau mỗi nhánh, và hai phép gộp trung bình và cực đại (mục 2.2.2).
+
+> ✍️ **CẦN VIẾT TAY**: siêu tham số gốc của [14] (số nút ẩn, số kênh tích chập, dropout) nếu tác giả muốn so với cấu hình của đề tài.
+
+#### 3.4.3. Phần cải tiến
+
+Trên phần kế thừa, đề tài thêm năm thay đổi, mỗi thay đổi xuất phát từ một đặc điểm của dữ
+liệu đã đo ở mục 3.2 và 3.3.
+
+1. **Học đa nhiệm ngành và lương.** Một thân RNN dùng chung, hai đầu ra (mục 2.2.3). Hai
+   bài toán đọc cùng một tin và cùng 30.279 tin của v3, nên một mô hình phục vụ được cả
+   hai.
+2. **Che lương chống rò rỉ.** Mọi con số lương trong 11 cột được thay bằng ký hiệu trước
+   khi vào bộ mã hóa (mục 3.2.3), vì cột phúc lợi nhắc lại con số lương ở 10,65 % số dòng.
+3. **Chia đoạn cho tin dài.** Tin dài hơn độ dài tối đa được chia đoạn thay vì cắt bỏ
+   (mục 2.1.4), vì với CafeBERT 18,7 % tin train dài hơn 512 token (Bảng 3.9).
+4. **Hàm mất mát cho lệch lớp và lương lệch phải.** Trọng số lớp hiệu dụng và làm mịn nhãn
+   cho bài toán ngành; log1p, SmoothL1 và trọng số theo khoảng lương cho bài toán lương
+   (mục 2.3), vì tỷ lệ lệch lớp là 28,9:1 và độ lệch phân bố lương thô là 12,15.
+5. **So sánh năm bộ mã hóa trên cùng cấu hình.** Cùng dữ liệu, cùng đầu mạng, cùng siêu
+   tham số, chỉ đổi bộ mã hóa; kết quả ở Chương 4.
+
+Bảng 3.10: Phần kế thừa và phần cải tiến của hệ thống
+
+| Thành phần | Kế thừa | Cải tiến của đề tài |
+|---|---|---|
+| Bộ mã hóa | Năm bộ mã hóa tiền huấn luyện, đóng băng | So sánh cả năm trên cùng cấu hình; trung bình bốn lớp ẩn cuối |
+| Đầu vào | Văn bản tin tuyển dụng | Ghép 11 cột, che số lương |
+| Tin dài | — | Chia đoạn thay vì cắt bỏ |
+| Đầu mạng | BiGRU‖BiLSTM→CNN, gộp trung bình và cực đại [14] | Thân dùng chung cho hai đầu ra |
+| Bài toán | Phân loại | Phân loại ngành và ước lượng lương trong một mô hình |
+| Hàm mất mát | — | CE có trọng số lớp và làm mịn nhãn; SmoothL1 có trọng số khoảng lương; α = 5 |
