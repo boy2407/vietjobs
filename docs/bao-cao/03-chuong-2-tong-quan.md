@@ -193,107 +193,106 @@ các tin có công bố lương, nên mô hình vẫn học phân loại từ c�
 
 ## 2.5. Hàm mất mát cho dữ liệu lệch lớp và lương lệch phải
 
-### Phân loại ngành
+Dữ liệu tuyển dụng lệch theo hai kiểu. Một số ngành có nhiều tin hơn hẳn các ngành khác, còn một số mức lương rất cao kéo dài đuôi phân bố về bên phải. Đề tài điều chỉnh hàm mất mát riêng cho từng đầu ra và kết hợp hai phần theo công thức (2.1).
 
-**Vấn đề.** Cross-Entropy (CE) thông thường tính trung bình sai số của các tin. Vì ngành đông có nhiều tin hơn, sai số của ngành đó chiếm phần lớn hàm mất mát. Trước hết, CE đo mức tin cậy của mô hình đối với nhãn đúng:
+### 2.5.1. Hàm mất mát phân loại ngành
 
-$$
-\ell_i^{\mathrm{CE}}=-\ln p_{i,y_i} \tag{2.2}
-$$
-
-Trong đó: $i$ là một tin, $y_i$ là nhãn ngành đúng và $p_{i,y_i}$ là xác suất mô hình gán cho nhãn đúng. Dấu âm làm cho hàm mất mát không âm; xác suất đúng càng nhỏ thì giá trị càng lớn.
-
-Ví dụ, nếu $p_{i,y_i}=0{,}9$, hàm mất mát là $-\ln(0{,}9)=0{,}105$. Nếu xác suất chỉ còn $0{,}1$, giá trị là $-\ln(0{,}1)=2{,}303$, lớn gấp $21{,}9$ lần. Vì vậy, mô hình bị phạt mạnh khi xác suất dành cho đáp án đúng thấp.
-
-**Tăng trọng số cho ngành ít tin.** Đề tài dùng số mẫu hiệu dụng để giảm chênh lệch giữa các ngành. Trọng số thô $u_c$ tăng khi số tin $n_c$ của ngành giảm. Sau đó, các trọng số được chuẩn hóa để trung bình theo số tin bằng $1$:
+Mô hình có thể gán xác suất rất thấp cho ngành ghi trên tin. Đề tài dùng Cross-Entropy để giá trị mất mát tăng khi xác suất dành cho ngành đó giảm.
 
 $$
-u_c=\frac{1-\beta}{1-\beta^{n_c}},\qquad
-w_c=u_c\,\frac{N_{\mathrm{train}}}{\sum_j n_j u_j},\qquad
-N_{\mathrm{train}}=\sum_j n_j,\qquad \beta=0{,}999 \tag{2.3}
+\ell_i=-\ln p_{i,t_i} \tag{2.2}
 $$
 
-Trong đó: $c$ là ngành; $n_c$ là số tin ngành $c$ trong tập `train`; $u_c$ là trọng số thô; $w_c$ là trọng số sau chuẩn hóa; $N_{\mathrm{train}}$ là tổng số tin `train`. Hệ số chuẩn hóa bảo đảm $\sum_c n_cw_c/N_{\mathrm{train}}=1$, nên đổi trọng số lớp không làm tăng thang đo trung bình của hàm mất mát.
+Ký hiệu tᵢ là ngành ghi trên tin. Nếu mô hình gán xác suất 0,9 cho ngành này, giá trị mất mát là −ln(0,9) ≈ 0,105. Nếu xác suất chỉ còn 0,1, giá trị mất mát tăng lên 2,303, gấp 21,9 lần. Khi lấy trung bình với mọi tin có trọng số như nhau, nhóm kinh doanh có 3.606 tin, gấp 30,6 lần nhóm nông nghiệp với 118 tin. Vì vậy, nếu giá trị mất mát trung bình của mỗi tin ở hai nhóm bằng nhau, nhóm kinh doanh sẽ đóng góp nhiều gấp 30,6 lần. [CẦN TRÍCH DẪN]
 
-Ví dụ trên tập `train` v3 có $21.801$ tin. Ngành nhỏ nhất, nông nghiệp, có $118$ tin; từ đó $u_c=0{,}008980$ và $w_c=6{,}405$. Ngành lớn nhất, kinh doanh, có $3.606$ tin; $u_c=0{,}001028$ và $w_c=0{,}733$. Như vậy, mỗi tin của ngành nhỏ nhất có trọng số lớn gấp $8{,}74$ lần mỗi tin của ngành lớn nhất. Đây là cách mô hình dành thêm ảnh hưởng cho ngành ít mẫu.
-
-**Làm mịn nhãn.** Nhãn trong dữ liệu không phải lúc nào cũng chắc chắn tuyệt đối. Vì vậy, mô hình giữ phần lớn xác suất cho nhãn gốc và chia một phần nhỏ cho các ngành còn lại:
+Chênh lệch số tin khiến ngành đông mẫu dễ chi phối quá trình học, nhất là khi nhiều tin cùng ngành lặp lại thông tin. Số mẫu hiệu dụng E꜀ phản ánh ý tưởng rằng mỗi tin thêm vào mang lại ít thông tin mới hơn tin trước. Đề tài lấy trọng số ban đầu u꜀ bằng nghịch đảo của số mẫu hiệu dụng.
 
 $$
-q_{ic}=(1-\varepsilon)\,\mathbb{1}(y_i=c)+\frac{\varepsilon}{K},\qquad
-\varepsilon=0{,}05,\qquad K=16 \tag{2.4}
+\begin{aligned}
+E_c &= \frac{1-\beta^{n_c}}{1-\beta},\\
+u_c &= \frac{1-\beta}{1-\beta^{n_c}},\\
+w_c &= \frac{u_c}{\displaystyle\frac{1}{N}\sum_j n_j u_j},
+\qquad N=\sum_j n_j,\quad \beta=0{,}999.
+\end{aligned}
+\tag{2.3}
 $$
 
-Trong đó: $q_{ic}$ là xác suất mục tiêu của tin $i$ đối với ngành $c$; $\mathbb{1}(y_i=c)$ bằng $1$ khi $c$ là nhãn gốc và bằng $0$ nếu không; $\varepsilon$ là phần xác suất được chia đều; $K$ là số ngành.
+Với β = 0,999, nhóm nông nghiệp có 118 tin, tương ứng 111,4 mẫu hiệu dụng. Nhóm kinh doanh có 3.606 tin, tương ứng 972,9 mẫu hiệu dụng. Trọng số ban đầu lần lượt là 0,008980 và 0,001028. Các trọng số được chia cho mức trung bình tính theo 21.801 tin huấn luyện để giữ trọng số trung bình bằng 1. Sau chuẩn hóa, mỗi tin nông nghiệp có trọng số 6,405, gấp 8,74 lần trọng số 0,733 của một tin kinh doanh. Tính theo tổng trọng số, chênh lệch giữa hai nhóm giảm từ 30,6 lần xuống 3,5 lần. [CẦN TRÍCH DẪN]
 
-Ví dụ, nhãn đúng nhận $0{,}95+0{,}05/16=0{,}953125$. Mỗi nhãn sai nhận $0{,}05/16=0{,}003125$. Cách này giảm yêu cầu tin tuyệt đối vào một nhãn, nhưng vẫn ưu tiên nhãn gốc.
+Cân bằng số tin vẫn chưa giải quyết được sự không chắc chắn của nhãn. Một tin có thể mang đặc điểm của nhiều ngành, trong khi ngành hiển thị do người đăng chọn. Đề tài làm mịn nhãn bằng cách chia đều một phần xác suất mục tiêu cho cả 16 ngành.
 
-**Cross-Entropy có trọng số lớp và nhãn đã làm mịn.** Hai điều chỉnh trên được đưa vào cùng hàm mất mát phân loại:
+$$
+q_{ic}=(1-\varepsilon)\,\mathbb{1}(t_i=c)+\frac{\varepsilon}{K},
+\qquad \varepsilon=0{,}05,\quad K=16. \tag{2.4}
+$$
+
+Với ε = 0,05, ngành ghi trên tin nhận xác suất mục tiêu 0,953125. Mỗi ngành khác nhận 0,003125. Mô hình vẫn học ưu tiên ngành ghi trên tin mà không phải dồn toàn bộ xác suất vào ngành đó.
+
+Trọng số lớp và làm mịn nhãn xử lý hai vấn đề khác nhau. Để áp dụng cả hai trong cùng một lượt học, đề tài tính hàm mất mát trên lô B, tức nhóm tin được xử lý cùng lúc.
 
 $$
 L_{\mathrm{ngành}}=-\frac{\displaystyle\sum_{i\in B}\sum_{c=1}^{K}w_cq_{ic}\ln p_{ic}}
-{\displaystyle\sum_{i\in B}w_{y_i}} \tag{2.5}
+{\displaystyle\sum_{i\in B}w_{t_i}}. \tag{2.5}
 $$
 
-Trong đó: $B$ là lô tin đang được huấn luyện; $w_c$ là trọng số của ngành $c$; $q_{ic}$ là nhãn mục tiêu đã làm mịn; $p_{ic}$ là xác suất mô hình dự đoán; mẫu số là tổng trọng số của nhãn gốc trong lô. Khi lấy trung bình, `CrossEntropyLoss` chia cho tổng này, kể cả khi bật làm mịn nhãn.
+Trong công thức, qᵢ꜀ là xác suất mục tiêu sau làm mịn, còn pᵢ꜀ là xác suất mô hình dự đoán cho ngành c. Trọng số w꜀ điều chỉnh phần đóng góp của từng ngành. Mẫu số là tổng trọng số của các ngành ghi trên tin trong lô. Nó thay vai trò của số tin khi lấy trung bình có trọng số, để việc có nhiều tin thuộc ngành ít mẫu không tự làm giá trị mất mát tăng theo tổng trọng số.
 
-Công thức kết hợp ba việc: phạt mạnh dự đoán thiếu tự tin vào nhãn mục tiêu, tăng ảnh hưởng của ngành ít tin và làm mềm nhãn để giảm mức phạt khi nhãn có thể chưa chắc chắn.
+### 2.5.2. Hàm mất mát ước lượng lương
 
-Ví dụ, với tin thuộc ngành nhỏ nhất, hệ số của hạng tử ứng với nhãn đúng trong tử số là $w_cq_{ic}=6{,}405\times0{,}953125=6{,}105$. Mẫu số tiếp tục chuẩn hóa theo trọng số của nhãn gốc trong lô.
-
-### Ước lượng lương
-
-**Nén đuôi lương bằng logarit.** Lương có phân bố lệch phải: một số giá trị rất lớn kéo đuôi phân bố dài. Đề tài biến đổi lương trước khi mô hình học:
+Một số mức lương rất cao tạo ra khoảng cách lớn trên thang tiền. Đề tài biến đổi lương trung điểm yᵢ, tính bằng triệu đồng mỗi tháng, sang giá trị zᵢ trước khi huấn luyện.
 
 $$
-z_i=\ln(1+y_i) \tag{2.6}
+z_i=\ln(1+y_i). \tag{2.6}
 $$
 
-Trong đó: $y_i$ là lương trung điểm của tin $i$, tính theo triệu đồng mỗi tháng; $z_i$ là lương sau biến đổi; $\ln$ là logarit tự nhiên. Trên toàn bộ dữ liệu v3, độ lệch giảm từ $12{,}15$ ở thang lương gốc xuống $0{,}04$ sau `log1p`. Phép biến đổi thu hẹp khoảng cách giữa các mức lương cao, giúp chúng không lấn át phần còn lại khi học.
+Hai mức lương 10 và 100 triệu đồng cách nhau 90 triệu đồng. Sau biến đổi, chúng lần lượt là 2,40 và 4,62, chỉ còn cách nhau 2,22 trên thang mới. Trên toàn bộ dữ liệu v3, độ lệch của phân bố lương giảm từ 12,15 xuống 0,04. [CẦN TRÍCH DẪN]
 
-**Giảm ảnh hưởng của sai số lương lớn.** Bình phương sai số làm một sai lệch lớn có thể lấn át nhiều sai lệch nhỏ. SmoothL1 phạt bình phương khi sai số nhỏ, rồi chuyển sang phạt tuyến tính khi sai số vượt ngưỡng:
-
-$$
-\rho_{\delta}(e_i)=\begin{cases}
-\dfrac{e_i^2}{2\delta},&|e_i|\leq\delta,\\[4pt]
-|e_i|-\dfrac{\delta}{2},&|e_i|>\delta,
-\end{cases}\qquad \delta=0{,}1 \tag{2.7}
-$$
-
-Trong đó: $e_i=\hat z_i-z_i$ là sai lệch giữa lương dự đoán và lương thật trên thang log; $\hat z_i$ là dự đoán; $\delta$ là ngưỡng chuyển từ phạt bình phương sang phạt tuyến tính. Mô hình chốt dùng $\delta=0{,}1$.
-
-Ví dụ, với $e_i=0{,}05$, SmoothL1 bằng $0{,}0125$, còn sai số bình phương (MSE) bằng $0{,}0025$. Với $e_i=2$, SmoothL1 bằng $1{,}95$, còn MSE bằng $4$. Khi sai số vượt ngưỡng, SmoothL1 tăng tuyến tính thay vì tăng theo bình phương. Do đó, một vài sai số lương rất lớn ít có khả năng chi phối việc cập nhật mô hình.
-
-**Tăng trọng số cho khoảng lương ít tin.** Đề tài chia lương thành bảy khoảng: dưới $6$, $6$–$10$, $10$–$15$, $15$–$20$, $20$–$30$, $30$–$50$ và trên $50$ triệu đồng mỗi tháng. Với mỗi khoảng, trọng số thô dựa trên số tin trong khoảng đó:
+Dù đã đổi thang, một vài dự đoán vẫn có thể lệch xa giá trị thực. Nếu lấy bình phương sai số, giá trị mất mát của những tin này tăng rất nhanh. Đề tài dùng SmoothL1 với sai lệch eᵢ = ẑᵢ − zᵢ trên thang logarit và ngưỡng δ = 0,1.
 
 $$
-v_b=\frac{1-\beta_{\mathrm{eff}}}{1-\beta_{\mathrm{eff}}^{m_b}},\qquad
-\beta_{\mathrm{eff}}=0{,}999 \tag{2.8}
+\rho_\delta(e_i)=
+\begin{cases}
+\dfrac{e_i^2}{2\delta}, & |e_i|<\delta,\\[4pt]
+|e_i|-\dfrac{\delta}{2}, & |e_i|\ge\delta,
+\end{cases}
+\qquad e_i=\hat z_i-z_i,\quad \delta=0{,}1. \tag{2.7}
 $$
 
-Trong đó: $b$ là khoảng lương; $m_b$ là số tin `train` trong khoảng $b$; $v_b$ là trọng số thô. Khoảng ít tin có trọng số thô lớn hơn. Mã nguồn sau đó chuẩn hóa trọng số theo trung bình của các tin `train`:
+Khi sai lệch tăng từ 0,5 lên 2, bình phương sai số tăng 16 lần, từ 0,25 lên 4. SmoothL1 chỉ tăng 4,3 lần, từ 0,45 lên 1,95. Sau ngưỡng δ, giá trị mất mát tăng tuyến tính, nên vài dự đoán lệch xa có ít ảnh hưởng hơn đến hàm mất mát của cả lô.
 
-Ví dụ, với $\beta_{\mathrm{eff}}=0{,}999$, tử số của mỗi khoảng là $1-0{,}999=0{,}001$. Trọng số cuối còn phụ thuộc vào số tin $m_b$ của khoảng đó.
-
-$$
-a_i=\frac{v_{b(i)}}{\displaystyle\frac{1}{N_{\mathrm{train,sal}}}\sum_{j\in\mathrm{train,sal}}v_{b(j)}} \tag{2.9}
-$$
-
-Trong đó: $b(i)$ là khoảng lương chứa tin $i$; $N_{\mathrm{train,sal}}$ là số tin `train` có nhãn lương; $a_i$ là trọng số cuối cùng của tin $i$. Trên v3, $N_{\mathrm{train,sal}}=21.801$. Ví dụ kiểm tra chuẩn hóa: trung bình $a_i$ trên các tin `train` có lương bằng $1$. Trọng số làm thay đổi mức ảnh hưởng giữa các khoảng mà không đổi mức trung bình.
-
-**SmoothL1 có trọng số khoảng lương.** Sai số lương chỉ được tính trên tin có nhãn lương:
+SmoothL1 xử lý sai lệch lớn, nhưng các khoảng lương đông tin vẫn xuất hiện nhiều hơn trong quá trình học. Đề tài chia lương thành bảy khoảng theo các mốc 6, 10, 15, 20, 30 và 50 triệu đồng mỗi tháng. Sau đó, đề tài dùng số mẫu hiệu dụng để tính trọng số cho từng khoảng.
 
 $$
-L_{\mathrm{lương}}=\frac{1}{|S_B|+10^{-6}}\sum_{i\in S_B}a_i\rho_{\delta}(e_i) \tag{2.10}
+\begin{aligned}
+v_b &= \frac{1-\beta}{1-\beta^{m_b}},
+\qquad \beta=0{,}999,\\
+a_i &= \frac{v_{b(i)}}{\displaystyle\frac{1}{|T|}\sum_{j\in T}v_{b(j)}}.
+\end{aligned}
+\tag{2.8}
 $$
 
-Trong đó: $S_B$ là các tin trong lô hiện tại có nhãn lương; $|S_B|$ là số tin trong tập đó; $a_i$ là trọng số khoảng lương; $\rho_{\delta}(e_i)$ là sai số SmoothL1. Mã nguồn cộng $10^{-6}$ vào mẫu số để tránh chia cho $0$ khi một lô không có nhãn lương. Tin ngoài $S_B$ không đóng góp vào hàm mất mát lương. Nhờ đó, mô hình tập trung hơn vào các khoảng lương ít tin, đồng thời hạn chế ảnh hưởng của sai số rất lớn.
+Ký hiệu mᵦ là số tin trong khoảng b, còn aᵢ là trọng số của tin theo khoảng lương chứa nó. Với β = 0,999, đề tài chuẩn hóa trọng số theo 21.801 tin huấn luyện có lương, cùng nguyên tắc với công thức (2.3). Khoảng từ 50 triệu đồng trở lên có ít tin nhất, với 269 tin và trọng số 3,810. Khoảng từ 10 đến dưới 15 triệu đồng có nhiều tin nhất, với 8.684 tin và trọng số 0,899. Với cùng một sai lệch, tin ở khoảng lương cao trong ví dụ đóng góp gấp 4,24 lần vào tổng giá trị mất mát. [CẦN TRÍCH DẪN]
 
-Ví dụ, tin không có nhãn lương không thuộc $S_B$, nên không đóng góp vào tử số hay số mẫu được tính ở mẫu số.
+Trọng số khoảng lương xác định mức đóng góp của mỗi tin, nhưng chỉ tin có nhãn lương mới có giá trị để đối chiếu với dự đoán. Đề tài tính trung bình SmoothL1 có trọng số trên Sᵦ, tức tập tin có nhãn lương trong lô B.
 
-Công thức ghép hai đầu ra đã trình bày ở mục Học đa nhiệm, công thức (2.1).
+$$
+L_{\mathrm{lương}}=
+\frac{\displaystyle\sum_{i\in S_B}a_i\rho_\delta(e_i)}
+{|S_B|}. \tag{2.9}
+$$
 
-> **Nguồn số liệu:** `artifacts/eda/ch3-v3.json` (`class_counts.train`, `rows.train`) · `artifacts/eda/ch1-v3.json` (`salary_skew_raw`, `salary_skew_log1p`) · `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/config.json` (`cw_mode`, `cw_beta`, `label_smoothing`, `beta_sal`, `alpha_sal`) · `src/vietjobs/dl/heads.py` (`class_weights`) · `src/vietjobs/dl/train_mtl.py` (`CrossEntropyLoss`, `SmoothL1Loss`, mẫu số theo mask lương, cách ghép loss) · `src/vietjobs/dl/train_dl.py` (`compute_salary_bin_weights`, bảy khoảng lương).
+Trong cách tính này, một tin không công bố lương vẫn có thể góp vào hàm mất mát phân loại nếu có nhãn ngành. Tập huấn luyện v3 chỉ gồm các tin có công bố lương.
+
+**Bảng 2.2. Vấn đề của dữ liệu và cách hàm mất mát xử lý**
+
+| Vấn đề của dữ liệu | Kỹ thuật (công thức) | Tác dụng |
+|---|---|---|
+| Số tin chênh lệch giữa các ngành | Trọng số theo số mẫu hiệu dụng (2.3) | Tăng ảnh hưởng của mỗi tin thuộc ngành ít mẫu. |
+| Nhãn ngành chưa tuyệt đối chắc chắn | Làm mịn nhãn (2.4) | Giữ ưu tiên cho ngành được ghi và dành một phần nhỏ xác suất cho các ngành khác. |
+| Phân bố lương lệch phải | Biến đổi logarit (2.6) | Thu hẹp khoảng cách giữa các mức lương cao trên thang huấn luyện. |
+| Một vài dự đoán lương lệch xa giá trị thực | SmoothL1 (2.7) | Làm giá trị mất mát tăng tuyến tính khi sai lệch vượt ngưỡng. |
+| Số tin chênh lệch giữa các khoảng lương | Trọng số theo khoảng lương (2.8) | Tăng ảnh hưởng của tin ở khoảng lương ít mẫu khi tính hàm mất mát (2.9). |
+
 ---
 
 [← Chương 1](02-chuong-1-gioi-thieu.md) · [Chương 3 →](04-chuong-3-phuong-phap.md)
