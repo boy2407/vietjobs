@@ -7,6 +7,7 @@ Với mỗi ngưỡng: số tin test, tỷ lệ cùng nhãn ngành, và độ ch
 dev không dùng để học nhưng dùng để chọn mô hình.
 
     .venv/bin/python scripts/near_dup_test_train.py [dev|test]   # -> artifacts/eda/near_dup_<split>.json
+    VIETJOBS_SPLITS=splits-sal17-11c ...                         # -> near_dup_<split>-splits-sal17-11c.json
 """
 from __future__ import annotations
 
@@ -52,6 +53,8 @@ def best_match(ref: pd.DataFrame, te: pd.DataFrame) -> tuple[np.ndarray, np.ndar
 
 def main() -> None:
     target = sys.argv[1] if len(sys.argv) > 1 else "test"
+    # Bộ chia khác (VIETJOBS_SPLITS) ghi ra file có đuôi riêng, không đè số của bộ mặc định.
+    tag = f"-{C.SPLIT_TAG}" if C.SPLIT_TAG else ""
     tr, te = read("train"), read(target)
     best, arg = best_match(tr, te)
 
@@ -79,11 +82,11 @@ def main() -> None:
         best_td, _ = best_match(pd.concat([tr, read("dev")], ignore_index=True), te)
         out["vs_train_dev"] = [{"jaccard_min": t, "test_rows": int((best_td >= t - 1e-9).sum())}
                                for t in THRESHOLDS]
-        np.save(C.ARTIFACT_DIR / "eda" / "near_dup_test_best_traindev.npy", best_td)
-    path = C.ARTIFACT_DIR / "eda" / f"near_dup_{target}.json"
+        np.save(C.ARTIFACT_DIR / "eda" / f"near_dup_test_best_traindev{tag}.npy", best_td)
+    path = C.ARTIFACT_DIR / "eda" / f"near_dup_{target}{tag}.json"
     path.write_text(json.dumps(out, ensure_ascii=False, indent=2))
     # Jaccard cao nhất của từng tin, theo thứ tự dòng của <split>.csv: để tách phần "sạch".
-    np.save(C.ARTIFACT_DIR / "eda" / f"near_dup_{target}_best.npy", best)
+    np.save(C.ARTIFACT_DIR / "eda" / f"near_dup_{target}_best{tag}.npy", best)
     print(json.dumps(out, ensure_ascii=False, indent=2))
 
 
