@@ -110,3 +110,5 @@
   is in place but the image paragraph is empty: author inserts the PNG. Author refreshes the figure/table lists.
 - 2026-12-04 — Near-duplicate limitation (T21 on v3) added to 3.2.5 in `T29-nhap-chuong-3.md` and in the Doc,
   after the "Phép chia chạy hai tầng" paragraph. Backup copy `1w_fjU8PVVfFrb6fYo6Mpa6AUnsbDPGc0dAfkJrdJr3o`.
+- 2026-12-04 — Author: the near-duplicate paragraph is not needed. Removed from 3.2.5 in the Doc and the draft;
+  the T21 v3 measurement stays in `tasks/T21-trung-gan-test-train.md` only.
