@@ -112,3 +112,6 @@
   after the "Phép chia chạy hai tầng" paragraph. Backup copy `1w_fjU8PVVfFrb6fYo6Mpa6AUnsbDPGc0dAfkJrdJr3o`.
 - 2026-12-04 — Author: the near-duplicate paragraph is not needed. Removed from 3.2.5 in the Doc and the draft;
   the T21 v3 measurement stays in `tasks/T21-trung-gan-test-train.md` only.
+- 2026-12-04 — Bảng 3.1 shortened (author's request) in the draft and the Doc: 4 rows Văn bản / Trường phụ /
+  Không dùng / Nhãn. Backup copy `1jfK6IIsD79igHz3q1h3Kw-6opGjX3fxaRmbeaUN6eyk`. The 14 /kiem-tra-van findings
+  on the Doc's Ch.3 are with the author, not applied.

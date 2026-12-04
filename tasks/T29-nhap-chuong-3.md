@@ -37,12 +37,12 @@ thô thay đổi, mọi con số đã đo mất tính so sánh, và mã băm cho
 
 Bảng 3.1: Các nhóm trường dữ liệu
 
-| Nhóm | Các cột | Vai trò |
+| Nhóm | Cột | Vai trò |
 |---|---|---|
-| Văn bản tự do | job_title, description, requirements_text | Đầu vào của mô hình |
-| Danh sách | qualifications, technical_skills, soft_skills, benefits | Đầu vào, trừ soft_skills |
-| Có cấu trúc | location, country, languages_required, experience_required, contract_type, working_hours | Đầu vào, trừ country |
-| Nhãn | category, salary, salary_min, salary_max, salary_avg | Đáp án, không bao giờ là đầu vào |
+| Văn bản | tiêu đề, mô tả, yêu cầu | Đầu vào |
+| Trường phụ | 8 cột: địa điểm, bằng cấp, kỹ năng kỹ thuật, ngôn ngữ, kinh nghiệm, giờ làm, hợp đồng, phúc lợi | Đầu vào, nối sau yêu cầu |
+| Không dùng | soft_skills, country | Bỏ |
+| Nhãn | category, salary_min, salary_max | Đáp án |
 
 Toàn bộ các cột được đọc dưới dạng chuỗi, chỉ chuỗi rỗng mới được coi là giá trị khuyết.
 Để thư viện tự suy kiểu sẽ âm thầm biến "01" thành 1, hoặc biến "NA" thành giá trị khuyết.
