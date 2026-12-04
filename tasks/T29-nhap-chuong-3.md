@@ -126,3 +126,90 @@ Bảng 3.4: Năm cặp lớp có nhiều nhóm tin mâu thuẫn nhất trong tra
 Đề tài thử bốn cách xử lý các xung đột còn lại mà không sửa nhãn (mục 2.4). Kết quả và
 lý do không chọn được trình bày ở mục 4.6.
 
+#### 3.2.3. Cơ chế chống rò rỉ dữ liệu
+
+Rò rỉ dữ liệu là khi mô hình nhìn thấy thông tin mà lúc dự đoán thật nó không có. Với
+bài toán lương, đường rò rỉ là chính con số lương được nhắc lại trong văn bản tin đăng.
+Lỗi này không sinh ra thông báo nào, nó chỉ tạo ra một điểm số đẹp không có giá trị.
+
+Mỗi cột văn bản vì vậy có thêm một bản đã che (masked), trong đó mọi con số lương được
+thay bằng ký hiệu `<SALARY>`. Hàm features.resolve_column là nơi duy nhất quyết định bài
+toán nào đọc bản nào. Trên lược đồ v3, cả hai bài toán đọc cùng chuỗi đã che, và tám
+trường phụ cũng được che trước khi nối vào chuỗi đầu vào. Cột phúc lợi là cột nhắc lại
+con số lương nhiều nhất, ở 10,65 % số dòng của tệp gốc (47.707 tin).
+
+Ràng buộc này được giữ bằng hai bộ kiểm thử tự động, tests/test_no_leak.py và
+tests/test_dl_text.py. Sau khi che, kiểm tra lại 11 cột bằng biểu thức chính quy cho 0
+tin còn con số kèm đồng hoặc USD.
+
+#### 3.2.4. Tiền xử lý tiếng Việt
+
+Các bộ mã hóa tách văn bản thành đơn vị con rồi tra trong bảng nhúng đã học từ kho văn
+bản đã chuẩn hóa. Văn bản lệch khỏi dạng đó không gây lỗi, nó chỉ vỡ thành những mảnh
+hiếm và cho vectơ kém hơn. Các bước ở Bảng 3.5 đưa văn bản về đúng dạng mà bộ mã hóa đã
+học, theo đúng thứ tự trong bảng.
+
+Bảng 3.5: Các bước xử lý văn bản trước khi vào bộ mã hóa
+
+| | Bước | Ví dụ | Áp dụng cho |
+|---|---|---|---|
+| 1 | Chuẩn hóa Unicode NFC, bỏ ký tự điều khiển, gộp khoảng trắng | e + hai dấu tổ hợp → ế | Mọi bộ mã hóa |
+| 2 | Chuẩn hóa vị trí dấu thanh | hòa = hoà; thúy = thuý | Mọi bộ mã hóa |
+| 3 | Mở rộng từ viết tắt | NV → nhân viên; BHXH → bảo hiểm xã hội | Mọi bộ mã hóa |
+| 4 | Che con số lương | 18 triệu → `<SALARY>` | Mọi bộ mã hóa, cả hai bài toán |
+| 5 | Tách từ (underthesea) | nhân viên → nhân_viên | Chỉ PhoBERT |
+| 6 | Ghép 11 cột: tiêu đề . mô tả . yêu cầu, rồi tám trường phụ có nhãn, phúc lợi đứng cuối | … yêu cầu . Địa điểm: … . Phúc lợi: … | Mọi bộ mã hóa |
+| 7 | Tách đơn vị con, chia đoạn theo độ dài tối đa | — | 256 token (PhoBERT), 512 (CafeBERT, XLM-R, ViSoBERT), 1024 (BamiBERT) |
+
+Thứ tự này là bắt buộc. Che lương chạy sau mở rộng viết tắt, vì "8tr" phải thành một con
+số trước khi che được. Che lương chạy trước tách từ, vì ký hiệu `<SALARY>` không được bị
+tách. Bước 2 và bước 3 chỉ áp cho ba trường chính; tám trường phụ đều được che lương ở
+bước 4. Ba trường chính giữ nguyên chữ hoa, vì các bộ tách token phân biệt hoa thường;
+các trường dạng danh sách (bằng cấp, kỹ năng kỹ thuật, phúc lợi) được đưa về chữ thường
+khi trải phẳng. Chỉ PhoBERT
+được tách từ, vì PhoBERT học trên văn bản đã tách từ, còn bốn bộ mã hóa kia học trên văn
+bản chưa tách (mục 2.1). Tiêu đề đứng đầu chuỗi và phúc lợi đứng cuối, để phần nhận dạng
+nghề luôn nằm ở đoạn đầu. Bước 7 được mô tả ở mục 3.4.1.
+
+#### 3.2.5. Phân chia tập dữ liệu
+
+Phép chia chạy hai tầng: train và test theo tỷ lệ 8:2, rồi phần train chia tiếp thành
+train và dev theo tỷ lệ 9:1, với hạt giống 20260826. Mỗi tầng chia phân tầng theo nhãn
+ngành, nên cả 16 lớp đều có mặt ở ba tập. Các tin đăng lại có cùng tiêu đề, mô tả và yêu
+cầu được xếp chung một tập, để một tin không xuất hiện ở cả train và test.
+
+Bảng 3.6: Kết quả phân chia tập dữ liệu
+
+| Tập | Số dòng | Tỷ lệ | Tin có công bố lương | Số lớp |
+|---|---|---|---|---|
+| train | 21.801 | 72,00 % | 21.801 | 16 |
+| dev | 2.422 | 8,00 % | 2.422 | 16 |
+| test | 6.056 | 20,00 % | 6.056 | 16 |
+
+Tập dev dùng để chọn mô hình và siêu tham số. Tập test không dùng để chọn mô hình và
+không bao giờ bị biến đổi; các cấu hình trên bảng kết quả được chấm trên test nhiều nhất
+một lần, từ checkpoint đã lưu. Cái giá của tỷ lệ 9:1 là tập dev mỏng: lớp nhóm_nghề_khác
+chỉ có 14 dòng trong dev.
+
+Phân phối lớp của dev và test gần như trùng nhau, nhưng train lệch khỏi hai tập này
+(Bảng 3.7). Kiểm định χ² trên bảng số tin theo lớp và tập cho χ² = 414,44, p < 0,001. Chỉ
+số ổn định quần thể (PSI) giữa train và dev là 0,0739, giữa train và test là 0,0645, tức
+lệch nhẹ.
+
+Bảng 3.7: Tỷ lệ tin theo tập của sáu nhóm ngành lệch nhiều nhất (v3, 30.279 tin)
+
+| Nhóm ngành | train (%) | dev (%) | test (%) |
+|---|---|---|---|
+| kinh_doanh_bán_hàng_chăm_sóc_khách_hàng | 16,54 | 19,41 | 19,98 |
+| du_lịch_nhà_hàng_khách_sạn_dịch_vụ | 7,64 | 12,35 | 11,25 |
+| sản_xuất_lao_động_phổ_thông_cơ_khí | 13,75 | 10,61 | 10,93 |
+| xây_dựng_kiến_trúc_bất_động_sản | 6,71 | 4,13 | 4,14 |
+| công_nghệ_thông_tin_kỹ_thuật_số | 2,81 | 4,58 | 4,57 |
+| y_tế_dược_chăm_sóc_sức_khỏe_công_nghệ_sinh_học | 2,24 | 1,36 | 1,39 |
+
+Một khác biệt đo được giữa các tập là tin đăng lại: 11.788 tin train có ít nhất một bản
+đăng lại trong cùng tập, so với 16 tin ở dev và 186 tin ở test. Đây có thể là một nguyên
+nhân của độ lệch lớp, nhưng tỷ lệ tin đăng lại theo từng ngành chưa được đo. Đây là
+một dạng lệch dữ liệu (mục 2.5.3) giữa train và hai tập đánh giá. Mức lương không lệch:
+trung vị bằng 13,5 triệu ở cả ba tập.
+
