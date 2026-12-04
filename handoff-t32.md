@@ -25,7 +25,7 @@ Số v3 không so với số trên `splits/` (v2). CafeBERT h256 đã có từ T
 số giữa chừng). Đã ghi sổ.
 
 **Đợt 32 — máy mới, CHƯA TRAIN.** m:156126, instance 63805745, host 623333 (China), 2× RTX 5070 Ti 16 GB, EPYC 7452,
-RAM giới hạn container 120 GB, đĩa 150 GB. `ssh -p 58319 root@142.252.100.103` (lần đầu cần `-o StrictHostKeyChecking=accept-new`;
+RAM giới hạn container 120 GB, đĩa 150 GB. `ssh -p <port> root@<ip>` (lần đầu cần `-o StrictHostKeyChecking=accept-new`;
 khoá đã được thêm vào known_hosts). Cùng IP với máy Đợt 31 đã chết — nếu ssh đóng kết nối ngay, đó là lỗi phía host.
 - Đã tải lên `/workspace/vietjobs` (262 MB): `src scripts tests resources requirements*.txt pyproject.toml docs/04-results.md
   data/processed/manifest.json data/processed/splits-sal17-11c data/external/vietjobs37k/{ext37k-sal.csv,crosswalk_60_to_16.json}
@@ -37,7 +37,7 @@ khoá đã được thêm vào known_hosts). Cùng IP với máy Đợt 31 đã 
   Chưa ghi phiên bản thư viện vào file Đợt 32. Chưa mở tmux.
 - Model HuggingFace sẽ tải lúc encode; nếu chậm/bị chặn, hỏi tác giả trước khi đổi sang mirror (`HF_ENDPOINT=https://hf-mirror.com`).
 
-**Desktop Windows — XLM-R đang chạy.** `ssh desktop` (Tailscale 100.101.220.47, user `admin`, đã cấu hình trong `~/.ssh/config`).
+**Desktop Windows — XLM-R đang chạy.** `ssh desktop` (Tailscale, đã cấu hình trong `~/.ssh/config`).
 Repo ở `C:\Users\trnghia\vietjobs` (code ở `5513350`, có thay đổi chưa commit trong `docs/04-results.md` và file chưa track
 `scripts/score_t23_mtl_rnn.py` — không `git pull`, không đụng vào). Scheduled Task `t32-xlmr` (quyền Highest) chạy
 `logs\t32-xlmr.ps1`: encode xlmr rồi train, bắt đầu 11:18 giờ desktop. Log: `logs\t32-desktop.txt`,
