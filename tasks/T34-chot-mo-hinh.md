@@ -24,8 +24,9 @@ khớp với quyết định đó.
 - [x] `docs/bao-cao/quy-uoc-viet.md`: lý do chọn, phạm vi, cách ghi test
 - [x] Ghi quyết định vào nhật ký T23-train, T30, T32
 - [x] `docs/adr/0001-mo-hinh-chot.md`
-- [ ] Linear probe CafeBERT trên v3, phân loại và lương (Rule 12; CPU). Trước khi chạy: kiểm
-      cache vector v3 của CafeBERT có sẵn chưa
+- [x] Linear probe CafeBERT trên v3, phân loại và lương (Rule 12; CPU): F1-macro 0,5943,
+      MAE 4,20 triệu (`docs/06` §5.11)
+- [ ] Viết mốc probe v3 vào Doc: Bảng 4.4 (§4.2, tầng 2) thay số PhoBERT v2, và §4.7
 - [ ] Chương 1 §1.2 và mục tiêu: bỏ bài toán `disclosed`, chỉ xét tin có công bố lương (viết vào Doc)
 - [ ] §6.3: câu hạn chế về tin thiếu thông tin phụ, kèm số T30 (viết vào Doc)
 - [ ] Báo tác giả: `data/processed/splits-sal17-11c/manifest.json` còn ghi số hàng của v2
@@ -41,3 +42,4 @@ nào còn nhắc `disclosed` như một bài toán của đề tài hay mô hìn
 | Date | Who | What |
 |---|---|---|
 | 2026-12-04 | Tác giả + Claude | Tạo task sau phiên grilling chốt mô hình. Sửa glossary, quy ước viết, nhật ký T23/T30/T32, viết ADR 0001 |
+| 2026-12-04 | Claude | Encode dev trên Mac lỗi (MPS không có float64). Cache dev v3 CafeBERT (512, last4, cắt đoạn, masked) đã có sẵn trên desktop từ 2026-11-25, chép về Mac. `scripts/probe_embeddings.py` thêm `--last4 --chunked --family`. Probe trên `cpu`, `dev` 2.422 tin: `probe-cafebert-cat-sal17chunk` F1-macro 0,5943, acc 0,6606 (LogReg chưa hội tụ hẳn ở 1000 vòng); `probe-cafebert-sal-sal17chunk` MAE 4,20 triệu, R² log 0,536. Ghi `04-results.md`, workbook (872 lần chạy), `docs/06` §5.11, `00-tong-quan` |

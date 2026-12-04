@@ -623,3 +623,21 @@ Ba run còn lại cùng cấu hình `-v2` (một seed, `cuda`). XLM-R chạy l�
 > ⛔ **CHƯA CÓ SỐ LIỆU** (T23): mốc không mô hình trên `splits-sal17-11c`.
 
 > **Nguồn số liệu:** `artifacts/dl-{cat,sal,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-dense-sal17{,chunk}-s{42..46}/metrics.json`, `metrics_test.json`, `external_37k/metrics.json` (cả RNN); `external_37k/predictions.parquet` của 4 MTL RNN (`scripts/t28_ext_bias.py`) và `env.json`; `artifacts/dl-{cat,sal,mtl}-{phobert,cafebert,xlmr,visobert,bamibert}-rnn-sal17chunk-s42/metrics.json`; các dòng `*-dense-sal17-*`, `*-dense-sal17chunk-*` và `*-rnn-sal17chunk-*` trong [04-results.md](04-results.md); run chết: `logs/desktop/dl-sal-cafebert-rnn-sal17chunk-s42-chet-0445.txt`; cổng vector trùng: `logs/t23-chunk-gate.txt` (đầu ra của `logs/chunk_gate.py`, desktop, 2026-11-25); phần bị cắt: `artifacts/embeddings/splits-sal17-11c/*-train-masked-len*-last4.json` (`truncated_frac`) và `logs/t23-truncation.txt` (đầu ra của `logs/measure_trunc.py`, train và dev, máy desktop, 2026-11-25).
+
+### 5.11 T34 — dò tuyến tính trên vector của mô hình chốt (v3, 2026-12-04)
+
+Phạm vi: học trên `train` v3 (21.801 tin), chấm trên `dev` v3 (2.422 tin). Vector là cache
+CafeBERT 512, 4 lớp cuối, cắt đoạn, họ `masked`. Mô hình chốt cũng đọc đúng cache này.
+LogReg (C=1,0) và Ridge (alpha=1,0) chạy trên `cpu`. LogReg dừng ở `max_iter=1000` khi chưa
+hội tụ hẳn, sklearn có cảnh báo.
+
+| Run | Mô hình | F1-macro | Acc | MAE (triệu) | R² log |
+|---|---|---|---|---|---|
+| `probe-cafebert-cat-sal17chunk` | LogReg trên vector | 0,5943 | 0,6606 | — | — |
+| `probe-cafebert-sal-sal17chunk` | Ridge trên vector | — | — | 4,20 | 0,536 |
+| `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` | mô hình chốt | 0,6425 | 0,6775 | 3,480 | 0,667 |
+
+Thân RNN đa nhiệm hơn probe **0,0482** macro-F1 và giảm MAE **0,72 triệu** trên cùng vector.
+
+> **Nguồn số liệu:** dòng `probe-cafebert-cat-sal17chunk`, `probe-cafebert-sal-sal17chunk`
+> trong [04-results.md](04-results.md); `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics.json`.

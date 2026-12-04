@@ -37,13 +37,19 @@ def main() -> None:
     ap.add_argument("--C", type=float, default=1.0)
     ap.add_argument("--no-log", action="store_true", help="không ghi vào 04-results.md")
     ap.add_argument("--run-id", default=None)
+    # v3 (T34): cùng cache vector với mô hình chốt — 4 lớp cuối, cắt đoạn, họ masked cho cả hai bài
+    ap.add_argument("--last4", action="store_true")
+    ap.add_argument("--chunked", action="store_true")
+    ap.add_argument("--family", default=None, choices=["masked"])
     args = ap.parse_args()
 
     from sklearn.linear_model import LogisticRegression, Ridge
     from sklearn.preprocessing import StandardScaler
 
-    Xtr = np.load(ENC.cache_path("train", args.task, args.max_len, encoder=args.encoder))
-    Xva = np.load(ENC.cache_path("dev", args.task, args.max_len, encoder=args.encoder))
+    ctask = ENC.cache_task(args.task, args.family)
+    Xtr, Xva = (np.load(ENC.cache_path(s, ctask, args.max_len, encoder=args.encoder,
+                                       last4=args.last4, chunked=args.chunked))
+                for s in ("train", "dev"))
     tr = D.load_split("train")
     va = D.load_split("dev")
 

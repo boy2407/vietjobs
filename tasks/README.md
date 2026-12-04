@@ -27,4 +27,4 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T31 | So sánh hai bộ dữ liệu v2 (`splits/`) và v3 (`splits-sal17-11c/`): bước dựng, đầu vào, phân bố, run CafeBERT ([sheet](T31-so-sanh-v2-v3.md)) | done | Claude (main session) | 2026-12-02 |
 | T32 | MTL RNN h256 / conv 64 cho PhoBERT, XLM-R, ViSoBERT, BamiBERT trên v3, chẩn đoán sau T30 ([sheet](T32-mtl-rnn-h256-4enc.md)) | doing (Đợt 31 đang chạy) | Claude | 2026-12-03 |
 | T33 | Lỗ hổng che lương: 188/30.279 tin v3 còn lộ mức lương, ext37k 1/6.161 — ghi thành hạn chế trong nháp 3.2.3 ([sheet](T33-lo-che-luong.md)) | done | Claude (main session) | 2026-12-04 |
-| T34 | Chốt mô hình cho đề tài (CafeBERT MTL RNN h256, v3, bỏ `disclosed`) và các việc kéo theo: probe v3, sửa Chương 1, §6.3 ([sheet](T34-chot-mo-hinh.md)) | doing | Claude (main session) | 2026-12-04 |
+| T34 | Chốt mô hình cho đề tài (CafeBERT MTL RNN h256, v3, bỏ `disclosed`) và các việc kéo theo: probe v3, sửa Chương 1, §6.3 ([sheet](T34-chot-mo-hinh.md)) | doing (probe xong; còn sửa Doc) | Claude (main session) | 2026-12-04 |
