@@ -108,3 +108,5 @@
   numbers ("3.4.", "3.4.1."…) because the API cannot add items to `kix.list.44` after 3.3.4. Not written:
   the `⛔`/`✍️` lines (T27 numbers, Hình 3.5 architecture, [14] hyper-parameters). Hình 3.1 (eda-06) caption
   is in place but the image paragraph is empty: author inserts the PNG. Author refreshes the figure/table lists.
+- 2026-12-04 — Near-duplicate limitation (T21 on v3) added to 3.2.5 in `T29-nhap-chuong-3.md` and in the Doc,
+  after the "Phép chia chạy hai tầng" paragraph. Backup copy `1w_fjU8PVVfFrb6fYo6Mpa6AUnsbDPGc0dAfkJrdJr3o`.

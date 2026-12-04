@@ -13,7 +13,7 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T18 | MTL RNN `-v2` còn lại (XLM-R, BamiBERT), checkpoint an toàn, sheet và tài liệu ([sheet](T18-mtl-rnn-v2-con-lai.md)) | todo (chờ thuê máy và `gws auth login`) | Claude | 2026-10-21 |
 | T19 | Tuần 9: 1k tin ext37k-sal (CM + lương vs dev), `nhóm_nghề_khác`, tứ phân vị lương ≥ 100tr ([sheet](T19-tuan9-phan-tich.md)) | done | Claude (main session) | 2026-10-30 |
 | T20 | Viết lại báo cáo theo mẫu KLTN UIT, chốt CafeBERT, xuất LaTeX ([sheet](T20-bao-cao-theo-mau-uit.md)) | doing | Claude (main session) | 2026-11-05 |
-| T21 | Trùng gần test↔train mà `group_key` bỏ sót: đo, ghi báo cáo, quyết cách xử lý; đo lại trên v3 ([sheet](T21-trung-gan-test-train.md)) | done (v3 đo 2026-12-04, chưa ghi báo cáo) | Claude (main session) | 2026-12-04 |
+| T21 | Trùng gần test↔train mà `group_key` bỏ sót: đo, ghi báo cáo, quyết cách xử lý; đo lại trên v3 ([sheet](T21-trung-gan-test-train.md)) | done (v3 đo và ghi vào 3.2.5, 2026-12-04) | Claude (main session) | 2026-12-04 |
 | T22 | Salary-disclosed train, conflict filter, extra columns, oversampling — CafeBERT Dense R0–R4 ([sheet](T22-cot-moi-loc-xung-dot.md)) | doing | Claude (main session) | 2026-11-23 |
 | T23 | Split `splits-sal17`: tin có lương, bỏ trùng 17 cột khác nhãn, chia lại 8:2→9:1 ([sheet](T23-split-sal17.md)) | doing | Claude (main session) | 2026-11-24 |
 | T23-train | Retrain 6 structures × 5 encoders on `splits-sal17-11c` (90 runs, Dense 5 seeds, shared hyper-parameters, test + ext37k), one vast rental ≤ 15 USD ([sheet](T23-train-lai.md)) | todo (author rents rental 28) | Claude (main session) | 2026-11-24 |

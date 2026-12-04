@@ -19,6 +19,7 @@ Quyết định của tác giả trong phiên 2026-12-04: thêm 3.4 theo T25; m�
 > - Độ dài token năm bộ mã hóa: `artifacts/eda/token_lengths-sal17-11c-5enc.json` (đo 2026-12-04).
 > - Kiến trúc và siêu tham số: `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/config.json`, `metrics.json`; `src/vietjobs/dl/heads.py` (`BiGruLstmCnn`, `MultiTaskRnn`), `train_mtl.py`, `encode.py` (`_pieces`, `RaggedTokens`), `train_dl.py` (`compute_salary_bin_weights`).
 > - Kiểm tra 0 tin còn con số kèm đồng/USD sau khi che: nhật ký `tasks/T23-split-sal17.md` (2026-11-24).
+> - Tin gần trùng train (Jaccard ≥ 0,9): `artifacts/eda/near_dup_{test,dev}-splits-sal17-11c.json`; điểm dev tách sạch/gần trùng: `artifacts/eda/near_dup_dev_score-splits-sal17-11c.json` (đo 2026-12-04, T21).
 > - Lỗ hổng che lương (188 tin, 127/25/36): `artifacts/eda/mask-leak-v3.json`; MAE dev có và không có tin lộ: `artifacts/eda/mask-leak-impact-dev.json`; ext37k 1/6.161: `artifacts/eda/mask-leak-ext37k.json` (đo 2026-12-04, task T33).
 
 ---
@@ -187,6 +188,16 @@ Phép chia chạy hai tầng: train và test theo tỷ lệ 8:2, rồi phần tr
 train và dev theo tỷ lệ 9:1, với hạt giống 20260826. Mỗi tầng chia phân tầng theo nhãn
 ngành, nên cả 16 lớp đều có mặt ở ba tập. Các tin đăng lại có cùng tiêu đề, mô tả và yêu
 cầu được xếp chung một tập, để một tin không xuất hiện ở cả train và test.
+
+Cách xếp chung này chỉ bắt các tin giống hệt nhau sau khi bỏ chữ hoa, dấu thanh và dấu
+câu, nên tin gần trùng vẫn có thể nằm ở hai tập. Độ giống của hai tin được đo bằng hệ số
+Jaccard: số từ chung chia cho tổng số từ khác nhau của tiêu đề, mô tả và yêu cầu. Có 710
+trên 6.056 tin test (11,72 %) và 280 trên 2.422 tin dev (11,56 %) giống một tin train từ
+90 % trở lên. Ở các cặp này của test, nhãn ngành chỉ trùng 30,9 %, còn mức lương trùng
+82,5 %. Vì vậy phần gần trùng không làm điểm phân loại cao lên: trên dev, macro-F1 của mô
+hình chốt là 0,4747 ở 280 tin gần trùng và 0,6551 ở 2.142 tin còn lại. Điểm lương thì
+lạc quan hơn: MAE trên cả dev là 3,480 triệu, trên phần không gần trùng là 3,703 triệu.
+Đây là một hạn chế của phép chia. Tập test được giữ nguyên, không bỏ các tin này.
 
 Bảng 3.6: Kết quả phân chia tập dữ liệu
 
