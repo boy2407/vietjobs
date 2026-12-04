@@ -91,3 +91,9 @@
   `artifacts/eda/t24-conflict-groups.json`. Checked with kiem-tra-van, kiem-tra-chinh-xac, soi-lap-luan.
   Open for the author: architecture figure for 3.4.1 (none matches h256/c64), Gini/Zipf, salary mean/max/percentiles
   and EDA figures on v3 (T27). Waiting for review before writing to the Doc.
+- 2026-12-04 — salary-mask check on v3 (author asked): tests pass, but `vitext.mask_salary` misses pay written
+  without a unit ("8.000.000 - 10.000.000") and with `m`/`k` ("8-12m", "500k"). The posting's own salary figure is
+  still visible in 188 of 30,279 rows (train 127, dev 25, test 36) → `artifacts/eda/mask-leak-v3.json`. Final model
+  dev MAE 3.4804 with those rows, 3.4878 without (25 leaked rows: 2.775) → `artifacts/eda/mask-leak-impact-dev.json`.
+  Draft 3.2.3 sentence "0 tin còn con số kèm đồng hoặc USD" is true but incomplete. Author to decide: state the
+  limitation, or fix the mask (re-encode and retrain every v3 run).
