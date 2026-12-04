@@ -101,3 +101,10 @@
   own salary figure visible in 1 row → `artifacts/eda/mask-leak-ext37k.json`. Every ext37k row carries `<SALARY>`
   (silver salary is read from the text) vs 3,940 of 30,279 v3 rows. ext37k text has only 3 columns (no 8 extra
   fields), already measured in T30 (dev MAE 3.480 → 5.046 without them).
+- 2026-12-04 — Ch.3 written into the Doc from `T29-nhap-chuong-3.md` (author approved). Backup copy
+  `1dIjwyLY-sQhB_1n8UmgnrnbP3s6ptRicNyYS6Si4mR8`. Index-based `batchUpdate`, one step per fresh read with
+  `requiredRevisionId`, dry-run first on a scratch copy (same 97 paragraphs/tables). Removed: old Bảng 3.2
+  (group tiers), Bảng 3.9 (47.707-scope salary shape), Hình 3.1/3.2/3.4 (old scope). 3.4 headings use literal
+  numbers ("3.4.", "3.4.1."…) because the API cannot add items to `kix.list.44` after 3.3.4. Not written:
+  the `⛔`/`✍️` lines (T27 numbers, Hình 3.5 architecture, [14] hyper-parameters). Hình 3.1 (eda-06) caption
+  is in place but the image paragraph is empty: author inserts the PNG. Author refreshes the figure/table lists.
