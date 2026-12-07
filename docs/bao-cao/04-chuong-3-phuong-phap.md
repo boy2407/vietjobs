@@ -35,11 +35,11 @@ Bộ dữ liệu của đề tài là bộ VietJobs do Phạm Dinh, Nguyễn Huy
 
 Toàn bộ các cột được đọc dưới dạng chuỗi, chỉ chuỗi rỗng mới được coi là giá trị khuyết. Để thư viện tự suy kiểu sẽ âm thầm biến “01” thành 1, hoặc biến “NA” thành giá trị khuyết.
 
-Mô hình đọc 11 cột đầu vào (Bảng 3.1), ghép thành một chuỗi theo mục 3.2.2. Trên dữ liệu v3 (30.279 tin), địa điểm, kinh nghiệm và hình thức hợp đồng được điền ở mọi tin, bằng cấp ở 99,09 %, giờ làm ở 90,99 %, kỹ năng kỹ thuật ở 86,6 % và ngôn ngữ ở 21,44 %. Trường trống được bỏ qua khi nối.
+Mô hình đọc 11 cột đầu vào (Bảng 3.1), ghép thành một chuỗi theo mục 3.2.2. Trên dữ liệu đã làm sạch (30.279 tin, mục 3.2), địa điểm, kinh nghiệm và hình thức hợp đồng được điền ở mọi tin, bằng cấp ở 99,09 %, giờ làm ở 90,99 %, kỹ năng kỹ thuật ở 86,6 % và ngôn ngữ ở 21,44 %. Trường trống được bỏ qua khi nối.
 
 ## 3.2. Tiền xử lý dữ liệu
 
-Từ tệp gốc 48.092 tin, dữ liệu được làm sạch còn 30.279 tin, gọi là bộ dữ liệu v3. Sau đó văn bản của mỗi tin được đưa về dạng mà bộ mã hóa đọc, và bộ dữ liệu được chia thành ba tập. Mọi mô hình ở Chương 4 dùng bộ dữ liệu này.
+Từ tệp gốc 48.092 tin, dữ liệu được làm sạch còn 30.279 tin, từ đây gọi là bộ dữ liệu đã làm sạch. Sau đó văn bản của mỗi tin được đưa về dạng mà bộ mã hóa đọc, và bộ dữ liệu được chia thành ba tập. Mọi mô hình ở Chương 4 dùng bộ dữ liệu này.
 
 ### 3.2.1. Làm sạch dòng và nhãn
 
@@ -57,7 +57,7 @@ Nhãn lương được sửa bằng ba phép, mỗi phép ứng với một dạ
 | Chỉ công bố một biên | Dùng biên có thật cho cả hai |
 | Không công bố con số nào | salary_disclosed = 0, không dùng làm nhãn lương |
 
-Phần đuôi phải được giữ lại. Trên 30.279 tin v3, 1.948 tin nằm trên hàng rào IQR 28 triệu. Ở hai biên có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, nghi nhập sai đơn vị; các tin này không bị sửa. Cái đuôi được xử lý trong hàm mất mát (mục 2.3.2).
+Phần đuôi phải được giữ lại. Trên 30.279 tin, 1.948 tin nằm trên hàng rào IQR 28 triệu. Ở hai biên có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, nghi nhập sai đơn vị; các tin này không bị sửa. Cái đuôi được xử lý trong hàm mất mát (mục 2.3.2).
 
 Bước thứ hai bỏ các tin xung đột nhãn: những tin giống hệt một tin khác trên cả 17 cột không phải nhãn nhưng mang nhãn ngành khác. Cùng một nội dung với hai đáp án là nhiễu chắc chắn, mô hình không thể học đúng cả hai. Cả nhóm bị bỏ, không giữ bản nào, vì không có căn cứ để biết nhãn nào đúng. Bước này bỏ 5.220 tin, còn 42.487 tin.
 
@@ -101,7 +101,7 @@ Thứ tự này là bắt buộc. Che lương chạy sau mở rộng viết tắ
 
 Bước 4 là cơ chế chống rò rỉ dữ liệu. Rò rỉ dữ liệu là khi mô hình nhìn thấy thông tin mà lúc dự đoán thật nó không có. Với bài toán lương, đường rò rỉ là chính con số lương được nhắc lại trong văn bản tin đăng. Lỗi này không sinh ra thông báo nào, nó chỉ tạo ra một điểm số đẹp không có giá trị.
 
-Mỗi cột văn bản vì vậy có thêm một bản đã che (masked), trong đó mọi con số lương được thay bằng ký hiệu `<SALARY>`. Hàm `features.resolve_column` là nơi duy nhất quyết định bài toán nào đọc bản nào. Trên lược đồ v3, cả hai bài toán đọc cùng chuỗi đã che, và tám trường phụ cũng được che trước khi nối vào chuỗi đầu vào. Cột phúc lợi là cột nhắc lại con số lương nhiều nhất, ở 10,65 % số dòng của tệp gốc (47.707 tin).
+Mỗi cột văn bản vì vậy có thêm một bản đã che (masked), trong đó mọi con số lương được thay bằng ký hiệu `<SALARY>`. Hàm `features.resolve_column` là nơi duy nhất quyết định bài toán nào đọc bản nào. Cả hai bài toán đọc cùng chuỗi đã che, và tám trường phụ cũng được che trước khi nối vào chuỗi đầu vào. Cột phúc lợi là cột nhắc lại con số lương nhiều nhất, ở 10,65 % số dòng của tệp gốc (47.707 tin).
 
 Ràng buộc này được giữ bằng hai bộ kiểm thử tự động, `tests/test_no_leak.py` và `tests/test_dl_text.py`. Sau khi che, kiểm tra lại 11 cột bằng biểu thức chính quy cho 0 tin còn con số kèm đồng hoặc USD.
 
@@ -123,7 +123,7 @@ Tập dev dùng để chọn mô hình và siêu tham số. Tập test không d�
 
 Phân phối lớp của dev và test gần như trùng nhau, nhưng train lệch khỏi hai tập này (Bảng 3.6). Kiểm định χ² trên bảng số tin theo lớp và tập cho χ² = 414,44, p < 0,001. Chỉ số ổn định quần thể (PSI) giữa train và dev là 0,0739, giữa train và test là 0,0645, tức lệch nhẹ.
 
-**Bảng 3.6: Tỷ lệ tin theo tập của sáu nhóm ngành lệch nhiều nhất (v3, 30.279 tin)**
+**Bảng 3.6: Tỷ lệ tin theo tập của sáu nhóm ngành lệch nhiều nhất (30.279 tin)**
 
 | Nhóm ngành | train (%) | dev (%) | test (%) |
 |---|---|---|---|
@@ -138,11 +138,11 @@ Một khác biệt đo được giữa các tập là tin đăng lại: 11.788 t
 
 ## 3.3. Phân tích khám phá dữ liệu
 
-Mọi con số trong mục này đo trên bộ dữ liệu v3, gồm 30.279 tin của cả ba tập, tức dữ liệu sau khi đã làm sạch. Hai ngoại lệ được ghi rõ phạm vi tại chỗ: tỷ lệ công bố lương (mục 3.3.3) phải đo trước bước lọc, và độ dài token (mục 3.3.4) đo trên train.
+Mọi con số trong mục này đo trên bộ dữ liệu đã làm sạch, gồm 30.279 tin của cả ba tập. Hai ngoại lệ được ghi rõ phạm vi tại chỗ: tỷ lệ công bố lương (mục 3.3.3) phải đo trước bước lọc, và độ dài token (mục 3.3.4) đo trên train.
 
 ### 3.3.1. Độ lệch lớp
 
-**Bảng 3.7: Số tin của 16 nhóm ngành nghề (v3, 30.279 tin)**
+**Bảng 3.7: Số tin của 16 nhóm ngành nghề (30.279 tin)**
 
 | Nhóm ngành nghề | Số tin | Tỷ lệ |
 |---|---|---|
@@ -170,7 +170,7 @@ Hệ quả cho việc đánh giá: luôn đoán lớp lớn nhất (học trên 
 
 ### 3.3.2. Phân bố mức lương
 
-Trên 30.279 tin v3, 93,0 % công bố lương dưới dạng một khoảng; nhãn là trung điểm của khoảng. Trung vị lương là 13,5 triệu ở cả ba tập, tứ phân vị dưới 10,5 triệu, tứ phân vị trên 17,5 triệu.
+Trên 30.279 tin, 93,0 % công bố lương dưới dạng một khoảng; nhãn là trung điểm của khoảng. Trung vị lương là 13,5 triệu ở cả ba tập, tứ phân vị dưới 10,5 triệu, tứ phân vị trên 17,5 triệu.
 
 Phân bố lệch phải nặng: độ lệch (skewness) bằng 12,15 trên thang thô. Sau phép biến đổi log1p, độ lệch còn 0,04, gần như đối xứng. Vì vậy mô hình học trên log1p của lương và mọi kết quả được quy đổi ngược về triệu đồng.
 
@@ -178,11 +178,11 @@ Ngành nghề gần như không nói gì về lương: phân rã phương sai c�
 
 ### 3.3.3. Tỷ lệ công bố lương
 
-Trên v3, mọi tin đều có công bố lương, vì đó là điều kiện lọc của bước 3 (mục 3.2.1). Tỷ lệ công bố vì vậy chỉ đo được trước bước lọc, trên tệp gốc sau khi xóa trùng khớp (47.707 tin).
+Trong bộ dữ liệu đã làm sạch, mọi tin đều có công bố lương, vì đó là điều kiện lọc của bước 3 (mục 3.2.1). Tỷ lệ công bố vì vậy chỉ đo được trước bước lọc, trên tệp gốc sau khi xóa trùng khớp (47.707 tin).
 
 Trên tệp gốc, 34.093 trên 47.707 tin có công bố lương, tức 71,5 %. Theo ngành, tỷ lệ này trải từ 58,6 % (nhóm_nghề_khác) đến 76,5 % (du_lịch_nhà_hàng_khách_sạn_dịch_vụ). Tương quan Pearson giữa tỷ lệ công bố và logarit cỡ lớp là 0,610 (p = 0,0122): ngành càng nhỏ càng ít công bố lương.
 
-Hệ quả có hai mặt. Bước 3 cho mỗi tin trong v3 một nhãn lương thật, và 28,5 % tin không công bố không được gán nhãn 0. Đổi lại, việc công bố phụ thuộc ngành, nên ở bước 3 các ngành có tỷ lệ công bố thấp mất một phần tin lớn hơn các ngành khác.
+Hệ quả có hai mặt. Bước 3 cho mỗi tin còn lại một nhãn lương thật, và 28,5 % tin không công bố không được gán nhãn 0. Đổi lại, việc công bố phụ thuộc ngành, nên ở bước 3 các ngành có tỷ lệ công bố thấp mất một phần tin lớn hơn các ngành khác.
 
 ![Tỷ lệ công bố lương](../figures/eda/eda-06-cong-bo-luong.png)
 
@@ -190,9 +190,9 @@ Hệ quả có hai mặt. Bước 3 cho mỗi tin trong v3 một nhãn lương t
 
 ### 3.3.4. Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa
 
-Mỗi bộ mã hóa chỉ nhận một chuỗi có độ dài tối đa. Chuỗi dài hơn mặc định bị cắt bỏ phần đuôi. Bảng 3.8 đo độ dài chuỗi ghép 11 cột của 21.801 tin train v3, bằng chính bộ tách token của từng bộ mã hóa.
+Mỗi bộ mã hóa chỉ nhận một chuỗi có độ dài tối đa. Chuỗi dài hơn mặc định bị cắt bỏ phần đuôi. Bảng 3.8 đo độ dài chuỗi ghép 11 cột của 21.801 tin train, bằng chính bộ tách token của từng bộ mã hóa.
 
-**Bảng 3.8: Độ dài chuỗi đầu vào theo bộ mã hóa (train v3, 21.801 tin)**
+**Bảng 3.8: Độ dài chuỗi đầu vào theo bộ mã hóa (train, 21.801 tin)**
 
 | Bộ mã hóa | Độ dài tối đa (token) | Trung vị | p95 | Lớn nhất | Tin dài hơn độ dài tối đa | Token còn giữ nếu cắt bỏ | Số đoạn trung bình mỗi tin |
 |---|---|---|---|---|---|---|---|
@@ -232,7 +232,7 @@ Bộ mã hóa tiền huấn luyện. Năm bộ mã hóa PhoBERT, CafeBERT, ViSoB
 
 Trên phần kế thừa, đề tài thêm năm thay đổi, mỗi thay đổi xuất phát từ một đặc điểm của dữ liệu đã đo ở mục 3.2 và 3.3.
 
-1. Học đa nhiệm ngành và lương. Một thân RNN dùng chung, hai đầu ra (mục 2.2.3). Hai bài toán đọc cùng một tin và cùng 30.279 tin của v3, nên một mô hình phục vụ được cả hai.
+1. Học đa nhiệm ngành và lương. Một thân RNN dùng chung, hai đầu ra (mục 2.2.3). Hai bài toán đọc cùng một tin và cùng 30.279 tin đã làm sạch, nên một mô hình phục vụ được cả hai.
 
 2. Che lương chống rò rỉ. Con số lương trong 11 cột được thay bằng ký hiệu trước khi vào bộ mã hóa (mục 3.2.2), vì cột phúc lợi nhắc lại con số lương ở 10,65 % số dòng. Hàm che còn sót 0,62 % số tin (mục 3.2.2).
 

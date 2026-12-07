@@ -18,6 +18,11 @@ chung một bộ. Muốn sửa quy ước thì sửa ở đây.
 - Chỉ dùng dữ liệu v3 (`splits-sal17-11c`, run id có `sal17`). Không so với các
   bộ chia khác, trừ khi tác giả yêu cầu. Thử nghiệm chỉ chạy trên bộ chia cũ thì
   không kể.
+- Văn bản báo cáo không gọi tên phiên bản dữ liệu (v1, v2, v3, "lược đồ"). Chỉ có
+  một bộ dữ liệu: "bộ dữ liệu đã làm sạch" (30.279 tin), đặt tên một lần ở mục 3.2;
+  chỗ không cần đối chiếu thì bỏ định danh ("Trên 30.279 tin, …"). Số đo trước khi
+  lọc ghi "tệp gốc (47.707 tin)". Tên tệp, run id trong khối nguồn vẫn giữ nguyên.
+  (Tác giả chốt 2026-12-07.)
 - Mô hình chốt là `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (đa nhiệm, thân RNN,
   CafeBERT). Lý do (chốt 2026-12-04, [ADR 0001](../adr/0001-mo-hinh-chot.md)): cao nhất
   trên dev về macro-F1 (0,6425) và MAE (3,480). Chênh dưới 0,008 macro-F1 trên dev coi
