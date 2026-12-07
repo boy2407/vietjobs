@@ -1,0 +1,20 @@
+# T38 — Làm rõ mục 3.1
+
+## Goal
+Revise §3.1 only, keeping the native table and measured values; move file-reading details to Appendix B. Mirror the approved change in the repository and Google Doc.
+
+## Checklist
+- [x] Read both current copies and compare §3.1.
+- [x] Back up the Google Doc before editing.
+- [x] Revise §3.1 and move the technical details to Appendix B in both copies.
+- [x] Verify prose, factual sources, and read back the edited Doc.
+- [x] Check the table of contents and §1.10; record existing structural differences.
+
+## Done criteria
+The changed passages match in both copies, the native table is preserved, and remaining manuscript differences are recorded without changing other sections.
+
+## Progress
+- 2026-12-07: Started by Codex at the author's request. §3.1 matches in both copies. Backup: https://docs.google.com/document/d/14BfEtI0UZvEgUD4hZAdDmnCCEX7GmqHCZWNs5VVRrVU/edit. Checked source row count, field completeness, and CSV-reading behavior against manifest.json, ch3-v3.json and dataset.py.
+
+- 2026-12-07: Completed. Updated three paragraphs in §3.1 and moved the file-reading details to Appendix B in both copies. Each of four replacements matched exactly once. Readback at revision AIABs5_5Hm0LttTWqUo5HyMZQnl9JhdAsZEswTFs_Q_HY7T3AloLn_cpkG2UwD2Ukdt2O3YYPgsQxN6YK1tK8cB_IAi5YElXRj2uB8BAoeI confirms all four passages. Native table count remains 11; Bảng 3.1 was not edited. Prose and source checks pass for changed content (manifest source_rows, ch3-v3 field completeness, dataset.load_raw/derive_salary, build_sal17_11c_split.extra_text). No code changes; no tests run. PDF export succeeded but visual pagination was not inspected.
+- Structure check: Doc TOC and §1.10 agree on five chapter names and order. The current Doc body still has an empty Chapter 4 heading and no Chapter 5 body. Repo Chapter 1 still labels its structure section §1.9 and uses an older Chapter 3 name. These pre-existing differences are left for T25; only §3.1 and the moved Appendix B paragraphs are confirmed synchronized, not the entire manuscript.

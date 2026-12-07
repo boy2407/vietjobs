@@ -20,11 +20,11 @@
 > - Phân tích mục 3.3 (phân bố lương, lương theo ngành và kinh nghiệm, từ đặc trưng của tiêu đề, Hình 3.1–3.5, Bảng 3.5, 3.7): `artifacts/eda/eda-v3.json` (`scripts/eda_v3.py`, chạy 2026-12-07).
 > - Bản thảo trên Google Doc là bản gốc; tệp này chép lại Chương 3 của Doc (đối chiếu 2026-12-07, T37 và T27). Bảng nguồn chi tiết: `tasks/T29-nhap-chuong-3.md`.
 
-Chương này mô tả dữ liệu đi qua những bước nào trước khi vào mô hình (3.1, 3.2), dữ liệu sau xử lý trông ra sao (3.3), và hệ thống đề tài dựng trên dữ liệu đó (3.4).
+Chương này trình bày bộ dữ liệu VietJobs và hệ thống phân loại ngành nghề, ước lượng mức lương từ tin tuyển dụng tiếng Việt. Trước hết, chương giới thiệu nguồn dữ liệu và quy trình làm sạch, chuẩn bị văn bản đầu vào, phân chia tập dữ liệu. Tiếp theo, phần phân tích khám phá làm rõ đặc điểm của các nhóm ngành, phân bố mức lương và độ dài văn bản để giải thích các lựa chọn xử lý dữ liệu. Cuối cùng, chương mô tả kiến trúc hệ thống, các thành phần kế thừa và những điều chỉnh áp dụng trong đề tài.
 
 ## 3.1. Nguồn dữ liệu và kiểm toán dữ liệu
 
-Bộ dữ liệu của đề tài là bộ VietJobs do Phạm Dinh, Nguyễn Huy và El-Haj công bố [13], dưới dạng tệp `VietJobs.csv` gồm 48.092 tin tuyển dụng tiếng Việt và 18 cột, đơn vị lương là triệu đồng mỗi tháng. Mã băm sha256 của tệp được ghi vào tệp manifest.json. Nếu tệp thô thay đổi, mọi con số đã đo mất tính so sánh, và mã băm cho phát hiện điều đó ngay.
+Đề tài sử dụng bộ dữ liệu VietJobs do Phạm Dinh, Nguyễn Huy và El-Haj công bố [13]. Tệp gốc VietJobs.csv gồm 48.092 tin tuyển dụng tiếng Việt và 18 cột. Mỗi dòng tương ứng với một tin tuyển dụng. Mức lương được tính bằng triệu đồng mỗi tháng. Bảng 3.1 trình bày các nhóm trường và vai trò của chúng trong đề tài.
 
 **Bảng 3.1: Các nhóm trường dữ liệu**
 
@@ -35,9 +35,9 @@ Bộ dữ liệu của đề tài là bộ VietJobs do Phạm Dinh, Nguyễn Huy
 | Không dùng | soft_skills, country | Bỏ |
 | Nhãn | category, salary_mid (trung điểm của salary_min và salary_max) | Đáp án |
 
-Toàn bộ các cột được đọc dưới dạng chuỗi, chỉ chuỗi rỗng mới được coi là giá trị khuyết. Để thư viện tự suy kiểu sẽ âm thầm biến “01” thành 1, hoặc biến “NA” thành giá trị khuyết.
+Từ các trường trong Bảng 3.1, mô hình đọc 11 cột đầu vào, gồm ba trường văn bản chính và tám trường phụ. Các trường này được ghép thành một chuỗi theo mục 3.2.2. Nhãn ngành nghề lấy từ cột category; nhãn lương được tính từ khoảng lương công bố trong tin theo mục 3.2.1.
 
-Mô hình đọc 11 cột đầu vào (Bảng 3.1), ghép thành một chuỗi theo mục 3.2.2. Trên dữ liệu đã làm sạch (30.279 tin, mục 3.2), địa điểm, kinh nghiệm và hình thức hợp đồng được điền ở mọi tin, bằng cấp ở 99,09 %, giờ làm ở 90,99 %, kỹ năng kỹ thuật ở 86,6 % và ngôn ngữ ở 21,44 %. Trường trống được bỏ qua khi nối.
+Mức độ đầy đủ của các trường phụ được kiểm tra trên bộ dữ liệu sau làm sạch, gồm 30.279 tin (mục 3.2). Địa điểm, kinh nghiệm và hình thức hợp đồng có ở mọi tin. Tỷ lệ điền của bằng cấp là 99,09 %, giờ làm là 90,99 %, kỹ năng kỹ thuật là 86,6 % và ngôn ngữ là 21,44 %. Khi ghép đầu vào, trường trống được bỏ qua.
 
 ## 3.2. Tiền xử lý dữ liệu
 

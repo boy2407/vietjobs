@@ -37,6 +37,10 @@ cáo, nên không dịch và không sửa chính tả).
 
 ## Phụ lục B. Các lệnh tái lập kết quả
 
+Để kiểm tra tệp dữ liệu dùng khi tái lập, mã băm SHA-256 của tệp gốc được lưu trong manifest.json. Mã băm giúp phát hiện thay đổi của tệp so với bản đã dùng.
+
+Khi đọc tệp, toàn bộ các cột được giữ ở dạng chuỗi và chỉ chuỗi rỗng được coi là giá trị khuyết. Cách đọc này giữ nguyên các giá trị như “01” và “NA”, tránh việc tự suy kiểu làm thay đổi nội dung.
+
 Mọi kết quả trong báo cáo tái lập được bằng các lệnh dưới đây, chạy theo đúng thứ tự.
 
 ### B.1. Chuẩn bị hai môi trường
