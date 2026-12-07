@@ -191,108 +191,150 @@ các tin có công bố lương, nên mô hình vẫn học phân loại từ c�
 
 ---
 
-## 2.5. Hàm mất mát cho dữ liệu lệch lớp và lương lệch phải
+## 2.5. Hàm mất mát và cách làm mượt dữ liệu trước khi học
 
-Dữ liệu tuyển dụng lệch theo hai kiểu. Một số ngành có nhiều tin hơn hẳn các ngành khác, còn một số mức lương rất cao kéo dài đuôi phân bố về bên phải. Đề tài điều chỉnh hàm mất mát riêng cho từng đầu ra và kết hợp hai phần theo công thức (2.1).
+Hàm mất mát là con số đo mô hình đoán sai nhiều hay ít. Mô hình học bằng cách điều chỉnh để con số này nhỏ dần. Dữ liệu có ba vấn đề: số tin giữa các ngành chênh lệch, nhãn ngành chưa chắc chắn và lương lệch phải. Mục này trình bày các hàm mất mát đã dùng và cách làm mượt dữ liệu trước khi mô hình học.
 
-### 2.5.1. Hàm mất mát phân loại ngành
+### Hai hàm mất mát cơ bản
 
-Mô hình có thể gán xác suất rất thấp cho ngành ghi trên tin. Đề tài dùng Cross-Entropy để giá trị mất mát tăng khi xác suất dành cho ngành đó giảm.
+Mô hình cần bị phạt khi dành ít niềm tin cho ngành ghi trên tin. Cross-Entropy, tức hàm phạt theo xác suất dành cho đáp án đúng, đáp ứng yêu cầu này. Xác suất ở đây biểu thị phần niềm tin mô hình dành cho một ngành. Mô hình giống người dự đoán chia 100 % niềm tin cho 16 ngành. Chia ít niềm tin cho đáp án đúng thì bị phạt nặng; chia nhiều thì bị phạt nhẹ.
 
-$$
-\ell_i=-\ln p_{i,t_i} \tag{2.2}
-$$
+![Công thức (2.2)](cong-thuc-2-3/cong-thuc-2-2.png)
 
-Ký hiệu tᵢ là ngành ghi trên tin. Nếu mô hình gán xác suất 0,9 cho ngành này, giá trị mất mát là −ln(0,9) ≈ 0,105. Nếu xác suất chỉ còn 0,1, giá trị mất mát tăng lên 2,303, gấp 21,9 lần. Khi lấy trung bình với mọi tin có trọng số như nhau, nhóm kinh doanh có 3.606 tin, gấp 30,6 lần nhóm nông nghiệp với 118 tin. Vì vậy, nếu giá trị mất mát trung bình của mỗi tin ở hai nhóm bằng nhau, nhóm kinh doanh sẽ đóng góp nhiều gấp 30,6 lần. [CẦN TRÍCH DẪN]
+(2.2)
 
-Chênh lệch số tin khiến ngành đông mẫu dễ chi phối quá trình học, nhất là khi nhiều tin cùng ngành lặp lại thông tin. Số mẫu hiệu dụng E꜀ phản ánh ý tưởng rằng mỗi tin thêm vào mang lại ít thông tin mới hơn tin trước. Đề tài lấy trọng số ban đầu u꜀ bằng nghịch đảo của số mẫu hiệu dụng.
+Công thức lấy số đối của logarit tự nhiên của xác suất dành cho ngành ghi trên tin. Ký hiệu ln là logarit tự nhiên, phép đổi thang số được giải thích ở phần “Làm mượt lương”. t_i là ngành ghi trên tin i; p_{i,t_i} là xác suất mô hình dành cho ngành đó. Niềm tin 90 % cho mức phạt 0,105; niềm tin 10 % cho mức phạt 2,303, nặng gấp 21,9 lần.
 
-$$
-\begin{aligned}
-E_c &= \frac{1-\beta^{n_c}}{1-\beta},\\
-u_c &= \frac{1-\beta}{1-\beta^{n_c}},\\
-w_c &= \frac{u_c}{\displaystyle\frac{1}{N}\sum_j n_j u_j},
-\qquad N=\sum_j n_j,\quad \beta=0{,}999.
-\end{aligned}
-\tag{2.3}
-$$
+Khi đoán lương, vài tin bị đoán lệch rất xa có thể kéo cả mô hình theo chúng. Nếu phạt theo bình phương, mức phạt tăng vọt khi lỗi lớn. SmoothL1 là hàm phạt nhẹ lỗi nhỏ và phạt tăng đều với lỗi lớn. Giống một quy tắc chấm điểm, lỗi lớn vẫn bị trừ thêm nhưng mức trừ không tăng vọt.
 
-Với β = 0,999, nhóm nông nghiệp có 118 tin, tương ứng 111,4 mẫu hiệu dụng. Nhóm kinh doanh có 3.606 tin, tương ứng 972,9 mẫu hiệu dụng. Trọng số ban đầu lần lượt là 0,008980 và 0,001028. Các trọng số được chia cho mức trung bình tính theo 21.801 tin huấn luyện để giữ trọng số trung bình bằng 1. Sau chuẩn hóa, mỗi tin nông nghiệp có trọng số 6,405, gấp 8,74 lần trọng số 0,733 của một tin kinh doanh. Tính theo tổng trọng số, chênh lệch giữa hai nhóm giảm từ 30,6 lần xuống 3,5 lần. [CẦN TRÍCH DẪN]
+![Công thức (2.3)](cong-thuc-2-3/cong-thuc-2-3.png)
 
-Cân bằng số tin vẫn chưa giải quyết được sự không chắc chắn của nhãn. Một tin có thể mang đặc điểm của nhiều ngành, trong khi ngành hiển thị do người đăng chọn. Đề tài làm mịn nhãn bằng cách chia đều một phần xác suất mục tiêu cho cả 16 ngành.
+(2.3)
 
-$$
-q_{ic}=(1-\varepsilon)\,\mathbb{1}(t_i=c)+\frac{\varepsilon}{K},
-\qquad \varepsilon=0{,}05,\quad K=16. \tag{2.4}
-$$
+Công thức dùng bình phương cho lỗi dưới ngưỡng δ và tăng đều theo độ lớn lỗi từ ngưỡng đó trở lên. e_i là lương đoán trừ lương thật trên thang logarit, trình bày ở phần “Làm mượt lương”. Hai giá trị này lần lượt được ký hiệu là ẑ_i và z_i. Dấu |e| chỉ độ lớn lỗi, không xét dấu âm hay dương.
 
-Với ε = 0,05, ngành ghi trên tin nhận xác suất mục tiêu 0,953125. Mỗi ngành khác nhận 0,003125. Mô hình vẫn học ưu tiên ngành ghi trên tin mà không phải dồn toàn bộ xác suất vào ngành đó.
+Đề tài dùng δ = 0,1. Khi lỗi tăng từ 0,5 lên 2, lỗi lớn gấp 4 lần. Phạt bình phương tăng 16 lần, từ 0,25 lên 4. SmoothL1 chỉ tăng 4,3 lần, từ 0,45 lên 1,95.
 
-Trọng số lớp và làm mịn nhãn xử lý hai vấn đề khác nhau. Để áp dụng cả hai trong cùng một lượt học, đề tài tính hàm mất mát trên lô B, tức nhóm tin được xử lý cùng lúc.
+### Làm mượt nhãn ngành
 
-$$
-L_{\mathrm{ngành}}=-\frac{\displaystyle\sum_{i\in B}\sum_{c=1}^{K}w_cq_{ic}\ln p_{ic}}
-{\displaystyle\sum_{i\in B}w_{t_i}}. \tag{2.5}
-$$
+Nếu mọi tin có cùng mức lỗi, ngành kinh doanh với 3.606 tin góp tổng lỗi gấp 30,6 lần ngành nông nghiệp với 118 tin. Khi đó, mô hình dễ ưu tiên học ngành đông tin. Trọng số lớp là hệ số tăng hoặc giảm mức đóng góp của mỗi ngành vào lỗi chung. Giống khi hỏi ý kiến cả lớp, mỗi ý kiến của tổ nhỏ cần nặng hơn để không bị tổ đông lấn át.
 
-Trong công thức, qᵢ꜀ là xác suất mục tiêu sau làm mịn, còn pᵢ꜀ là xác suất mô hình dự đoán cho ngành c. Trọng số w꜀ điều chỉnh phần đóng góp của từng ngành. Mẫu số là tổng trọng số của các ngành ghi trên tin trong lô. Nó thay vai trò của số tin khi lấy trung bình có trọng số, để việc có nhiều tin thuộc ngành ít mẫu không tự làm giá trị mất mát tăng theo tổng trọng số.
+Tuy nhiên, hỏi 100 người cùng nhóm có thể nhận nhiều câu trả lời giống nhau. Số mẫu hiệu dụng mô phỏng số câu trả lời thực sự mới, thay vì đếm mọi câu như thông tin mới. Đây là cách quy đổi theo số tin, không phải phép đọc từng tin để xác định thông tin mới.
 
-### 2.5.2. Hàm mất mát ước lượng lương
+![Công thức (2.4)](cong-thuc-2-3/cong-thuc-2-4.png)
 
-Một số mức lương rất cao tạo ra khoảng cách lớn trên thang tiền. Đề tài biến đổi lương trung điểm yᵢ, tính bằng triệu đồng mỗi tháng, sang giá trị zᵢ trước khi huấn luyện.
+(2.4)
 
-$$
-z_i=\ln(1+y_i). \tag{2.6}
-$$
+Công thức cho ngành ít tin trọng số lớn hơn, rồi chia lại để trọng số trung bình trên các tin bằng 1. n_c là số tin ngành c; N = 21.801 là tổng số tin huấn luyện. E_c là số mẫu hiệu dụng; u_c là trọng số trước khi chia lại; w_c là trọng số cuối. Ký hiệu Σ chỉ phép cộng các giá trị theo chỉ số ghi bên dưới. β điều khiển mức giảm giá trị đóng góp của các tin được tính thêm.
 
-Hai mức lương 10 và 100 triệu đồng cách nhau 90 triệu đồng. Sau biến đổi, chúng lần lượt là 2,40 và 4,62, chỉ còn cách nhau 2,22 trên thang mới. Trên toàn bộ dữ liệu v3, độ lệch của phân bố lương giảm từ 12,15 xuống 0,04. [CẦN TRÍCH DẪN]
+Đề tài dùng β = 0,999. Theo phép quy đổi này, 118 tin nông nghiệp có giá trị như 111,4 tin; 3.606 tin kinh doanh như 972,9 tin. Trọng số tương ứng là 6,405 và 0,733, nên mỗi tin nông nghiệp nặng gấp 8,74 lần. Chênh lệch ảnh hưởng giữa hai ngành giảm từ 30,6 lần xuống 3,5 lần.
 
-Dù đã đổi thang, một vài dự đoán vẫn có thể lệch xa giá trị thực. Nếu lấy bình phương sai số, giá trị mất mát của những tin này tăng rất nhanh. Đề tài dùng SmoothL1 với sai lệch eᵢ = ẑᵢ − zᵢ trên thang logarit và ngưỡng δ = 0,1.
+Cân bằng số tin chưa giải quyết được việc các ngành nghề chồng lấn nhau. Ngay cả người mã hóa nghề chuyên nghiệp cũng chỉ đồng ý với nhau khoảng 51 % ở mức chi tiết [20]. Nhóm tác giả VietJobs cũng nêu việc nhãn gốc chồng lấn và được gán không nhất quán [13]. Ngành trên tin do người đăng tự chọn.
 
-$$
-\rho_\delta(e_i)=
-\begin{cases}
-\dfrac{e_i^2}{2\delta}, & |e_i|<\delta,\\[4pt]
-|e_i|-\dfrac{\delta}{2}, & |e_i|\ge\delta,
-\end{cases}
-\qquad e_i=\hat z_i-z_i,\quad \delta=0{,}1. \tag{2.7}
-$$
+Tin “nhân viên kinh doanh phần mềm” vừa giống kinh doanh vừa giống công nghệ. Vì vậy, đề tài không bắt mô hình chắc chắn 100 % vào một ngành. Làm mịn nhãn là cách giữ phần lớn niềm tin cho nhãn ghi trên tin, rồi chia một phần nhỏ cho các ngành khác.
 
-Khi sai lệch tăng từ 0,5 lên 2, bình phương sai số tăng 16 lần, từ 0,25 lên 4. SmoothL1 chỉ tăng 4,3 lần, từ 0,45 lên 1,95. Sau ngưỡng δ, giá trị mất mát tăng tuyến tính, nên vài dự đoán lệch xa có ít ảnh hưởng hơn đến hàm mất mát của cả lô.
+![Công thức (2.5)](cong-thuc-2-3/cong-thuc-2-5.png)
 
-SmoothL1 xử lý sai lệch lớn, nhưng các khoảng lương đông tin vẫn xuất hiện nhiều hơn trong quá trình học. Đề tài chia lương thành bảy khoảng theo các mốc 6, 10, 15, 20, 30 và 50 triệu đồng mỗi tháng. Sau đó, đề tài dùng số mẫu hiệu dụng để tính trọng số cho từng khoảng.
+(2.5)
 
-$$
-\begin{aligned}
-v_b &= \frac{1-\beta}{1-\beta^{m_b}},
-\qquad \beta=0{,}999,\\
-a_i &= \frac{v_{b(i)}}{\displaystyle\frac{1}{|T|}\sum_{j\in T}v_{b(j)}}.
-\end{aligned}
-\tag{2.8}
-$$
+Công thức giữ phần 1 − ε cho nhãn ghi trên tin và chia đều phần ε cho K ngành. q_ic là phần niềm tin dùng để dạy mô hình cho ngành c của tin i. 𝟙(t_i = c) bằng 1 khi ngành c trùng nhãn trên tin, và bằng 0 khi không trùng. ε là phần được chia đều; K là số ngành.
 
-Ký hiệu mᵦ là số tin trong khoảng b, còn aᵢ là trọng số của tin theo khoảng lương chứa nó. Với β = 0,999, đề tài chuẩn hóa trọng số theo 21.801 tin huấn luyện có lương, cùng nguyên tắc với công thức (2.3). Khoảng từ 50 triệu đồng trở lên có ít tin nhất, với 269 tin và trọng số 3,810. Khoảng từ 10 đến dưới 15 triệu đồng có nhiều tin nhất, với 8.684 tin và trọng số 0,899. Với cùng một sai lệch, tin ở khoảng lương cao trong ví dụ đóng góp gấp 4,24 lần vào tổng giá trị mất mát. [CẦN TRÍCH DẪN]
+Đề tài dùng ε = 0,05 và K = 16. Ngành ghi trên tin nhận 95,3125 %, còn mỗi ngành khác nhận 0,3125 %.
 
-Trọng số khoảng lương xác định mức đóng góp của mỗi tin, nhưng chỉ tin có nhãn lương mới có giá trị để đối chiếu với dự đoán. Đề tài tính trung bình SmoothL1 có trọng số trên Sᵦ, tức tập tin có nhãn lương trong lô B.
+Hai điều chỉnh được gộp trong phép tính trên lô B, tức nhóm tin mô hình học cùng lúc. Giống khi tính điểm chung, mức đóng góp của từng thành phần được điều chỉnh trước khi cộng.
 
-$$
-L_{\mathrm{lương}}=
-\frac{\displaystyle\sum_{i\in S_B}a_i\rho_\delta(e_i)}
-{|S_B|}. \tag{2.9}
-$$
+![Công thức (2.6)](cong-thuc-2-3/cong-thuc-2-6.png)
 
-Trong cách tính này, một tin không công bố lương vẫn có thể góp vào hàm mất mát phân loại nếu có nhãn ngành. Tập huấn luyện v3 chỉ gồm các tin có công bố lương.
+(2.6)
 
-**Bảng 2.2. Vấn đề của dữ liệu và cách hàm mất mát xử lý**
+Công thức cộng lỗi theo từng tin và từng ngành, với thành phần ngành c nhân w_c. Kết quả được chia cho tổng w_{t_i}. p_ic là xác suất mô hình dành cho ngành c của tin i. Mẫu số cộng trọng số của nhãn ghi trên từng tin trong lô. Cách chia này điều chỉnh thang lỗi theo thành phần nhãn của lô, thay vì chỉ cộng dồn mức phạt. Khi có làm mịn nhãn, từng thành phần ngành nhận trọng số riêng, như tử số của công thức thể hiện.
 
-| Vấn đề của dữ liệu | Kỹ thuật (công thức) | Tác dụng |
-|---|---|---|
-| Số tin chênh lệch giữa các ngành | Trọng số theo số mẫu hiệu dụng (2.3) | Tăng ảnh hưởng của mỗi tin thuộc ngành ít mẫu. |
-| Nhãn ngành chưa tuyệt đối chắc chắn | Làm mịn nhãn (2.4) | Giữ ưu tiên cho ngành được ghi và dành một phần nhỏ xác suất cho các ngành khác. |
-| Phân bố lương lệch phải | Biến đổi logarit (2.6) | Thu hẹp khoảng cách giữa các mức lương cao trên thang huấn luyện. |
-| Một vài dự đoán lương lệch xa giá trị thực | SmoothL1 (2.7) | Làm giá trị mất mát tăng tuyến tính khi sai lệch vượt ngưỡng. |
-| Số tin chênh lệch giữa các khoảng lương | Trọng số theo khoảng lương (2.8) | Tăng ảnh hưởng của tin ở khoảng lương ít mẫu khi tính hàm mất mát (2.9). |
+### Làm mượt lương
 
+Lương lệch phải nghĩa là số ít mức rất cao kéo dài phía lương cao. Đề tài dùng biến đổi logarit để thu hẹp khoảng cách giữa các mức lớn. Cách này gần với so lương theo “gấp mấy lần” thay vì “hơn bao nhiêu tiền”. Từ 10 lên 20 triệu và từ 50 lên 100 triệu đều là gấp đôi. Cộng 1 giúp mức lương 0 vẫn tính được.
+
+![Công thức (2.7)](cong-thuc-2-3/cong-thuc-2-7.png)
+
+(2.7)
+
+Công thức cộng 1 vào mức lương rồi đổi sang thang logarit tự nhiên. y_i là lương trung điểm, tức mức ở giữa khoảng lương công bố, tính bằng triệu đồng mỗi tháng. z_i là giá trị sau biến đổi. Hai mức 10 và 100 triệu cách nhau 90; sau biến đổi là 2,40 và 4,62, chỉ cách nhau 2,22.
+
+Độ lệch mô tả mức nghiêng về một phía của các giá trị; 0 biểu thị sự cân đối theo thước đo này. Trên dữ liệu đã làm sạch, độ lệch của lương giảm từ 12,15 xuống 0,04.
+
+Cùng ý tưởng ở (2.4), đề tài chia lương thành 7 khoảng theo các mốc 6, 10, 15, 20, 30, 50 triệu. Khoảng ít tin nhận trọng số lớn hơn, giống tổ ít người được tăng trọng lượng ý kiến.
+
+![Công thức (2.8)](cong-thuc-2-3/cong-thuc-2-8.png)
+
+(2.8)
+
+Công thức tính trọng số theo số tin trong khoảng lương, rồi chia lại để trung bình trên tập huấn luyện bằng 1. m_b là số tin trong khoảng b; b(i) là khoảng chứa tin i. v_b là trọng số trước khi chia lại; a_i là trọng số cuối của tin i. T gồm 21.801 tin huấn luyện; |T| là số tin trong tập này.
+
+Với β = 0,999, khoảng từ 50 triệu trở lên ít tin nhất, có 269 tin và trọng số 3,810. Khoảng từ 10 đến dưới 15 triệu nhiều tin nhất, có 8.684 tin và trọng số 0,899. Cùng một lỗi, tin trong khoảng lương cao được tính nặng gấp 4,24 lần.
+
+![Công thức (2.9)](cong-thuc-2-3/cong-thuc-2-9.png)
+
+(2.9)
+
+Công thức nhân lỗi SmoothL1 của từng tin với a_i, cộng lại rồi chia cho số tin có lương trong lô. S_B là các tin có lương trong lô B, còn |S_B| là số tin đó. Trên v3, mọi tin đều có lương nên S_B chính là cả lô B.
+
+### Các cách đã thử cho nhãn nhiễu
+
+Cùng một tin có thể được đăng nhiều lần với ngành khác nhau. Khi đó, không thể khẳng định nhãn nào sai vì cả hai có thể hợp lý. Đề tài đã thử bốn cách dưới đây; cả bốn không dùng trong mô hình chốt, và kết quả được trình bày ở mục 4.6.
+
+Nhãn mềm là cách dạy mô hình bằng tỷ lệ các nhãn trong nhóm tin có cùng nội dung. Một tin đăng ba lần có thể được gán hai lần “kinh doanh” và một lần “dịch vụ”. Nhãn thường dạy hai bản “100 % kinh doanh” và một bản “100 % dịch vụ”, tạo các đáp án trái nhau. Nhãn mềm dạy cả ba bản “2/3 kinh doanh, 1/3 dịch vụ”.
+
+Đề tài gom các tin có cùng tiêu đề, mô tả và yêu cầu. Tỷ lệ nhãn chỉ được tính trên tập huấn luyện.
+
+![Công thức (2.10)](cong-thuc-2-3/cong-thuc-2-10.png)
+
+(2.10)
+
+Công thức cộng mức phạt của từng ngành, có tính trọng số lớp và tỷ lệ nhãn của nhóm. q_k là tỷ lệ nhãn k trong nhóm; p_k là xác suất mô hình dành cho ngành k; w_k là trọng số lớp. Đề tài vẫn giữ trọng số lớp và làm mịn nhãn 0,05 khi thử cách này.
+
+Cross-Entropy là một “quy tắc chấm điểm chuẩn” [21]. Với Cross-Entropy thông thường, lỗi trung bình nhỏ nhất khi mô hình đoán đúng tỷ lệ thật. Khi đã có các bản lặp, nhãn thường cũng cung cấp thông tin về tỷ lệ đó [22], [23]. Vì vậy, nhãn mềm không nhất thiết thêm nhiều thông tin; trọng số lớp và làm mịn nhãn còn điều chỉnh đích học thực tế.
+
+Cross-Entropy phạt rất nặng khi mô hình không tin vào nhãn ghi trên tin. Nếu nhãn sai, mô hình có thể bị ép học thuộc cái sai. GCE, viết tắt của Generalized Cross-Entropy, là biến thể giới hạn mức phạt của mỗi tin. Cách này giống chấm thi có mức trừ tối đa cho từng câu, để một đáp án in sai không kéo điểm quá nhiều.
+
+![Công thức (2.11)](cong-thuc-2-3/cong-thuc-2-11.png)
+
+(2.11)
+
+Công thức thay mức phạt logarit bằng mức phạt có giới hạn lớn nhất là 1/q. q là tham số điều chỉnh dạng phạt, khác với tỷ lệ nhãn q_k ở công thức trước. q càng gần 0 thì cách phạt càng giống Cross-Entropy. Khi q = 1, mức phạt bằng phần xác suất còn thiếu, tức 1 − p. Đề tài dùng q = 0,7, nằm giữa hai cách phạt này.
+
+SCE, viết tắt của Symmetric Cross-Entropy, cộng Cross-Entropy với một phần phạt theo chiều ngược lại. Phần ngược đo lượng xác suất mô hình dành cho các ngành không được ghi trên tin. Giống khi chấm đáp án, người chấm xét cả niềm tin vào đáp án được chọn lẫn phần dành cho đáp án khác. Phần phạt ngược cũng có mức tối đa.
+
+![Công thức (2.12)](cong-thuc-2-3/cong-thuc-2-12.png)
+
+(2.12)
+
+Công thức cộng CE_i và RCE_i sau khi nhân với hai hệ số α và β_s. CE_i là Cross-Entropy của tin i; RCE_i là phần phạt ngược. Trong công thức này, q_ik bằng 1 cho ngành ghi trên tin và 0 cho các ngành khác. Vì ln 0 không tính được, đề tài thay nó bằng hằng số A. Khi nhãn chỉ có một ngành, phần ngược bằng −A nhân phần xác suất ngoài ngành đó.
+
+Đề tài dùng α = 0,1; β_s = 1; A = −4. α ở đây là hệ số riêng của SCE, khác hệ số gộp hai bài toán tại (2.1). β_s được viết riêng để không nhầm với β = 0,999 ở (2.4). GCE và SCE giữ tham số mặc định của bài báo gốc, không điều chỉnh. Cả hai vẫn giữ trọng số lớp và không dùng làm mịn nhãn.
+
+Điều chỉnh logit là cách sửa điểm chọn ngành sau khi học, không thay đổi quá trình học. Trong cách này, logarit xác suất đóng vai trò điểm để so sánh các ngành. Giống bù điểm cho nhóm ít người, cách này trừ bớt phần thiên vị về ngành đông tin.
+
+![Công thức (2.13)](cong-thuc-2-3/cong-thuc-2-13.png)
+
+(2.13)
+
+Công thức lấy điểm logarit của từng ngành rồi trừ phần phụ thuộc tỷ lệ ngành. Ngành có giá trị lớn nhất được chọn. π_k là tỷ lệ ngành k trong tập huấn luyện; argmax nghĩa là chọn ngành có giá trị lớn nhất. Đề tài dùng τ = 1, tức giữ nguyên mức điều chỉnh theo logarit tỷ lệ. Ngành càng hiếm thì ln π_k càng âm, nên được cộng thêm càng nhiều điểm. Mô hình đã có trọng số lớp ở (2.4), nên bù lệch lần nữa có thể khiến mô hình thiên về ngành nhỏ.
+
+Hai phần mất mát của mô hình chốt được gộp theo (2.1) ở mục 2.4.3, với α = 5. Phần ngành dùng Cross-Entropy, trọng số lớp và làm mịn nhãn. Phần lương dùng SmoothL1, biến đổi logarit và trọng số khoảng lương.
+
+**Bảng 2.2. Các kỹ thuật xử lý dữ liệu lệch và nhãn nhiễu**
+
+| Kỹ thuật (công thức) | Vấn đề nó xử lý | Nói ngắn gọn | Mô hình chốt có dùng không |
+|---|---|---|---|
+| Cross-Entropy (2.2). | Mô hình dành ít niềm tin cho ngành ghi trên tin. | Niềm tin dành cho đáp án đúng càng thấp thì mức phạt càng lớn. | Có |
+| SmoothL1 (2.3). | Một vài dự đoán lương có thể lệch rất xa. | Lỗi lớn bị phạt tăng đều thay vì tăng vọt. | Có |
+| Trọng số lớp (2.4). | Các ngành có số tin chênh lệch lớn. | Mỗi tin thuộc ngành ít mẫu được tính nặng hơn. | Có |
+| Làm mịn nhãn (2.5). | Ngành ghi trên tin có thể chưa chắc chắn. | Một phần nhỏ niềm tin được chia cho các ngành khác. | Có |
+| Biến đổi logarit (2.7). | Một số mức lương rất cao tạo khoảng cách tiền lớn. | Thang mới thu hẹp khoảng cách giữa các mức lương lớn. | Có |
+| Trọng số khoảng lương (2.8). | Các khoảng lương có số tin chênh lệch lớn. | Tin thuộc khoảng ít mẫu được tính nặng hơn. | Có |
+| Nhãn mềm (2.10). | Cùng nội dung có thể được gán nhiều ngành. | Các bản lặp cùng học tỷ lệ nhãn của nhóm. | Đã thử |
+| GCE (2.11). | Nhãn sai có thể khiến một tin bị phạt quá nặng. | Mức phạt của mỗi tin được giới hạn. | Đã thử |
+| SCE (2.12). | Mô hình có thể học theo nhãn không đáng tin. | Cross-Entropy được cộng với phần phạt ngược có giới hạn. | Đã thử |
+| Điều chỉnh logit (2.13). | Bước chọn đáp án có thể nghiêng về ngành đông tin. | Điểm của ngành hiếm được tăng trước khi chọn đáp án. | Đã thử |
 ---
 
 [← Chương 1](02-chuong-1-gioi-thieu.md) · [Chương 3 →](04-chuong-3-phuong-phap.md)
