@@ -95,3 +95,6 @@ tác giả yêu cầu tả CE, SmoothL1 và các trọng số đi kèm bằng l�
   [20]–[23]); xếp lại khi lắp bản cuối như `08-tai-lieu-tham-khao.md` đã ghi.
 - [x] Bỏ in đậm 8 chữ dẫn đầu đoạn trong 2.3 theo yêu cầu tác giả (Doc và nháp); tiêu đề con và
   hàng tiêu đề Bảng 2.1 giữ in đậm.
+- [x] Gắn số tiêu đề con theo yêu cầu tác giả: gõ "2.3.1.", "2.3.2." + tab vào đầu hai tiêu đề
+  (lề 36/54 pt như tiêu đề cấp 3 tự đánh số). Số gõ tay, không tự đổi nếu chèn thêm mục; kiểm
+  PDF trang in 14–15, khớp kiểu "2.2.3. Học đa nhiệm".
