@@ -135,3 +135,71 @@ Phân phối lớp của dev và test gần như trùng nhau, nhưng train lệc
 | y_tế_dược_chăm_sóc_sức_khỏe_công_nghệ_sinh_học | 2,24 | 1,36 | 1,39 |
 
 Một khác biệt đo được giữa các tập là tin đăng lại: 11.788 tin train có ít nhất một bản đăng lại trong cùng tập, so với 16 tin ở dev và 186 tin ở test. Đây có thể là một nguyên nhân của độ lệch lớp, nhưng tỷ lệ tin đăng lại theo từng ngành chưa được đo. Đây là một dạng lệch dữ liệu (mục 2.4.3) giữa train và hai tập đánh giá. Mức lương không lệch: trung vị bằng 13,5 triệu ở cả ba tập.
+
+## 3.3. Phân tích khám phá dữ liệu
+
+Mọi con số trong mục này đo trên bộ dữ liệu v3, gồm 30.279 tin của cả ba tập, tức dữ liệu sau khi đã làm sạch. Hai ngoại lệ được ghi rõ phạm vi tại chỗ: tỷ lệ công bố lương (mục 3.3.3) phải đo trước bước lọc, và độ dài token (mục 3.3.4) đo trên train.
+
+### 3.3.1. Độ lệch lớp
+
+**Bảng 3.7: Số tin của 16 nhóm ngành nghề (v3, 30.279 tin)**
+
+| Nhóm ngành nghề | Số tin | Tỷ lệ |
+|---|---|---|
+| kinh_doanh_bán_hàng_chăm_sóc_khách_hàng | 5.286 | 17,5 % |
+| marketing_truyền_thông_quảng_cáo_nội_dung | 3.987 | 13,2 % |
+| sản_xuất_lao_động_phổ_thông_cơ_khí | 3.917 | 12,9 % |
+| tài_chính_kế_toán_ngân_hàng_bảo_hiểm | 3.620 | 12,0 % |
+| du_lịch_nhà_hàng_khách_sạn_dịch_vụ | 2.646 | 8,7 % |
+| thiết_kế_nghệ_thuật_giải_trí_truyền_hình_báo_chí | 2.150 | 7,1 % |
+| nhân_sự_hành_chính_pháp_chế_tư_vấn | 1.957 | 6,5 % |
+| xây_dựng_kiến_trúc_bất_động_sản | 1.813 | 6,0 % |
+| logistics_vận_tải_chuỗi_cung_ứng | 1.130 | 3,7 % |
+| công_nghệ_thông_tin_kỹ_thuật_số | 1.001 | 3,3 % |
+| kỹ_thuật_điện_điện_tử_viễn_thông | 806 | 2,7 % |
+| giáo_dục_đào_tạo_nghiên_cứu | 765 | 2,5 % |
+| y_tế_dược_chăm_sóc_sức_khỏe_công_nghệ_sinh_học | 605 | 2,0 % |
+| ngôn_ngữ_dịch_thuật | 222 | 0,7 % |
+| nhóm_nghề_khác | 191 | 0,6 % |
+| nông_nghiệp_năng_lượng_môi_trường | 183 | 0,6 % |
+| Tổng | 30.279 | 100 % |
+
+Lớp lớn nhất có 5.286 tin, lớp nhỏ nhất 183 tin, tỷ lệ lệch 28,9:1. Bốn lớp lớn nhất chiếm 55,5 % dữ liệu, bốn lớp nhỏ nhất chỉ 4,0 %.
+
+Hệ quả cho việc đánh giá: luôn đoán lớp lớn nhất (học trên train, chấm trên dev 2.422 tin) đã cho accuracy 0,1941 nhưng macro-F1 chỉ 0,0203. Vì vậy độ đo chính của bài toán phân loại là macro-F1, và hàm mất mát có trọng số lớp (mục 2.3).
+
+### 3.3.2. Phân bố mức lương
+
+Trên 30.279 tin v3, 93,0 % công bố lương dưới dạng một khoảng; nhãn là trung điểm của khoảng. Trung vị lương là 13,5 triệu ở cả ba tập, tứ phân vị dưới 10,5 triệu, tứ phân vị trên 17,5 triệu.
+
+Phân bố lệch phải nặng: độ lệch (skewness) bằng 12,15 trên thang thô. Sau phép biến đổi log1p, độ lệch còn 0,04, gần như đối xứng. Vì vậy mô hình học trên log1p của lương và mọi kết quả được quy đổi ngược về triệu đồng.
+
+Ngành nghề gần như không nói gì về lương: phân rã phương sai của log-lương theo 16 ngành cho eta² = 0,032, tức ngành chỉ giải thích 3,2 % biến thiên. Phần còn lại của biến thiên nằm ngoài nhãn ngành, nên mô hình lương đọc toàn bộ văn bản tin đăng thay vì chỉ dựa vào ngành.
+
+### 3.3.3. Tỷ lệ công bố lương
+
+Trên v3, mọi tin đều có công bố lương, vì đó là điều kiện lọc của bước 3 (mục 3.2.1). Tỷ lệ công bố vì vậy chỉ đo được trước bước lọc, trên tệp gốc sau khi xóa trùng khớp (47.707 tin).
+
+Trên tệp gốc, 34.093 trên 47.707 tin có công bố lương, tức 71,5 %. Theo ngành, tỷ lệ này trải từ 58,6 % (nhóm_nghề_khác) đến 76,5 % (du_lịch_nhà_hàng_khách_sạn_dịch_vụ). Tương quan Pearson giữa tỷ lệ công bố và logarit cỡ lớp là 0,610 (p = 0,0122): ngành càng nhỏ càng ít công bố lương.
+
+Hệ quả có hai mặt. Bước 3 cho mỗi tin trong v3 một nhãn lương thật, và 28,5 % tin không công bố không được gán nhãn 0. Đổi lại, việc công bố phụ thuộc ngành, nên ở bước 3 các ngành có tỷ lệ công bố thấp mất một phần tin lớn hơn các ngành khác.
+
+![Tỷ lệ công bố lương](../figures/eda/eda-06-cong-bo-luong.png)
+
+**Hình 3.1: Tỷ lệ tin có công bố mức lương theo ngành nghề (tệp gốc, 47.707 tin)**
+
+### 3.3.4. Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa
+
+Mỗi bộ mã hóa chỉ nhận một chuỗi có độ dài tối đa. Chuỗi dài hơn mặc định bị cắt bỏ phần đuôi. Bảng 3.8 đo độ dài chuỗi ghép 11 cột của 21.801 tin train v3, bằng chính bộ tách token của từng bộ mã hóa.
+
+**Bảng 3.8: Độ dài chuỗi đầu vào theo bộ mã hóa (train v3, 21.801 tin)**
+
+| Bộ mã hóa | Độ dài tối đa (token) | Trung vị | p95 | Lớn nhất | Tin dài hơn độ dài tối đa | Token còn giữ nếu cắt bỏ | Số đoạn trung bình mỗi tin |
+|---|---|---|---|---|---|---|---|
+| PhoBERT | 256 | 290 | 492 | 2.062 | 67,4 % | 78,4 % | 1,72 |
+| CafeBERT | 512 | 390 | 659 | 2.011 | 18,7 % | 94,8 % | 1,19 |
+| XLM-R | 512 | 390 | 659 | 2.011 | 18,7 % | 94,8 % | 1,19 |
+| ViSoBERT | 512 | 378 | 653 | 2.413 | 17,3 % | 94,9 % | 1,18 |
+| BamiBERT | 1024 | 370 | 641 | 2.238 | 0,24 % | 99,9 % | 1,00 |
+
+Nếu cắt bỏ, PhoBERT mất phần đuôi của 67,4 % số tin và chỉ giữ 78,4 % số token; CafeBERT mất phần đuôi của 18,7 % số tin. Phần đuôi gồm các trường phụ như kinh nghiệm, ngôn ngữ và phúc lợi (mục 3.2.2). Cắt bỏ cũng không công bằng giữa các bộ mã hóa, vì bộ có giới hạn ngắn mất nhiều văn bản hơn. Đề tài vì vậy chia tin dài thành nhiều đoạn thay cho cắt bỏ (mục 2.1.4), cho cả năm bộ mã hóa; số đoạn trung bình mỗi tin ở cột cuối của Bảng 3.8. Kết quả so sánh hai cách trên dev ở mục 4.4.4.
