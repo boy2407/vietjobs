@@ -7,16 +7,16 @@
 > **Nguồn số liệu:**
 > - Tệp gốc: `data/processed/splits-sal17-11c/manifest.json` (48.092 tin, 18 cột, sha256, 47.707 sau xóa trùng khớp, 385 tin bị xóa).
 > - Các bước lọc v3 và số chia: `data/processed/splits-sal17/build_meta.json` (5.220; 30.279; 21.801 / 2.422 / 6.056). 42.487 và 12.208 là phép trừ.
-> - Độ điền trường phụ, lương v3, chia tập (χ², PSI, tin đăng lại, Bảng 3.6): `artifacts/eda/ch3-v3.json`.
+> - Độ điền trường phụ, lương v3, chia tập (χ², PSI, tin đăng lại, Bảng 3.4): `artifacts/eda/ch3-v3.json`.
 > - Cỡ lớp, độ lệch lương, eta² trên v3: `artifacts/eda/ch1-v3.json`. 55,5 % và 4,0 % cộng từ `class_counts` của file này.
 > - Mốc đoán lớp lớn nhất: `artifacts/eda/floors-sal17-11c.json`.
 > - Tỷ lệ công bố lương (trước bước lọc), 10,65 %: `artifacts/eda/summary.json` (tệp gốc 47.707).
-> - Nhóm tin mâu thuẫn trong train: `artifacts/eda/t24-conflict-groups.json`; năm cặp lớp (Bảng 3.3): `artifacts/eda/t24-pairs.json`.
-> - Độ dài token năm bộ mã hóa (Bảng 3.8): `artifacts/eda/token_lengths-sal17-11c-5enc.json`.
+> - Nhóm tin mâu thuẫn trên chuỗi 11 cột (507 nhóm, 1.034 tin): `artifacts/eda/xung-dot-11c.json` (`scripts/xung_dot_11c.py`). Tin chỉ ghi một mức lương (45 + 2): `artifacts/eda/sua-nhan-luong.txt` (`scripts/dem_sua_luong.py`, tệp gốc 47.707).
+> - Độ dài token năm bộ mã hóa (Bảng 3.6): `artifacts/eda/token_lengths-sal17-11c-5enc.json`.
 > - Kiến trúc và siêu tham số (mục 3.4): `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/config.json`, `metrics.json`; `src/vietjobs/dl/heads.py`, `train_mtl.py`, `encode.py`, `train_dl.py`.
 > - Kiểm tra 0 tin còn con số kèm đồng/USD sau khi che: nhật ký `tasks/T23-split-sal17.md` (2026-11-24).
 > - Lỗ hổng che lương (188 tin, 127/25/36): `artifacts/eda/mask-leak-v3.json`; MAE dev có và không có tin lộ: `artifacts/eda/mask-leak-impact-dev.json`; ext37k 1/6.161: `artifacts/eda/mask-leak-ext37k.json`.
-> - Phân tích mục 3.3 (phân bố lương, lương theo ngành và kinh nghiệm, từ đặc trưng của tiêu đề, Hình 3.1–3.5, Bảng 3.7, 3.9): `artifacts/eda/eda-v3.json` (`scripts/eda_v3.py`, chạy 2026-12-07).
+> - Phân tích mục 3.3 (phân bố lương, lương theo ngành và kinh nghiệm, từ đặc trưng của tiêu đề, Hình 3.1–3.5, Bảng 3.5, 3.7): `artifacts/eda/eda-v3.json` (`scripts/eda_v3.py`, chạy 2026-12-07).
 > - Bản thảo trên Google Doc là bản gốc; tệp này chép lại Chương 3 của Doc (đối chiếu 2026-12-07, T37 và T27). Bảng nguồn chi tiết: `tasks/T29-nhap-chuong-3.md`.
 
 Chương này mô tả dữ liệu đi qua những bước nào trước khi vào mô hình (3.1, 3.2), dữ liệu sau xử lý trông ra sao (3.3), và hệ thống đề tài dựng trên dữ liệu đó (3.4).
@@ -48,45 +48,21 @@ Ba bước bỏ dòng chạy theo thứ tự dưới đây; nhãn lương đư�
 
 Bước đầu tiên xóa các dòng giống nhau trên cả 18 cột. Hai dòng như vậy không thêm thông tin, chúng là lỗi nhập liệu. Để lại, cùng một tin có thể rơi vào cả train và test, và điểm trên test không còn đo khả năng tổng quát. Bước này xóa 385 dòng, còn 47.707 dòng.
 
-Nhãn lương được sửa bằng ba phép, mỗi phép ứng với một dạng lỗi có thật trong dữ liệu (Bảng 3.2).
-
-**Bảng 3.2: Ba phép sửa nhãn lương**
-
-| Hiện tượng | Cách sửa |
-|---|---|
-| salary_min > salary_max | Hoán đổi hai biên |
-| Chỉ công bố một biên | Dùng biên có thật cho cả hai |
-| Không công bố con số nào | salary_disclosed = 0, không dùng làm nhãn lương |
+Nhãn lương là trung điểm của khoảng lương mà tin ghi. Với 47 tin chỉ ghi một mức (45 tin chỉ ghi mức tối đa, 2 tin chỉ ghi mức tối thiểu), mức đó được dùng cho cả hai đầu khoảng, nên nhãn lương chính là mức đó.
 
 Phần đuôi phải được giữ lại. Trên 30.279 tin, 1.948 tin nằm trên hàng rào IQR 28 triệu. Ở hai biên có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, nghi nhập sai đơn vị; các tin này không bị sửa. Cái đuôi được xử lý trong hàm mất mát (mục 2.3.2).
 
 Bước thứ hai bỏ các tin xung đột nhãn: những tin giống hệt một tin khác trên cả 17 cột không phải nhãn nhưng mang nhãn ngành khác. Cùng một nội dung với hai đáp án là nhiễu chắc chắn, mô hình không thể học đúng cả hai. Cả nhóm bị bỏ, không giữ bản nào, vì không có căn cứ để biết nhãn nào đúng. Bước này bỏ 5.220 tin, còn 42.487 tin.
 
-Bước này chỉ bỏ những tin trùng trên toàn bộ 17 cột, nên nhãn mâu thuẫn ở mức lỏng hơn vẫn còn. Trong train, 3.665 nhóm tin có cùng tiêu đề, mô tả và yêu cầu nhưng mang nhiều nhãn, gồm 8.316 tin.
-
-Đề tài đặt một quy tắc cho các xung đột còn lại: không gán lại nhãn. Mọi nhãn được giữ như người đăng tin đã chọn, để mọi cải thiện đến từ mô hình chứ không từ việc sửa dữ liệu. Vì vậy các tin chỉ trùng ba trường chính mà khác nhãn vẫn nằm trong tập huấn luyện.
-
-Các xung đột tập trung ở một số cặp lớp. Bảng 3.3 liệt kê năm cặp có nhiều nhóm tin mâu thuẫn nhất trong train.
-
-**Bảng 3.3: Năm cặp lớp có nhiều nhóm tin mâu thuẫn nhất trong train**
-
-| Lớp A | Lớp B | Nhóm tin trong train mang cả hai nhãn |
-|---|---|---|
-| Du lịch – nhà hàng | Kinh doanh – bán hàng | 414 |
-| Du lịch – nhà hàng | Sản xuất – lao động phổ thông | 304 |
-| Marketing – truyền thông | Thiết kế – nghệ thuật | 294 |
-| Kinh doanh – bán hàng | Sản xuất – lao động phổ thông | 281 |
-| Kinh doanh – bán hàng | Marketing – truyền thông | 251 |
-
-Đề tài thử bốn cách xử lý các xung đột còn lại mà không sửa nhãn (mục 2.3.1). Kết quả và lý do không chọn được trình bày ở mục 4.6.
+Bước này chỉ bỏ những tin giống nhau trên cả 17 cột. Trên chuỗi 11 cột mà mô hình đọc, train vẫn còn 507 nhóm tin giống hệt nhau nhưng mang từ hai nhãn ngành trở lên, gồm 1.034 tin, tức 4,7 % số tin train. Ví dụ, hai tin “Chuyên Viên Tư Vấn Tuyển Sinh” có cùng nội dung, một tin mang nhãn giáo dục – đào tạo, tin kia mang nhãn kinh doanh – bán hàng. Đề tài giữ các tin này và không gán lại nhãn, để mọi cải thiện đến từ mô hình chứ không từ việc sửa dữ liệu. Liên hệ giữa các nhóm này và lỗi của mô hình được phân tích ở mục 4.8.1; bốn cách giảm ảnh hưởng của chúng mà không sửa nhãn được thử ở mục 4.6.
 
 Bước thứ ba chỉ giữ tin có công bố lương. Tin không công bố không có nhãn cho bài toán lương (mục 3.3.4). Giữ chung một tập tin cho cả hai bài toán thì hai bài toán học và được chấm trên đúng cùng dữ liệu, và mô hình đa nhiệm (mục 2.2.3) không phải bỏ trống nhãn lương ở một phần dữ liệu. Bước này bỏ 12.208 tin, còn 30.279 tin, cả 16 nhóm ngành đều có mặt.
 
 ### 3.2.2. Chuẩn bị văn bản đầu vào
 
-Các bộ mã hóa tách văn bản thành đơn vị con rồi tra trong bảng nhúng đã học từ kho văn bản đã chuẩn hóa. Văn bản lệch khỏi dạng đó không gây lỗi, nó chỉ vỡ thành những mảnh hiếm và cho vectơ kém hơn. Các bước ở Bảng 3.4 đưa văn bản về đúng dạng mà bộ mã hóa đã học, theo đúng thứ tự trong bảng. Không bước nào bỏ dòng.
+Các bộ mã hóa tách văn bản thành đơn vị con rồi tra trong bảng nhúng đã học từ kho văn bản đã chuẩn hóa. Văn bản lệch khỏi dạng đó không gây lỗi, nó chỉ vỡ thành những mảnh hiếm và cho vectơ kém hơn. Các bước ở Bảng 3.2 đưa văn bản về đúng dạng mà bộ mã hóa đã học, theo đúng thứ tự trong bảng. Không bước nào bỏ dòng.
 
-**Bảng 3.4: Các bước xử lý văn bản trước khi vào bộ mã hóa**
+**Bảng 3.2: Các bước xử lý văn bản trước khi vào bộ mã hóa**
 
 |  | Bước | Ví dụ | Áp dụng cho |
 |---|---|---|---|
@@ -112,7 +88,7 @@ Phép kiểm tra này chưa phủ hết các cách viết lương, và đây là
 
 Phép chia chạy hai tầng: train và test theo tỷ lệ 8:2, rồi phần train chia tiếp thành train và dev theo tỷ lệ 9:1, với hạt giống 20260826. Mỗi tầng chia phân tầng theo nhãn ngành, nên cả 16 lớp đều có mặt ở ba tập. Các tin đăng lại có cùng tiêu đề, mô tả và yêu cầu được xếp chung một tập, để một tin không xuất hiện ở cả train và test.
 
-**Bảng 3.5: Kết quả phân chia tập dữ liệu**
+**Bảng 3.3: Kết quả phân chia tập dữ liệu**
 
 | Tập | Số dòng | Tỷ lệ | Tin có công bố lương | Số lớp |
 |---|---|---|---|---|
@@ -122,9 +98,9 @@ Phép chia chạy hai tầng: train và test theo tỷ lệ 8:2, rồi phần tr
 
 Tập dev dùng để chọn mô hình và siêu tham số. Tập test không dùng để chọn mô hình và không bao giờ bị biến đổi; các cấu hình trên bảng kết quả được chấm trên test nhiều nhất một lần, từ checkpoint đã lưu. Cái giá của tỷ lệ 9:1 là tập dev mỏng: lớp nhóm_nghề_khác chỉ có 14 dòng trong dev.
 
-Phân phối lớp của dev và test gần như trùng nhau, nhưng train lệch khỏi hai tập này (Bảng 3.6). Kiểm định χ² trên bảng số tin theo lớp và tập cho χ² = 414,44, p < 0,001. Chỉ số ổn định quần thể (PSI) giữa train và dev là 0,0739, giữa train và test là 0,0645, tức lệch nhẹ.
+Phân phối lớp của dev và test gần như trùng nhau, nhưng train lệch khỏi hai tập này (Bảng 3.4). Kiểm định χ² trên bảng số tin theo lớp và tập cho χ² = 414,44, p < 0,001. Chỉ số ổn định quần thể (PSI) giữa train và dev là 0,0739, giữa train và test là 0,0645, tức lệch nhẹ.
 
-**Bảng 3.6: Tỷ lệ tin theo tập của sáu nhóm ngành lệch nhiều nhất (30.279 tin)**
+**Bảng 3.4: Tỷ lệ tin theo tập của sáu nhóm ngành lệch nhiều nhất (30.279 tin)**
 
 | Nhóm ngành | train | dev | test |
 |---|---|---|---|
@@ -153,9 +129,9 @@ Hệ quả cho việc đánh giá: luôn đoán lớp lớn nhất (học trên 
 
 ### 3.3.2. Phân bố mức lương
 
-Trên 30.279 tin, 93,0 % công bố lương dưới dạng một khoảng; nhãn là trung điểm của khoảng. Bảng 3.7 tóm tắt phân bố của nhãn lương.
+Trên 30.279 tin, 93,0 % công bố lương dưới dạng một khoảng; nhãn là trung điểm của khoảng. Bảng 3.5 tóm tắt phân bố của nhãn lương.
 
-**Bảng 3.7: Phân bố nhãn lương (triệu đồng/tháng, 30.279 tin)**
+**Bảng 3.5: Phân bố nhãn lương (triệu đồng/tháng, 30.279 tin)**
 
 | Đại lượng | Giá trị |
 |---|---|
@@ -209,9 +185,9 @@ Hệ quả có hai mặt. Bước 3 cho mỗi tin còn lại một nhãn lương
 
 ### 3.3.5. Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa
 
-Mỗi bộ mã hóa chỉ nhận một chuỗi có độ dài tối đa. Chuỗi dài hơn mặc định bị cắt bỏ phần đuôi. Bảng 3.8 đo độ dài chuỗi ghép 11 cột của 21.801 tin train, bằng chính bộ tách token của từng bộ mã hóa.
+Mỗi bộ mã hóa chỉ nhận một chuỗi có độ dài tối đa. Chuỗi dài hơn mặc định bị cắt bỏ phần đuôi. Bảng 3.6 đo độ dài chuỗi ghép 11 cột của 21.801 tin train, bằng chính bộ tách token của từng bộ mã hóa.
 
-**Bảng 3.8: Độ dài chuỗi đầu vào theo bộ mã hóa (train, 21.801 tin)**
+**Bảng 3.6: Độ dài chuỗi đầu vào theo bộ mã hóa (train, 21.801 tin)**
 
 | Bộ mã hóa | Độ dài tối đa (token) | Trung vị | p95 | Lớn nhất | Tin dài hơn độ dài tối đa | Token còn giữ nếu cắt bỏ | Số đoạn trung bình mỗi tin |
 |---|---|---|---|---|---|---|---|
@@ -221,13 +197,13 @@ Mỗi bộ mã hóa chỉ nhận một chuỗi có độ dài tối đa. Chuỗi
 | ViSoBERT | 512 | 378 | 653 | 2.413 | 17,3 % | 94,9 % | 1,18 |
 | BamiBERT | 1024 | 370 | 641 | 2.238 | 0,24 % | 99,9 % | 1,00 |
 
-Nếu cắt bỏ, PhoBERT mất phần đuôi của 67,4 % số tin và chỉ giữ 78,4 % số token; CafeBERT mất phần đuôi của 18,7 % số tin. Phần đuôi gồm các trường phụ như kinh nghiệm, ngôn ngữ và phúc lợi (mục 3.2.2). Cắt bỏ cũng không công bằng giữa các bộ mã hóa, vì bộ có giới hạn ngắn mất nhiều văn bản hơn. Đề tài vì vậy chia tin dài thành nhiều đoạn thay cho cắt bỏ (mục 2.1.4), cho cả năm bộ mã hóa; số đoạn trung bình mỗi tin ở cột cuối của Bảng 3.8. Kết quả so sánh hai cách trên dev ở mục 4.4.4.
+Nếu cắt bỏ, PhoBERT mất phần đuôi của 67,4 % số tin và chỉ giữ 78,4 % số token; CafeBERT mất phần đuôi của 18,7 % số tin. Phần đuôi gồm các trường phụ như kinh nghiệm, ngôn ngữ và phúc lợi (mục 3.2.2). Cắt bỏ cũng không công bằng giữa các bộ mã hóa, vì bộ có giới hạn ngắn mất nhiều văn bản hơn. Đề tài vì vậy chia tin dài thành nhiều đoạn thay cho cắt bỏ (mục 2.1.4), cho cả năm bộ mã hóa; số đoạn trung bình mỗi tin ở cột cuối của Bảng 3.6. Kết quả so sánh hai cách trên dev ở mục 4.4.4.
 
 ### 3.3.6. Từ đặc trưng của tiêu đề theo ngành
 
-Mục này hỏi: chỉ nhìn tiêu đề thì các ngành có tách được nhau không. Với mỗi từ trong tiêu đề (sau khi tách từ), đề tài lấy tỷ lệ tin của một ngành có từ đó, trừ đi tỷ lệ ấy ở các ngành còn lại. Từ có hiệu số lớn là từ đặc trưng của ngành. Bảng 3.9 liệt kê ba từ đặc trưng nhất của mỗi ngành, chỉ tính các từ xuất hiện trong ít nhất 20 tiêu đề của ngành.
+Mục này hỏi: chỉ nhìn tiêu đề thì các ngành có tách được nhau không. Với mỗi từ trong tiêu đề (sau khi tách từ), đề tài lấy tỷ lệ tin của một ngành có từ đó, trừ đi tỷ lệ ấy ở các ngành còn lại. Từ có hiệu số lớn là từ đặc trưng của ngành. Bảng 3.7 liệt kê ba từ đặc trưng nhất của mỗi ngành, chỉ tính các từ xuất hiện trong ít nhất 20 tiêu đề của ngành.
 
-**Bảng 3.9: Ba từ đặc trưng nhất trong tiêu đề của mỗi ngành (30.279 tin; trong ngoặc: % tiêu đề của ngành có từ đó / % ở các ngành khác)**
+**Bảng 3.7: Ba từ đặc trưng nhất trong tiêu đề của mỗi ngành (30.279 tin; trong ngoặc: % tiêu đề của ngành có từ đó / % ở các ngành khác)**
 
 | Ngành | Từ đặc trưng |
 |---|---|
@@ -258,7 +234,7 @@ Hệ quả: với các ngành lớn và gần nhau, tiêu đề một mình khô
 
 Hệ thống nhận một tin tuyển dụng thô và trả về hai kết quả: nhóm ngành trong 16 nhóm và mức lương tính bằng triệu đồng mỗi tháng. Tin đi qua bốn khối theo thứ tự.
 
-1. Tiền xử lý. Tin đi qua các bước ở Bảng 3.4 và thành một chuỗi 11 cột đã che lương.
+1. Tiền xử lý. Tin đi qua các bước ở Bảng 3.2 và thành một chuỗi 11 cột đã che lương.
 
 2. Bộ mã hóa đóng băng. CafeBERT tách chuỗi thành token và chia thành các đoạn 512 token. Mỗi đoạn cho một vectơ 1024 chiều cho mỗi token, lấy trung bình bốn lớp ẩn cuối. Token của mọi đoạn được nối liền thành một dãy. Bộ mã hóa không được huấn luyện; các vectơ được tính một lần và lưu lại.
 
@@ -284,13 +260,13 @@ Trên phần kế thừa, đề tài thêm năm thay đổi, mỗi thay đổi x
 
 2. Che lương chống rò rỉ. Con số lương trong 11 cột được thay bằng ký hiệu trước khi vào bộ mã hóa (mục 3.2.2), vì cột phúc lợi nhắc lại con số lương ở 10,65 % số dòng. Hàm che còn sót 0,62 % số tin (mục 3.2.2).
 
-3. Chia đoạn cho tin dài. Tin dài hơn độ dài tối đa được chia đoạn thay vì cắt bỏ (mục 2.1.4), vì với CafeBERT 18,7 % tin train dài hơn 512 token (Bảng 3.8).
+3. Chia đoạn cho tin dài. Tin dài hơn độ dài tối đa được chia đoạn thay vì cắt bỏ (mục 2.1.4), vì với CafeBERT 18,7 % tin train dài hơn 512 token (Bảng 3.6).
 
 4. Hàm mất mát cho lệch lớp và lương lệch phải. Trọng số lớp hiệu dụng và làm mịn nhãn cho bài toán ngành; log1p, SmoothL1 và trọng số theo khoảng lương cho bài toán lương (mục 2.3), vì tỷ lệ lệch lớp là 28,9:1 và độ lệch phân bố lương thô là 12,15.
 
 5. So sánh năm bộ mã hóa trên cùng cấu hình. Cùng dữ liệu, cùng đầu mạng, cùng siêu tham số, chỉ đổi bộ mã hóa; kết quả ở Chương 4.
 
-**Bảng 3.10: Phần kế thừa và phần cải tiến của hệ thống**
+**Bảng 3.8: Phần kế thừa và phần cải tiến của hệ thống**
 
 | Thành phần | Kế thừa | Cải tiến của đề tài |
 |---|---|---|
