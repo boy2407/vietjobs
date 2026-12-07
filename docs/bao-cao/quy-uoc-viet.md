@@ -53,7 +53,7 @@ bố cục tự nghĩ ra đã thiếu mục "Lý do chọn đề tài", và ph�
 Doc báo cáo có id `18Dee72OQjqRkTHYu-vMBZmSZ1FKdpAOzrM3lQlo3pTw`. Tác giả có thể
 đang mở và sửa Doc cùng lúc. Khi ghi bằng `gws docs documents batchUpdate`:
 
-- Sao lưu trước bằng `gws drive files copy`.
+- Không cần sao lưu Doc trước khi ghi (tác giả chốt 2026-12-07); Doc có lịch sử phiên bản.
 - Lệnh nào dựa trên vị trí thì phải kèm
   `"writeControl": {"requiredRevisionId": <revisionId lúc đọc>}`. Khi chuỗi cần
   thay là duy nhất, ưu tiên `replaceAllText` vì nó neo theo nội dung.
