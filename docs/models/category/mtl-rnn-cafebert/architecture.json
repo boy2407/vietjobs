@@ -1,0 +1,53 @@
+{
+ "kind": "cnn",
+ "title": "MultiTaskRnn · CafeBERT (MTL)",
+ "input": "512×1024",
+ "output": "16 | 1",
+ "blocks": [
+  {
+   "type": "dropout",
+   "label": "SpDrop",
+   "out": "512×1024",
+   "dropout": 0.2
+  },
+  {
+   "type": "other",
+   "label": "GRU‖LSTM",
+   "out": "2×512×200"
+  },
+  {
+   "type": "conv",
+   "label": "Conv k3",
+   "out": "2×50×512"
+  },
+  {
+   "type": "pool",
+   "label": "Pool",
+   "out": "200"
+  },
+  {
+   "type": "norm",
+   "label": "LN",
+   "out": "200"
+  },
+  {
+   "type": "fc",
+   "label": "FC",
+   "out": "100",
+   "dropout": 0.3
+  },
+  {
+   "type": "fc",
+   "label": "FC×2",
+   "out": "16 | 1"
+  }
+ ],
+ "training": {
+  "loss": "CE (effective-number cw β 0.999, ls 0.05) + 5·SmoothL1 β 0.1 (salary)",
+  "optimizer": "AdamW lr 3e-4, clip 1.0",
+  "l1": "none",
+  "l2": "weight_decay 1e-2",
+  "dropout": "spatial 0.2 before RNN; 0.3 before last Linear of each head",
+  "bias": "on (PyTorch default)"
+ }
+}

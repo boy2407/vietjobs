@@ -1,0 +1,58 @@
+{
+ "kind": "cnn",
+ "title": "MultiTaskRnn · CafeBERT (mô hình chốt)",
+ "input": "T×1024",
+ "output": "16 | 1",
+ "blocks": [
+  {
+   "type": "embed",
+   "label": "CafeBERT",
+   "out": "T×1024"
+  },
+  {
+   "type": "dropout",
+   "label": "SpDrop",
+   "out": "T×1024",
+   "dropout": 0.2
+  },
+  {
+   "type": "other",
+   "label": "GRU‖LSTM",
+   "out": "2×T×512"
+  },
+  {
+   "type": "conv",
+   "label": "Conv k3",
+   "out": "2×64×T"
+  },
+  {
+   "type": "pool",
+   "label": "avg‖max",
+   "out": "256"
+  },
+  {
+   "type": "norm",
+   "label": "LN",
+   "out": "256"
+  },
+  {
+   "type": "fc",
+   "label": "FC",
+   "out": "256",
+   "dropout": 0.3
+  },
+  {
+   "type": "fc",
+   "label": "FC×2",
+   "out": "16 | 1"
+  }
+ ],
+ "training": {
+  "loss": "CE (cw β 0,999, ls 0,05) + 5·SmoothL1 β 0,1",
+  "optimizer": "AdamW lr 3e-4, clip 1,0, batch 256",
+  "l1": "none",
+  "l2": "weight_decay 0,01",
+  "dropout": "0,2 trước RNN; 0,3 trước lớp ra mỗi đầu",
+  "bias": "on (mặc định PyTorch)"
+ }
+}
