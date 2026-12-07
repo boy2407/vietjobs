@@ -18,28 +18,28 @@ chất lượng của chính hai trường này trở thành vấn đề.
 
 ## 1.2. Vấn đề nhãn ngành nghề nhiễu và tin không công bố lương
 
-Thứ nhất, nhãn ngành nghề không nhất quán. Cùng một loại công việc có thể mang nhãn
-ngành khác nhau tùy người đăng. Trong tệp gốc, 98 tin có tiêu đề chứa cụm "kinh doanh
-bất động sản". 43 tin trong số đó mang nhãn `kinh_doanh_bán_hàng_chăm_sóc_khách_hàng`,
-38 tin mang nhãn `xây_dựng_kiến_trúc_bất_động_sản`, số còn lại rơi vào tài chính và
-marketing. Tương tự, 5 tin có tiêu đề chứa "quản trị website": 3 tin được gán vào
-`nhóm_nghề_khác`, 2 tin vào marketing. Mô hình học từ dữ liệu này sẽ học cả sự không
-nhất quán đó.
+Thứ nhất, nhãn ngành nghề không nhất quán. Trong 30.279 tin của dữ liệu v3, có 75 tin
+có tiêu đề chứa cụm "kinh doanh bất động sản". Trong số này, 33 tin được gán vào nhóm
+kinh doanh, bán hàng, chăm sóc khách hàng; 29 tin vào nhóm xây dựng, kiến trúc, bất
+động sản; 8 tin vào nhóm tài chính; và 5 tin vào nhóm marketing. Một cụm từ chỉ cùng
+một loại công việc nhưng xuất hiện ở bốn nhóm nhãn. Tương tự, trong 5 tin có tiêu đề
+chứa cụm "quản trị website", 3 tin được gán vào nhóm nghề khác và 2 tin vào nhóm
+marketing. Mô hình học từ dữ liệu này vì vậy có thể học cả sự không nhất quán trong
+cách gán nhãn.
 
-Thứ hai, hơn một phần tư số tin không công bố mức lương. Đo trên tệp gốc 47.707 tin
-sau khi loại trùng, tỷ lệ tin có công bố lương là 71,5 %, tức 28,5 % số tin để trống.
+Thứ hai, nhiều tin không nêu mức lương. Trên tệp gốc gồm 47.707 tin sau khi loại trùng,
+71,5 % tin có công bố lương; 28,5 % còn lại không có thông tin lương.
 
-Thứ ba, việc thiếu lương không xảy ra ngẫu nhiên. Tỷ lệ công bố lương dao động từ
-58,6 % đến 76,5 % tùy ngành. Hệ số tương quan Pearson giữa tỷ lệ này và logarit cỡ lớp
-là 0,610. Ngành càng ít tin thì càng ít công bố lương. Các ngành nhỏ vì vậy vừa có ít
-mẫu để học phân loại, vừa có ít nhãn hơn cho bài toán lương.
+Thứ ba, tỷ lệ công bố lương khác nhau giữa các ngành. Trên cùng tệp gốc, tỷ lệ này nằm
+trong khoảng 58,6–76,5 %. Tỷ lệ công bố lương có tương quan dương với quy mô ngành
+(Pearson giữa tỷ lệ công bố và logarit số tin: 0,610). Điều này cho thấy các ngành ít tin
+thường có ít nhãn lương hơn. Chúng đồng thời có ít mẫu để mô hình học phân loại.
 
 Tự động phân loại ngành nghề và ước lượng mức lương từ chính nội dung văn bản của tin
 đăng vì vậy có ý nghĩa thực tiễn. Nó trả lại cho người tìm việc một điểm tham chiếu mà
 thị trường không tự cung cấp.
 
-> **Nguồn số liệu:** `artifacts/eda/title_labels.json` (`scripts/count_title_labels.py`,
-> tệp gốc 47.707 dòng, tiêu đề chuẩn hoá NFC và viết thường) ·
+> **Nguồn số liệu:** Đếm lại tiêu đề trên `splits-sal17-11c/{train,dev,test}.csv` sau khi ghép ba tập (30.279 tin; chuẩn hóa NFC và không phân biệt hoa thường); kết quả khớp `artifacts/eda/ch1-v3.json` (`title_examples`) ·
 > `artifacts/eda/summary.json` (`disclosure_rate` = 0,7146;
 > `per_category[*].disclosure_rate` từ 0,5855 đến 0,7649;
 > `distribution.size_vs_disclosure_pearson_logn` = 0,6097).
@@ -47,17 +47,21 @@ thị trường không tự cung cấp.
 ## 1.3. Phát biểu bài toán
 
 Đề tài giải quyết hai bài toán trên cùng một đầu vào là văn bản của một tin tuyển dụng
-tiếng Việt. Bài toán thứ nhất là phân loại ngành nghề, một bài toán phân loại đơn nhãn
-16 lớp. Bài toán thứ hai là ước lượng mức lương, một bài toán hồi quy. Hai bài toán
-được huấn luyện riêng lẻ trước, rồi cùng nhau trong một mô hình đa nhiệm.
+tiếng Việt: phân loại đơn nhãn vào 16 nhóm ngành và ước lượng mức lương bằng hồi quy.
+Thí nghiệm bắt đầu bằng các mô hình đơn nhiệm, sau đó huấn luyện chung hai bài toán
+trong một mô hình đa nhiệm. Tập nghiên cứu chỉ gồm tin có công bố lương; vì vậy đề tài
+không dự đoán việc tin có công bố lương hay không.
 
 ### 1.3.1. Đầu vào
 
-Một tin tuyển dụng gồm ba trường văn bản tự do:
+Một tin tuyển dụng gồm ba trường văn bản chính:
 
 - tiêu đề tin (`job_title`), tín hiệu ngành nghề mạnh nhất;
 - mô tả công việc (`description`), nguồn thông tin về cấp bậc và quy mô;
 - yêu cầu ứng viên (`requirements_text`), chứa kinh nghiệm, bằng cấp, ngoại ngữ.
+
+Tám trường phụ được ghép vào sau phần yêu cầu: địa điểm, bằng cấp, kỹ năng, ngôn ngữ,
+kinh nghiệm, giờ làm, hình thức làm việc và phúc lợi. Tổng cộng mô hình đọc 11 cột.
 
 Mọi con số lương xuất hiện trong văn bản được che đi trước khi đưa vào mô hình lương,
 để mô hình không đọc được đáp án ngay trong đầu vào.
@@ -83,26 +87,23 @@ ngành.
 
 ## 1.4. Những thách thức của đề tài
 
-- **Dữ liệu lệch lớp mạnh.** Lớp lớn nhất (kinh doanh – bán hàng, 8.213 tin) gấp 25,5
-  lần lớp nhỏ nhất (nông nghiệp – năng lượng – môi trường). Một mô hình chỉ học các
+- **Dữ liệu lệch lớp mạnh.** Trong dữ liệu v3, lớp lớn nhất có 5.286 tin, gấp 28,9 lần
+  lớp nhỏ nhất (183 tin). Một mô hình chỉ học các
   lớp lớn vẫn có độ chính xác cao nhưng bỏ rơi phần đuôi.
-- **Nhãn nhiễu và các ngành chồng lấn.** Trên tập dev, mô hình chốt nhầm du lịch – nhà
-  hàng sang kinh doanh – bán hàng 122 lần, và nhầm theo chiều ngược lại 76 lần. Lỗi
-  lớn nhất của lớp thiết kế là sang xây dựng – kiến trúc (71 lần).
-- **Nhãn lương thiếu và lệch.** Nhãn lương chỉ có trên 71,5 % số tin. Phân bố lương
-  lệch phải mạnh (độ lệch 11,90), với một đuôi dài các tin lương rất cao.
+- **Nhãn nhiễu và các ngành chồng lấn.** Nhãn do người đăng tự chọn. Trong train v3,
+  nhiều nhóm có cùng văn bản nhưng khác nhãn; năm cặp ngành có nhiều nhóm xung đột nhất
+  được phân tích ở Chương 3.
+- **Lương lệch và nhãn gần đúng.** Dữ liệu v3 chỉ giữ tin có công bố lương; 93,0 %
+  trong số này nêu một khoảng lương. Độ lệch lương thô là 12,15.
 - **Ngành nghề gần như không nói gì về lương.** Nhãn ngành chỉ giải thích 3,2 % biến
   thiên của log-lương. Mô hình lương vì vậy phải đọc tín hiệu từ chính văn bản.
-- **Văn bản tiếng Việt không đồng nhất.** 2.148 tiêu đề (4,50 %) không mang dấu thanh
-  nào. 3.436 mô tả (7,2 %) chứa ít nhất một từ viết tắt trong bảng viết tắt của đề tài.
-  Ranh giới từ tiếng Việt không trùng với khoảng trắng.
+- **Tin dài.** Sau khi ghép 11 cột, văn bản vượt giới hạn đầu vào của nhiều bộ mã hóa;
+  vì vậy đề tài so sánh cắt bỏ với chia đoạn ở Chương 4.
 
-> **Nguồn số liệu:** `artifacts/eda/summary.json` (`class_counts`, `imbalance_ratio` =
-> 25,51, `smallest_class`, `disclosure_rate`, `salary.skew` = 11,90,
-> `variance.eta_squared_log` = 0,0317) ·
-> `artifacts/dl-mtl-caf-rnn-b01-cw-s42-v2/predictions_dev.parquet` (ma trận nhầm lẫn
-> trên 3.812 tin dev) · [02-vietnamese-nlp.md](../02-vietnamese-nlp.md) bảng chín bước
-> (bước 3 và bước 6).
+> **Nguồn số liệu:** `artifacts/eda/ch1-v3.json` (`class_counts`, `imbalance_ratio` =
+> 28,885, `salary_skew_raw` = 12,150, `salary_is_range_share` = 0,930,
+> `eta2_category_logsalary` = 0,032; phạm vi: train + dev + test của v3) ·
+> `artifacts/eda/t24-conflict-groups.json` (các cặp nhãn xung đột trên train v3).
 
 ## 1.5. Mục tiêu của đề tài
 
@@ -115,76 +116,62 @@ mức lương từ nội dung tin tuyển dụng tiếng Việt.
    luyện cho tiếng Việt.
 2. Thử lần lượt đầu mạng Dense, đầu mạng RNN và mô hình đa nhiệm trên các bộ mã hóa
    khác nhau, để chọn ra cấu hình tốt nhất trên tập dev.
-3. Đối chiếu các mô hình với mốc cơ sở không dùng mô hình, và với phép dò tuyến tính
-   trên vectơ của PhoBERT và CafeBERT.
-4. Đánh giá mô hình chốt trên tập kiểm tra và trên một bộ dữ liệu ngoài.
+3. Đối chiếu các mô hình với mốc cơ sở không dùng mô hình và đầu dò tuyến tính trên
+   cùng vectơ CafeBERT.
+4. Chọn mô hình bằng tập dev và báo cáo kết quả của mô hình chốt.
 
 ## 1.6. Đối tượng và phạm vi nghiên cứu
 
 **Đối tượng nghiên cứu** là nội dung văn bản của tin tuyển dụng tiếng Việt, và mối
 liên hệ giữa nội dung đó với ngành nghề và mức lương của vị trí.
 
-**Phạm vi dữ liệu:** 48.092 tin thô, còn 47.707 tin sau khi loại trùng khớp hoàn toàn,
-thuộc 16 nhóm ngành nghề. Đơn vị lương là triệu đồng mỗi tháng. Dữ liệu được chia hai
-tầng: train:test = 8:2, sau đó train:dev = 9:1, được 34.354 / 3.812 / 9.541 tin.
+**Phạm vi dữ liệu:** VietJobs có 48.092 tin thô, còn 47.707 tin sau khi loại trùng
+khớp hoàn toàn. Sau khi loại các tin trùng 17 cột không phải nhãn nhưng xung đột nhãn
+ngành và chỉ giữ tin có công bố lương, dữ liệu v3 còn 30.279 tin thuộc 16 nhóm ngành.
+Chia theo nhóm với tỷ lệ train:test = 8:2, rồi train:dev = 9:1, thu được 21.801 / 2.422 /
+6.056 tin. Đơn vị lương là triệu đồng mỗi tháng.
 
-**Phạm vi mô hình:** các bộ mã hóa được giữ đóng băng trọng số. Chỉ phần đầu mạng phía
-sau được huấn luyện. Mô hình chỉ đọc ba trường văn bản ở §1.3.1.
+**Phạm vi mô hình:** các bộ mã hóa được giữ đóng băng trọng số; phần đầu mạng được
+huấn luyện. Mô hình đọc 11 cột văn bản như mô tả ở §1.3.1.
 
 > **Nguồn số liệu:** `data/processed/manifest.json` (`source_rows` = 48.092,
-> `rows_after_exact_dedup` = 47.707, `split_test_fraction` = 0,2,
-> `split_dev_fraction` = 0,1, `splits.{train,dev,test}.rows`, `salary_unit`).
+> `rows_after_exact_dedup` = 47.707) ·
+> `data/processed/splits-sal17-11c/build_meta.json` (quy tắc dựng v3) ·
+> `artifacts/eda/ch3-v3.json` (`rows` = 21.801 / 2.422 / 6.056) ·
+> `artifacts/eda/ch1-v3.json` (`n_rows` = 30.279).
 
 ## 1.7. Phương pháp nghiên cứu
 
-Đề tài đi theo quy trình thực nghiệm ba giai đoạn.
-
-- **Giai đoạn 1** dựng đầu mạng Dense trên vectơ PhoBERT làm mô hình nền.
-- **Giai đoạn 2** giữ đầu Dense và thay lần lượt các bộ mã hóa PhoBERT, CafeBERT,
-  ViSoBERT, XLM-R, BamiBERT để so sánh chất lượng biểu diễn.
-- **Giai đoạn 3** thay đầu Dense bằng đầu RNN đọc trực tiếp chuỗi token: hai nhánh
-  BiGRU và BiLSTM song song, mỗi nhánh có một lớp tích chập. Giai đoạn này cũng gộp hai
-  bài toán vào một mô hình đa nhiệm.
-
-Mọi lựa chọn mô hình và siêu tham số đều dựa trên tập dev. Tập test không dùng để chọn
-mô hình. Các cấu hình trên bảng kết quả được chấm trên test nhiều nhất một lần, từ
-checkpoint đã lưu, không huấn luyện lại. Số test được báo cáo kèm số dev, không thay cho số dev.
-
-Mỗi kết quả được so với hai tầng mốc: mốc ngây thơ không dùng mô hình, và phép dò tuyến
-tính trên chính vectơ biểu diễn.
+Đề tài thực nghiệm qua hai giai đoạn. Giai đoạn 1 so sánh đầu Dense trên vectơ của năm
+bộ mã hóa, đồng thời đánh giá cắt bỏ và chia đoạn cho tin dài. Giai đoạn 2 thay Dense
+bằng đầu RNN hai nhánh BiGRU và BiLSTM, rồi huấn luyện chung phân loại ngành và ước
+lượng lương trong mô hình đa nhiệm. Các lựa chọn được thực hiện trên dev và đối chiếu
+với mốc không dùng mô hình cùng đầu dò tuyến tính trên vectơ CafeBERT.
 
 ## 1.8. Những đóng góp của đề tài
 
-1. **Một mô hình đa nhiệm cho cả hai bài toán.** Mô hình chốt là một lần huấn luyện
-   mô hình đa nhiệm CafeBERT với đầu RNN. Lần huấn luyện này lưu hai checkpoint: một
-   checkpoint chọn theo macro-F1 trên dev cho đầu phân loại, một checkpoint chọn theo
-   MAE trên dev cho đầu lương.
-   - Đầu phân loại đạt macro-F1 0,6322 trên dev và 0,6278 trên test.
-   - Đầu lương đạt MAE 3,70 triệu trên dev và 3,92 triệu trên test. Trên dev, con số
-     này thấp hơn 35,0 % so với MAE 5,70 triệu của mốc đoán trung vị.
-2. **So sánh năm bộ mã hóa trên cùng một cấu hình.** Trên dev, CafeBERT có macro-F1
-   cao nhất trong năm bộ mã hóa, và được chọn theo tiêu chí đó. Về MAE, CafeBERT đứng
-   thứ ba, sau PhoBERT (3,65) và BamiBERT (3,66).
-3. **Một quy trình xử lý tiếng Việt có số đo cho từng bước.** Mỗi bước trên đường vào
-   bộ mã hóa đều có số đo trên chính dữ liệu, cho biết nó thay đổi bao nhiêu dòng.
-4. **Một phép đo giới hạn của bài toán lương.** Nhãn ngành nghề chỉ giải thích 3,2 %
-   biến thiên của log-lương.
-5. **Một giao thức thực nghiệm chống rò rỉ dữ liệu.** Số lương trong văn bản đầu vào
-   được che. Dữ liệu được chia theo nhóm tin đăng lại thay vì theo dòng, nên không nhóm
-   nào nằm ở hai tập. Phần tin gần trùng mà cách gom nhóm này bỏ sót được đo và báo cáo
-   riêng (§3.2).
+1. **Mô hình chốt cho hai bài toán.** Mô hình đa nhiệm CafeBERT + RNN đạt macro-F1
+   0,6425 và MAE 3,480 triệu trên dev. Chênh lệch macro-F1 dưới 0,008 được xem là hòa;
+   theo tiêu chí này, BamiBERT (0,6420; MAE 3,510 triệu) là phương án tương đương.
+   Mô hình đa nhiệm được chọn thay cho hai mô hình đơn nhiệm gần ngang nhau (phân loại
+   macro-F1 0,6406; lương MAE 3,540 triệu). Trên test, mô hình chốt đạt macro-F1 0,6262
+   và MAE 3,847 triệu. Điểm test này được ghi nhận là test-informed; việc chọn mô hình
+   vẫn dựa trên dev.
+2. **So sánh năm bộ mã hóa và các đầu mạng** trên cùng dữ liệu v3; CafeBERT dẫn đầu
+   trong các mô hình Dense và RNN đã so sánh.
+3. **Đo đặc điểm ảnh hưởng tới thiết kế:** lệch lớp 28,9:1, độ lệch lương 12,15 và
+   tỷ lệ ngành giải thích log-lương 3,2 %.
 
-> **Nguồn số liệu:** `artifacts/dl-mtl-caf-rnn-b01-cw-s42-v2/metrics.json`
-> (`metrics_cat.f1_macro` = 0,6322, `best_epoch` = 21; `metrics_sal.mae_trieu` = 3,700,
-> `best_epoch_sal` = 30; n = 3.812 / 2.698) · `…/metrics_test.json`
-> (`metrics_cat.f1_macro` = 0,6278; `metrics_sal.mae_trieu` = 3,923; n = 9.541 / 6.773) ·
-> `artifacts/eda/summary.json` (`floors.salary_global_median.mae` = 5,6955,
-> `variance.eta_squared_log` = 0,0317) · `metrics.json` của bốn run
-> `dl-mtl-{pho,xlm,vis,bam}-rnn-b01-cw-s42-v2` (macro-F1 và MAE trên dev).
+> **Nguồn số liệu:** `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics.json`
+> (`metrics_cat.f1_macro` = 0,6425, `metrics_sal.mae_trieu` = 3,4804; dev, n = 2.422) ·
+> `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics_test.json` (test, n = 6.056) ·
+> `artifacts/dl-mtl-bamibert-rnn-sal17chunk-h256-s42/metrics.json` (0,6420; MAE 3,510) ·
+> `artifacts/dl-mtl-cafebert-rnn-sal17chunk-s42/metrics.json` (0,6406; MAE 3,540) ·
+> `artifacts/eda/ch1-v3.json` (các phép đo mô tả v3).
 
 ## 1.9. Cấu trúc khóa luận
 
-Khóa luận gồm sáu chương.
+Khóa luận gồm năm chương, theo mục lục hiện tại.
 
 - **Chương 1 – Tổng quan:** bối cảnh, vấn đề, bài toán, thách thức, mục tiêu, phạm vi,
   phương pháp và đóng góp.
@@ -192,11 +179,9 @@ Khóa luận gồm sáu chương.
   hình ngôn ngữ tiền huấn luyện, các kiến trúc đầu mạng, học đa nhiệm và hàm mất mát.
 - **Chương 3 – Bộ dữ liệu VietJobs:** kiểm toán, làm sạch, chống rò rỉ, phân chia và
   phân tích khám phá dữ liệu.
-- **Chương 4 – Cài đặt thử nghiệm:** độ đo, tiền xử lý, mốc cơ sở và cấu hình các mô
-  hình.
-- **Chương 5 – Các kết quả thử nghiệm:** ba giai đoạn thử nghiệm dẫn tới mô hình chốt,
-  phân tích lỗi và đánh giá ngoài.
-- **Chương 6 – Kết luận và hướng phát triển.**
+- **Chương 4 – Cài đặt thử nghiệm và kết quả:** độ đo, thiết lập, các giai đoạn so sánh,
+  mô hình chốt và phân tích lỗi.
+- **Chương 5 – Kết luận và hướng phát triển.**
 
 ---
 
