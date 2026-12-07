@@ -22,8 +22,8 @@ chuyển sang `xong` khi mọi con số trong chương đã có nguồn đo th�
 | # | File | Chương | Trạng thái | Nguồn số liệu |
 |---|---|---|---|---|
 | 0 | [01-phan-dau.md](01-phan-dau.md) | Bìa · Lời cảm ơn · Danh mục · Tóm tắt | **bản thảo** | tổng hợp từ các chương |
-| 1 | [02-chuong-1-gioi-thieu.md](02-chuong-1-gioi-thieu.md) | Tổng quan | **chờ tác giả duyệt** (bản Doc 22/11 + sửa 2026-11-23) | đề cương · [01](../01-data-audit.md) · [05](../05-phan-tich-du-lieu.md) |
-| 2 | [03-chuong-2-tong-quan.md](03-chuong-2-tong-quan.md) | Cơ sở lý thuyết | **chờ tác giả duyệt** (bản Doc 23/11 + sửa 2026-11-23) | số của [13], [14] đối chiếu với bản PDF |
+| 1 | [02-chuong-1-gioi-thieu.md](02-chuong-1-gioi-thieu.md) | Tổng quan | **đã cập nhật trong repo 2026-12-04; chờ đồng bộ lý do chọn mô hình vào Doc và tác giả duyệt** | `artifacts/eda/ch1-v3.json` · `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics.json` · ADR 0001 |
+| 2 | [03-chuong-2-tong-quan.md](03-chuong-2-tong-quan.md) | Cơ sở lý thuyết | **Đã cập nhật phần hàm mất mát ngày 2026-12-07: 12 công thức và Bảng 2.2; Doc §2.3 tương ứng repo §2.5. Cấu trúc toàn chương chưa đồng nhất (T36).** | mã loss và artifact v3; số của [13], [14] đối chiếu với bản PDF |
 | 3 | [04-chuong-3-phuong-phap.md](04-chuong-3-phuong-phap.md) | Dữ liệu và hệ thống đề xuất | **khớp Doc** (chép lại từ Doc 2026-12-07, T37: 3.1–3.4, §3.2 gom ba tiểu mục) | [01](../01-data-audit.md) · [02](../02-vietnamese-nlp.md) · [03](../03-protocol.md) · [06](../06-baseline-dl.md) |
 | 4 | [05-chuong-4-thuc-nghiem.md](05-chuong-4-thuc-nghiem.md) | Thực nghiệm và đánh giá | **bản thảo · phân tích lỗi §4.5 chờ T2.1** | [04-results.md](../04-results.md) — xem §3 |
 | 5 | [06-chuong-5-he-thong.md](06-chuong-5-he-thong.md) | Cài đặt mã nguồn thực nghiệm | **xong bản thảo** | [08](../08-ma-nguon.md) · `pytest -q` |

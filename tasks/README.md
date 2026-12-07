@@ -18,7 +18,7 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T23 | Split `splits-sal17`: tin có lương, bỏ trùng 17 cột khác nhãn, chia lại 8:2→9:1 ([sheet](T23-split-sal17.md)) | doing | Claude (main session) | 2026-11-24 |
 | T23-train | Retrain 6 structures × 5 encoders on `splits-sal17-11c` (90 runs, Dense 5 seeds, shared hyper-parameters, test + ext37k), one vast rental ≤ 15 USD ([sheet](T23-train-lai.md)) | todo (author rents rental 28) | Claude (main session) | 2026-11-24 |
 | T24 | Label-noise ceiling and error sources on `splits-sal17-11c` (ceiling ≈ 0.81, five class pairs) ([sheet](T24-tran-nhan-11c.md)) | doing (T24.2: author decides) | Claude (main session) | 2026-11-26 |
-| T25 | Sắp lại mục lục khóa luận theo ghi chú đỏ, viết lại theo v3 — khung chờ review ([sheet](T25-muc-luc-v3.md)) | doing (Ch1 xong, chờ viết Ch2) | Claude (main session) | 2026-12-02 |
+| T25 | Sắp lại mục lục khóa luận theo ghi chú đỏ, viết lại theo v3 ([sheet](T25-muc-luc-v3.md)) | doing (Rule 15; đã đối chiếu phần hàm mất mát sau sáu chỉnh sửa; Doc §2.3 và repo §2.5, còn chèn phương trình; Ch1 còn lệch Doc; Ch3 đang review) | Codex (main session) | 2026-12-04 |
 | T26 | Tuần 9 làm lại trên dữ liệu sạch v3 bằng CafeBERT MTL-RNN, tab "Tuần 9 - V3", đổi Rule 8 ([sheet](T26-tuan9-v3-cafebert.md)) | done | Claude (main session) | 2026-11-30 |
 | T27 | Đo lại phân tích dữ liệu trên dữ liệu sạch v3 theo Rule 8 mới ([sheet](T27-eda-v3.md)) | doing (mục 3.3 đã lên Doc; còn `docs/05`, `analyze_data.py`) | Claude (main session) | 2026-12-07 |
 | T28 | Chấm test + ext37k cho 90 run v3 trên vast.ai (gộp T23.6, T23.6b, T23.11, T23.11b) ([sheet](T28-cham-test-vast.md)) | doing (đã chấm 165 run, đang ghi sổ) | Claude | 2026-12-02 |
@@ -28,5 +28,8 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T32 | MTL RNN h256 / conv 64 cho PhoBERT, XLM-R, ViSoBERT, BamiBERT trên v3, chẩn đoán sau T30 ([sheet](T32-mtl-rnn-h256-4enc.md)) | doing (Đợt 31 đang chạy) | Claude | 2026-12-03 |
 | T33 | Lỗ hổng che lương: 188/30.279 tin v3 còn lộ mức lương, ext37k 1/6.161 — ghi thành hạn chế trong nháp 3.2.3 ([sheet](T33-lo-che-luong.md)) | done | Claude (main session) | 2026-12-04 |
 | T34 | Chốt mô hình cho đề tài (CafeBERT MTL RNN h256, v3, bỏ `disclosed`) và các việc kéo theo: probe v3, sửa Chương 1, §6.3 ([sheet](T34-chot-mo-hinh.md)) | doing (probe xong; còn sửa Doc) | Claude (main session) | 2026-12-04 |
+| T35 | Sheet từng tháng: bỏ danh sách nhân viên và cột số việc ([sheet](T35-calme-nails-payroll.md)) | done | Codex (main session) | 2026-12-07 |
 | T36 | Viết lại mục hàm mất mát (Doc §2.3) và xuất hình công thức ([sheet](T36-ham-mat-mat.md)) | doing (2.3 bản chỉ bằng lời đã lên Doc; chờ tác giả đánh số tiểu mục, cập nhật mục lục) | Claude (main session) | 2026-12-07 |
 | T37 | Trình bày lại mục 3.2 Tiền xử lý: bỏ bảng năm bước, gom ba tiểu mục theo mục đích ([sheet](T37-trinh-bay-lai-3-2.md)) | done | Claude (main session) | 2026-12-07 |
+| T38 | Làm rõ mục 3.1, chuyển chi tiết đọc tệp xuống Phụ lục B ([sheet](T38-sua-muc-3-1.md)) | done | Codex (main session) | 2026-12-07 |
+| T39 | Cập nhật lời mở đầu Chương 3 ([sheet](T39-mo-dau-chuong-3.md)) | done | Codex (main session) | 2026-12-07 |

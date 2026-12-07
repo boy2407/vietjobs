@@ -26,6 +26,8 @@ khớp với quyết định đó.
 - [x] `docs/adr/0001-mo-hinh-chot.md`
 - [x] Linear probe CafeBERT trên v3, phân loại và lương (Rule 12; CPU): F1-macro 0,5943,
       MAE 4,20 triệu (`docs/06` §5.11)
+- [x] Cập nhật bản repo Chương 1 theo mô hình h256, số liệu dev và quy tắc hòa 0,008
+- [ ] Bổ sung lý do chọn mô hình chốt vào Chương 1 của Google Doc; chờ Google Docs editor connector
 - [ ] Viết mốc probe v3 vào Doc ở §4.7.3 (mục lục T25) khi viết cả §4.7 — bản nháp ở dưới.
       Doc hiện chưa có §4.7 (Chương 4 chỉ có §4.6); tác giả chọn chờ (2026-12-04)
 - [ ] Doc Phụ lục B: lệnh train còn bản h100 (`--hidden 100 --conv-channels 50`,
