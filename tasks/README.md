@@ -28,3 +28,4 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T32 | MTL RNN h256 / conv 64 cho PhoBERT, XLM-R, ViSoBERT, BamiBERT trên v3, chẩn đoán sau T30 ([sheet](T32-mtl-rnn-h256-4enc.md)) | doing (Đợt 31 đang chạy) | Claude | 2026-12-03 |
 | T33 | Lỗ hổng che lương: 188/30.279 tin v3 còn lộ mức lương, ext37k 1/6.161 — ghi thành hạn chế trong nháp 3.2.3 ([sheet](T33-lo-che-luong.md)) | done | Claude (main session) | 2026-12-04 |
 | T34 | Chốt mô hình cho đề tài (CafeBERT MTL RNN h256, v3, bỏ `disclosed`) và các việc kéo theo: probe v3, sửa Chương 1, §6.3 ([sheet](T34-chot-mo-hinh.md)) | doing (probe xong; còn sửa Doc) | Claude (main session) | 2026-12-04 |
+| T36 | Viết lại mục hàm mất mát (Doc §2.3) và xuất hình công thức ([sheet](T36-ham-mat-mat.md)) | doing (2.3 bản chỉ bằng lời đã lên Doc; chờ tác giả đánh số tiểu mục, cập nhật mục lục) | Claude (main session) | 2026-12-07 |
