@@ -12,7 +12,7 @@ không chữ dẫn in đậm.
 - [x] Ghi lên Doc: sao lưu, thay thân 3.2, tiêu đề con và mục lục, đánh số lại bảng và dẫn chiếu.
 - [x] Đọc lại Doc (API) và PDF (trang 19–21 của bản xuất).
 - [ ] Tác giả cập nhật mục lục và danh mục bảng tự động trên Doc (nút làm mới trong giao diện).
-- [ ] Đồng bộ `docs/bao-cao/04-chuong-3-phuong-phap.md` (Rule 15).
+- [x] Đồng bộ `docs/bao-cao/04-chuong-3-phuong-phap.md` (Rule 15): chép lại cả Chương 3 từ Doc.
 
 ## Thay đổi so với bản Doc
 
@@ -152,3 +152,5 @@ Sao lưu trước khi ghi: Doc `1I2c-7fUTR7rfZhuvArW15dTsFu8lpY2q2vZqjmSmAHA`.
 
 - 2026-12-07 — Tạo task, viết nháp (Claude, main session).
 - 2026-12-07 — Tác giả duyệt; ghi lên Doc (sao lưu ở trên), đánh số lại Bảng 3.3–3.10 → 3.2–3.9, dẫn chiếu mục 3.2.x, ba dòng mục lục. Đọc lại qua API và PDF: đúng bố cục. Còn đồng bộ chương 3 trong repo.
+- 2026-12-07 — Rule 15: chương 3 repo trước đó còn bố cục cũ (3.1–3.5, Bộ dữ liệu VietJobs), nên chép lại cả chương từ Doc (3.1–3.4), thêm khối nguồn số liệu lấy từ T29 và hình eda-06 cho Hình 3.1. Đối chiếu từng dòng chữ repo với Doc: 141/141 dòng khớp. Bảng điều khiển ghi "khớp Doc". Chương 4 và 6 trong repo còn dẫn số mục cũ của chương 3 (§3.5, §3.7, Bảng 3.6…); chưa sửa vì đó là nháp chương 4 cũ.
+- 2026-12-07 — Phát hiện trên Doc: mục 3.4.1 còn câu "Mô hình học bằng hàm mất mát (2.1)" nhưng công thức (2.1) đã bỏ ở T36; chờ tác giả quyết.
