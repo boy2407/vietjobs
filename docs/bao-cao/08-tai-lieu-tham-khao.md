@@ -117,7 +117,30 @@ classification evaluation benchmark and BERTology models for Vietnamese," in *Pr
 36th Pacific Asia Conf. Language, Information and Computation (PACLIC)*, Manila,
 Philippines, 2022, pp. 282–291.
 
-> **Nguồn mục tham khảo:** [13], [14] đọc từ trang đầu bản PDF arXiv; [15]–[18] đọc
+### Nhãn không chắc chắn và hàm mất mát
+
+[20] W. Wan, C. B. Ge, M. C. Friesen, S. J. Locke, D. E. Russ, I. Burstyn *et al.*,
+"Automated coding of job descriptions from a general population study: Overview of
+existing tools, their application and comparison," *Annals of Work Exposures and
+Health*, vol. 67, no. 5, pp. 663–672, 2023, doi: 10.1093/annweh/wxad002.
+
+[21] T. Gneiting and A. E. Raftery, "Strictly proper scoring rules, prediction, and
+estimation," *Journal of the American Statistical Association*, vol. 102, no. 477,
+pp. 359–378, 2007, doi: 10.1198/016214506000001437.
+
+[22] J. C. Peterson, R. M. Battleday, T. L. Griffiths, and O. Russakovsky, "Human
+uncertainty makes classification more robust," in *Proc. IEEE/CVF Int. Conf. Computer
+Vision (ICCV)*, 2019, pp. 9616–9625, doi: 10.1109/ICCV.2019.00971.
+
+[23] A. Uma, T. Fornaciari, D. Hovy, S. Paun, B. Plank, and M. Poesio, "A case for soft
+loss functions," in *Proc. AAAI Conf. Human Computation and Crowdsourcing (HCOMP)*,
+vol. 8, no. 1, 2020, pp. 173–177, doi: 10.1609/hcomp.v8i1.7478.
+
+> **Nguồn mục tham khảo:** [20]–[23] lấy từ ghi chép đã mở đọc trong
+> `research_notes/Nhãn mâu thuẫn tin đăng lại/` (`occupation_coding.md`, `taxonomy.md`,
+> `methods.md`), 2026-12-07; trước đó Doc ghi các số này là [23], [27], [25], [26].
+>
+> **Nguồn mục tham khảo (tiếp):** [13], [14] đọc từ trang đầu bản PDF arXiv; [15]–[18] đọc
 > từ trang arXiv, ACL Anthology và trang mô hình Hugging Face (2026-11-22). Số trang
 > của [15] lấy từ bibtex trên trang mô hình CafeBERT. [19] đọc toàn văn (2026-11-27);
 > thông tin mục lấy từ ACL Anthology `2022.paclic-1.31` (2026-12-01).
