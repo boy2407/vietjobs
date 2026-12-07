@@ -517,6 +517,36 @@ training run" row of the Rule 1 table, and item 8 of `TASKS.md` §3.
 Changing this rule means editing **two** places: this rule and the `vast/` row
 of the layout table in §2.
 
+## Rule 15 — keep the repo manuscript and Google Doc in sync
+
+`docs/bao-cao/` and the thesis Google Doc are two copies of one manuscript. Their
+visible content must match: table of contents, chapter and section headings,
+prose, numbers, tables, figure captions, citations, and cross-references. Markdown
+syntax and native Google Docs formatting may differ; the manuscript content may
+not. The author may still revise the structure, so a previous sync check is not
+permanent.
+
+Whenever either copy changes:
+
+1. Read both current copies and mirror the approved change in the other copy in
+   the same working session. Preserve author edits; if the same passage differs
+   in both copies, record the conflict and ask which version to keep rather than
+   overwriting either one.
+2. For any chapter added, removed, renamed, reordered, split, or merged, update
+   the table of contents and Chapter 1 §1.10 (`Cấu trúc khóa luận`) together.
+   Check both against the actual chapter headings; do not describe planned
+   chapters as settled. Update cross-references and
+   `docs/bao-cao/00-index.md` when affected.
+3. Leave chapters under author review untouched. After the author approves a
+   revision, mirror that approved version and check both copies again.
+4. Record which chapters were compared, the result, and the check date in the
+   active thesis task sheet. A chapter is not reported as synchronized until
+   both copies have been compared at the same revision.
+
+Before reporting a thesis edit as complete, read the current table of contents
+and §1.10 together, confirm their chapter count, names, and order, and verify
+that the corresponding content in the repo and Google Doc matches.
+
 ---
 
 ## 3. Code style
