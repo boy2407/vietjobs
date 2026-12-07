@@ -20,7 +20,7 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T24 | Label-noise ceiling and error sources on `splits-sal17-11c` (ceiling ≈ 0.81, five class pairs) ([sheet](T24-tran-nhan-11c.md)) | doing (T24.2: author decides) | Claude (main session) | 2026-11-26 |
 | T25 | Sắp lại mục lục khóa luận theo ghi chú đỏ, viết lại theo v3 — khung chờ review ([sheet](T25-muc-luc-v3.md)) | doing (Ch1 xong, chờ viết Ch2) | Claude (main session) | 2026-12-02 |
 | T26 | Tuần 9 làm lại trên dữ liệu sạch v3 bằng CafeBERT MTL-RNN, tab "Tuần 9 - V3", đổi Rule 8 ([sheet](T26-tuan9-v3-cafebert.md)) | done | Claude (main session) | 2026-11-30 |
-| T27 | Đo lại phân tích dữ liệu trên dữ liệu sạch v3 theo Rule 8 mới ([sheet](T27-eda-v3.md)) | todo | Claude (main session) | 2026-11-30 |
+| T27 | Đo lại phân tích dữ liệu trên dữ liệu sạch v3 theo Rule 8 mới ([sheet](T27-eda-v3.md)) | doing (mục 3.3 đã lên Doc; còn `docs/05`, `analyze_data.py`) | Claude (main session) | 2026-12-07 |
 | T28 | Chấm test + ext37k cho 90 run v3 trên vast.ai (gộp T23.6, T23.6b, T23.11, T23.11b) ([sheet](T28-cham-test-vast.md)) | doing (đã chấm 165 run, đang ghi sổ) | Claude | 2026-12-02 |
 | T29 | Course concepts into the thesis + presentation summary ([sheet](T29-khai-niem-khoa-hoc.md)) | doing (Ch.3 written to the Doc, author review) | Claude (main session) | 2026-12-04 |
 | T30 | MTL RNN CafeBERT v3 hidden 256 / conv 64, chẩn đoán lệch lương ext37k ([sheet](T30-mtl-rnn-h256.md)) | doing | Claude | 2026-12-02 |
