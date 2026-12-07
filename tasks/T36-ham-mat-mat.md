@@ -93,3 +93,5 @@ tác giả yêu cầu tả CE, SmoothL1 và các trọng số đi kèm bằng l�
 - [x] Trích [8] Huber 1964 ở đoạn SmoothL1 (2.3.2): thêm câu "Đây là một dạng của hàm mất mát
   Huber [8]." trên Doc (khớp 1 lần) và nháp. Thứ tự số chưa theo lần xuất hiện đầu ([8] đứng sau
   [20]–[23]); xếp lại khi lắp bản cuối như `08-tai-lieu-tham-khao.md` đã ghi.
+- [x] Bỏ in đậm 8 chữ dẫn đầu đoạn trong 2.3 theo yêu cầu tác giả (Doc và nháp); tiêu đề con và
+  hàng tiêu đề Bảng 2.1 giữ in đậm.
