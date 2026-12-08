@@ -32,12 +32,12 @@ Chương này trình bày bộ dữ liệu VietJobs và hệ thống phân loạ
 |---|---|---|
 | Văn bản | tiêu đề, mô tả, yêu cầu | Đầu vào (3 cột) |
 | Trường phụ | địa điểm, bằng cấp, kỹ năng kỹ thuật, ngôn ngữ, kinh nghiệm, giờ làm, hợp đồng, phúc lợi | Đầu vào (8 cột), nối sau yêu cầu |
-| Không dùng | soft_skills, country | Bỏ |
+| Không dùng | soft_skills, country, salary (chuỗi lương gốc), salary_avg | Bỏ |
 | Nhãn | category, salary_mid (trung điểm của salary_min và salary_max) | Đáp án |
 
-Từ các trường trong Bảng 3.1, mô hình đọc 11 cột đầu vào, gồm ba trường văn bản chính và tám trường phụ. Các trường này được ghép thành một chuỗi theo mục 3.2.2. Nhãn ngành nghề lấy từ cột category; nhãn lương được tính từ khoảng lương công bố trong tin theo mục 3.2.1.
+Cách ghép 11 cột đầu vào được trình bày ở mục 3.2.2; cách tính nhãn lương ở mục 3.2.1.
 
-Mức độ đầy đủ của các trường phụ được kiểm tra trên bộ dữ liệu sau làm sạch, gồm 30.279 tin (mục 3.2). Địa điểm, kinh nghiệm và hình thức hợp đồng có ở mọi tin. Tỷ lệ điền của bằng cấp là 99,09 %, giờ làm là 90,99 %, kỹ năng kỹ thuật là 86,6 % và ngôn ngữ là 21,44 %. Khi ghép đầu vào, trường trống được bỏ qua.
+Mức độ đầy đủ của các trường phụ được kiểm tra trên bộ dữ liệu sau làm sạch, gồm 30.279 tin (mục 3.2). Địa điểm, kinh nghiệm và hình thức hợp đồng có ở mọi tin. Tỷ lệ điền của bằng cấp là 99,09 %, giờ làm là 90,99 %, kỹ năng kỹ thuật là 86,60 % và ngôn ngữ là 21,44 %. Khi ghép đầu vào, trường trống được bỏ qua.
 
 ## 3.2. Tiền xử lý dữ liệu
 
