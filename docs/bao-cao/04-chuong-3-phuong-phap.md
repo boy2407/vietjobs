@@ -75,7 +75,7 @@ Các bộ mã hóa tách văn bản thành đơn vị con rồi tra trong bảng
 
 Thứ tự này là bắt buộc. Che lương chạy sau mở rộng viết tắt, vì “8tr” phải thành một con số trước khi che được. Che lương chạy trước tách từ, vì ký hiệu `<SALARY>` không được bị tách.
 
-Bước 2 và bước 3 chỉ áp cho ba trường chính; tám trường phụ đều được che lương ở bước 4. Ba trường chính giữ nguyên chữ hoa, vì các bộ tách token phân biệt hoa thường; các trường dạng danh sách (bằng cấp, kỹ năng kỹ thuật, phúc lợi) được đưa về chữ thường khi trải phẳng.
+Ba trường chính giữ nguyên chữ hoa, vì các bộ tách token phân biệt hoa thường; các trường dạng danh sách (bằng cấp, kỹ năng kỹ thuật, phúc lợi) được đưa về chữ thường khi trải phẳng.
 
 Chỉ PhoBERT được tách từ, vì PhoBERT học trên văn bản đã tách từ, còn bốn bộ mã hóa kia học trên văn bản chưa tách (mục 2.1). Tiêu đề đứng đầu chuỗi và phúc lợi đứng cuối, để phần nhận dạng nghề luôn nằm ở đoạn đầu. Bước 7 được mô tả ở mục 3.4.1.
 
