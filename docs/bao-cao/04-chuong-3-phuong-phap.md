@@ -32,7 +32,7 @@ Chương này trình bày bộ dữ liệu VietJobs và hệ thống phân loạ
 |---|---|---|
 | Văn bản | tiêu đề, mô tả, yêu cầu | Đầu vào (3 cột) |
 | Trường phụ | địa điểm, bằng cấp, kỹ năng kỹ thuật, ngôn ngữ, kinh nghiệm, giờ làm, hợp đồng, phúc lợi | Đầu vào (8 cột), nối sau yêu cầu |
-| Không dùng | soft_skills, country, salary (chuỗi lương gốc), salary_avg | Bỏ |
+| Không dùng | soft_skills, country, salary | Bỏ |
 | Nhãn | category, salary_mid (trung điểm của salary_min và salary_max) | Đáp án |
 
 Cách ghép 11 cột đầu vào được trình bày ở mục 3.2.2; cách tính nhãn lương ở mục 3.2.1.
