@@ -33,9 +33,9 @@ Chương này trình bày bộ dữ liệu VietJobs và hệ thống phân loạ
 | Văn bản | tiêu đề, mô tả, yêu cầu | Đầu vào (3 cột) |
 | Trường phụ | địa điểm, bằng cấp, kỹ năng kỹ thuật, ngôn ngữ, kinh nghiệm, giờ làm, hợp đồng, phúc lợi | Đầu vào (8 cột), nối sau yêu cầu |
 | Không dùng | soft_skills, country, salary | Bỏ |
-| Nhãn | category, salary_mid (trung điểm của salary_min và salary_max) | Đáp án |
+| Nhãn | category, salary_avg, tính lại thành salary_mid (trung điểm của salary_min và salary_max) | Đáp án |
 
-Tệp gốc còn cột salary_avg, là trung điểm của khoảng lương đã làm tròn xuống; đề tài tính lại trung điểm từ salary_min và salary_max thành salary_mid để giữ phần lẻ. Cách ghép 11 cột đầu vào được trình bày ở mục 3.2.2; cách tính nhãn lương ở mục 3.2.1.
+Cách ghép 11 cột đầu vào được trình bày ở mục 3.2.2; cách tính nhãn lương ở mục 3.2.1.
 
 Mức độ đầy đủ của các trường phụ được kiểm tra trên bộ dữ liệu sau làm sạch, gồm 30.279 tin (mục 3.2). Địa điểm, kinh nghiệm và hình thức hợp đồng có ở mọi tin. Tỷ lệ điền của bằng cấp là 99,09 %, giờ làm là 90,99 %, kỹ năng kỹ thuật là 86,60 % và ngôn ngữ là 21,44 %. Khi ghép đầu vào, trường trống được bỏ qua.
 
