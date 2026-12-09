@@ -10,7 +10,8 @@ Cách sửa:
 - Ghi dưới một ý "  > ..." để ghi chú riêng cho ý đó.
 - Sửa dòng đề mục để đổi tên mục; thêm dòng "## ..." để thêm mục.
 
-> Hướng chung:
+> Hướng chung: Chương chỉ nói về dữ liệu và hệ thống. Không phân tích kết quả chạy mô hình ở đây; phần đó để Chương 4. Chỉ viết những gì tác giả đã hiểu và đã làm.
+> Không bao giờ ghi lại (tác giả đã bỏ): nhóm tin giống nhau trên 11 cột nhưng khác nhãn (507 nhóm / 1.034 tin) và ví dụ đi kèm; hạt giống 20260826; tin đăng lại xếp chung một tập và số tin đăng lại theo tập; 14 dòng nhóm nghề khác trong dev; kiểm định χ² giữa các tập; bảng tỷ lệ tin theo tập của các ngành (Bảng 3.4 cũ); mốc luôn đoán lớp lớn nhất; epoch tốt nhất của từng đầu ra; việc sửa nhãn lương của 47 tin chỉ ghi một mức; các tham chiếu sang kết quả chạy ở Chương 4.
 
 ## Mở đầu chương
 > Hướng:
@@ -33,28 +34,21 @@ Cách sửa:
 - [3.2-2] Văn bản được đưa về dạng bộ mã hóa đọc, rồi dữ liệu chia thành ba tập; mọi mô hình ở Chương 4 dùng bộ này.
 
 ### 3.2.1. Làm sạch dòng và nhãn
-> Hướng:
+> Hướng: Chỉ kể hai bước bỏ tin: trùng 18 cột, rồi trùng 17 cột nhưng khác category. Bước giữ tin có công bố lương nêu ngắn; số liệu công bố lương chuyển sang mục 3.3.4.
 - [3.2.1-1] Ba bước bỏ dòng chạy theo thứ tự; nhãn lương được sửa xen giữa, không bỏ dòng.
 - [3.2.1-2] Bước 1 xóa dòng trùng trên cả 18 cột, vì dòng lặp không thêm thông tin và có thể rơi vào cả train lẫn test.
 - [3.2.1-3] Bước 1 xóa 385 dòng, còn 47.707 dòng (nguồn: chưa ghi).
-- [3.2.1-4] Nhãn lương là trung điểm khoảng lương; 47 tin chỉ ghi một mức (45 chỉ ghi tối đa, 2 chỉ ghi tối thiểu) dùng mức đó cho cả hai đầu (nguồn: chưa ghi).
 - [3.2.1-5] Bước 2 bỏ tin xung đột nhãn: giống hệt trên 17 cột không phải nhãn nhưng khác nhãn ngành; bỏ cả nhóm vì không biết nhãn nào đúng.
 - [3.2.1-6] Bước 2 bỏ 5.220 tin, còn 42.487 tin (nguồn: chưa ghi).
-- [3.2.1-7] Trên chuỗi 11 cột mô hình đọc, train vẫn còn 507 nhóm tin giống hệt nhưng khác nhãn, gồm 1.034 tin, 4,7 % train (nguồn: chưa ghi).
-- [3.2.1-8] Ví dụ: hai tin "Chuyên Viên Tư Vấn Tuyển Sinh" cùng nội dung, một tin giáo dục – đào tạo, một tin kinh doanh – bán hàng.
-- [3.2.1-9] Đề tài giữ các tin này, không gán lại nhãn, để cải thiện chỉ đến từ mô hình; liên hệ với lỗi ở mục 4.8.1, bốn cách giảm ảnh hưởng ở mục 4.6.
 - [3.2.1-10] Bước 3 chỉ giữ tin có công bố lương, vì tin không công bố không có nhãn lương.
-- [3.2.1-11] Trên 47.707 tin, 34.093 tin có công bố lương, tức 71,5 % (nguồn: chưa ghi).
 - [3.2.1-12] Giữ chung một tập tin cho hai bài toán để cùng dữ liệu học và chấm, và mô hình đa nhiệm (mục 2.2.3) không phải bỏ trống nhãn lương.
 - [3.2.1-13] Bước 3 bỏ 12.208 tin, còn 30.279 tin, đủ 16 nhóm ngành (nguồn: chưa ghi).
-- [3.2.1-14] Cái giá là phạm vi hẹp lại: tỷ lệ công bố từ 58,6 % (nhóm nghề khác) đến 76,5 % (du lịch – nhà hàng) (nguồn: chưa ghi).
-- [3.2.1-15] Ngành càng nhỏ càng ít công bố: Pearson giữa tỷ lệ công bố và log cỡ lớp là 0,610, p = 0,0122 (nguồn: chưa ghi).
-- [3.2.1-16] Vì vậy kết quả đề tài chỉ nói về tin có công bố lương.
 
 ### 3.2.2. Chuẩn bị văn bản đầu vào
 > Hướng:
 - [3.2.2-1] Bộ mã hóa tách đơn vị con và tra bảng nhúng học từ văn bản chuẩn hóa; văn bản lệch dạng không gây lỗi mà vỡ thành mảnh hiếm, cho vectơ kém hơn.
 - [3.2.2-2] Các bước đưa văn bản về đúng dạng bộ mã hóa đã học, theo thứ tự cố định, không bước nào bỏ dòng.
+- Các bước dùng chung cho cả năm bộ mã hóa; chỉ khác ở bước tách từ (chỉ PhoBERT) và độ dài tối đa ở bước 7.
 - [3.2.2-3] [Bảng 3.2] Bảy bước: NFC và gộp khoảng trắng; chuẩn hóa vị trí dấu thanh; mở rộng viết tắt; che số lương; tách từ (chỉ PhoBERT); ghép 11 cột, phúc lợi cuối; tách đơn vị con và chia đoạn.
 - [3.2.2-4] Thứ tự bắt buộc: che lương sau mở rộng viết tắt ("8tr" phải thành số trước), và trước tách từ (<SALARY> không bị tách).
 - [3.2.2-5] Ba trường chính giữ chữ hoa vì bộ tách token phân biệt hoa thường; trường dạng danh sách đưa về chữ thường.
@@ -70,20 +64,14 @@ Cách sửa:
 
 ### 3.2.3. Phân chia tập dữ liệu
 > Hướng:
-- [3.2.3-1] Chia hai tầng: train:test = 8:2, rồi train:dev = 9:1, hạt giống 20260826, phân tầng theo nhãn ngành nên cả 16 lớp có ở ba tập.
-- [3.2.3-2] Tin đăng lại cùng tiêu đề, mô tả, yêu cầu được xếp chung một tập.
+- [3.2.3-1] Chia hai tầng: train:test = 8:2, rồi train:dev = 9:1, phân tầng theo nhãn ngành nên cả 16 lớp có ở ba tập.
 - [3.2.3-3] [Bảng 3.3] Kết quả chia: train 21.801 (72,00 %), dev 2.422 (8,00 %), test 6.056 (20,00 %), mỗi tập 16 lớp (nguồn: chưa ghi).
 - [3.2.3-4] Dev dùng chọn mô hình và siêu tham số; test không dùng để chọn, không bị biến đổi, các cấu hình được chấm trên test nhiều nhất một lần từ checkpoint đã lưu.
-- [3.2.3-5] Cái giá của tỷ lệ 9:1 là dev mỏng: nhóm nghề khác chỉ có 14 dòng trong dev (nguồn: chưa ghi).
-- [3.2.3-6] Phân phối lớp dev và test gần trùng nhau, train lệch khỏi hai tập: χ² = 414,44, p < 0,001 (nguồn: chưa ghi).
-- [3.2.3-7] Giải thích kiểm định χ²: p nhỏ nghĩa là khác biệt khó do ngẫu nhiên.
-- [3.2.3-8] [Bảng 3.4] Tỷ lệ tin theo tập của sáu ngành lệch nhiều nhất (kinh doanh, du lịch, sản xuất, xây dựng, CNTT, y tế) (nguồn: chưa ghi).
-- [3.2.3-9] Tin đăng lại khác biệt giữa các tập: 11.788 tin train có bản đăng lại trong cùng tập, so với 16 ở dev và 186 ở test; đây là một dạng lệch dữ liệu (mục 2.4.3) (nguồn: chưa ghi).
 - [3.2.3-10] Lương không lệch: trung vị 13,5 triệu ở cả ba tập (nguồn: chưa ghi).
 
 ## 3.3. Phân tích khám phá dữ liệu
 > Hướng:
-- [3.3-1] Mọi số đo trên 30.279 tin đã làm sạch; ngoại lệ là độ dài token (3.3.4), đo trên train.
+- [3.3-1] Mọi số đo trên 30.279 tin đã làm sạch; ngoại lệ là độ dài token (3.3.5), đo trên train.
 - [3.3-2] Mỗi mục con nêu một đặc điểm, con số cho thấy nó, và lựa chọn của đề tài đi theo.
 
 ### 3.3.1. Độ lệch lớp
@@ -91,8 +79,7 @@ Cách sửa:
 - [3.3.1-1] [Hình 3.1] Số tin của 16 nhóm ngành.
 - [3.3.1-2] Lớn nhất kinh doanh – bán hàng 5.286 tin, nhỏ nhất nông nghiệp – năng lượng – môi trường 183 tin, tỷ lệ 28,9:1 (nguồn: chưa ghi).
 - [3.3.1-3] Bốn lớp lớn nhất chiếm 55,5 %, bốn lớp nhỏ nhất 4,0 % (nguồn: chưa ghi).
-- [3.3.1-4] Luôn đoán lớp lớn nhất (học train, chấm dev 2.422 tin) cho accuracy 0,1941 nhưng macro-F1 0,0203 (nguồn: chưa ghi).
-- [3.3.1-5] Vì vậy độ đo chính là macro-F1 và hàm mất mát có trọng số lớp (mục 2.3.1).
+- [3.3.1-5] Vì lệch lớp mạnh, độ đo chính là macro-F1 và hàm mất mát có trọng số lớp (mục 2.3.1).
 
 ### 3.3.2. Phân bố mức lương
 > Hướng:
@@ -116,16 +103,23 @@ Cách sửa:
 - [3.3.3-5] Lương gắn với kinh nghiệm chặt hơn ngành, nhưng đây là liên hệ quan sát, chưa cho biết trường kinh nghiệm giúp mô hình đến đâu.
 - [3.3.3-6] Trường kinh nghiệm nằm trong chuỗi 11 cột mô hình đọc (Bảng 3.1).
 
-### 3.3.4. Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa
+### 3.3.4. Tỷ lệ công bố lương theo ngành
+> Hướng:
+- [3.2.1-11] Trên 47.707 tin, 34.093 tin có công bố lương, tức 71,5 % (nguồn: chưa ghi).
+- [3.2.1-14] Cái giá là phạm vi hẹp lại: tỷ lệ công bố từ 58,6 % (nhóm nghề khác) đến 76,5 % (du lịch – nhà hàng) (nguồn: chưa ghi).
+- [3.2.1-15] Ngành càng nhỏ càng ít công bố: Pearson giữa tỷ lệ công bố và log cỡ lớp là 0,610, p = 0,0122 (nguồn: chưa ghi).
+- [3.2.1-16] Vì vậy kết quả đề tài chỉ nói về tin có công bố lương.
+
+### 3.3.5. Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa
 > Hướng:
 - [3.3.4-1] Mỗi bộ mã hóa có độ dài tối đa; chuỗi dài hơn mặc định bị cắt đuôi.
 - [3.3.4-2] [Bảng 3.6] Độ dài chuỗi 11 cột của 21.801 tin train đo bằng bộ tách token của từng bộ mã hóa: độ dài tối đa, trung vị, p95, lớn nhất, % tin dài hơn, % token giữ nếu cắt, số đoạn trung bình (PhoBERT 256/67,4 %/78,4 %/1,72; CafeBERT và XLM-R 512/18,7 %/94,8 %/1,19; ViSoBERT 512/17,3 %/94,9 %/1,18; BamiBERT 1024/0,24 %/99,9 %/1,00) (nguồn: chưa ghi).
 - [3.3.4-3] Nếu cắt bỏ, PhoBERT mất đuôi 67,4 % tin, chỉ giữ 78,4 % token; CafeBERT mất đuôi 18,7 % tin.
 - [3.3.4-4] Phần đuôi là các trường phụ như kinh nghiệm, ngôn ngữ, phúc lợi (mục 3.2.2).
 - [3.3.4-5] Cắt bỏ không công bằng giữa các bộ mã hóa vì bộ giới hạn ngắn mất nhiều văn bản hơn.
-- [3.3.4-6] Vì vậy đề tài chia tin dài thành nhiều đoạn (mục 2.1.4) cho cả năm bộ mã hóa; so sánh hai cách trên dev ở mục 4.4.4.
+- [3.3.4-6] Vì vậy đề tài chia tin dài thành nhiều đoạn (mục 2.1.4) cho cả năm bộ mã hóa.
 
-### 3.3.5. Từ đặc trưng của tiêu đề theo ngành
+### 3.3.6. Từ đặc trưng của tiêu đề theo ngành
 > Hướng:
 - [3.3.5-1] Mục kiểm tra xem riêng tiêu đề có đủ phân biệt ngành không.
 - [3.3.5-2] Cách đo: với mỗi từ trong tiêu đề đã tách từ, lấy tỷ lệ tin của ngành có từ đó trừ tỷ lệ ở các ngành còn lại; chỉ tính từ có trong ít nhất 20 tiêu đề của ngành.
@@ -133,7 +127,7 @@ Cách sửa:
 - [3.3.5-4] Nhiều ngành có từ riêng rõ: 69 % tiêu đề kế toán chứa "kế toán", ở ngành khác chỉ 1 %.
 - [3.3.5-5] Bốn ngành lớn (du lịch, kinh doanh, sản xuất, logistics) có từ dẫn đầu hoặc gần đầu là "nhân viên", có trong hơn 40 % tiêu đề ngành khác.
 - [3.3.5-6] Từ riêng của du lịch – nhà hàng là "bán", "cửa hàng", vốn là từ bán hàng; CNTT có từ dẫn đầu "thiết kế", trùng ngành thiết kế – nghệ thuật; nhóm nghề khác không có từ riêng.
-- [3.3.5-7] Với ngành lớn và gần nhau, tiêu đề một mình không đủ; du lịch, kinh doanh, sản xuất cũng là ba ngành của các cặp nhầm nhiều nhất trên dev (mục 4.8.1).
+- [3.3.5-7] Với ngành lớn và gần nhau, tiêu đề một mình không đủ để phân biệt.
 - [3.3.5-8] Vì vậy mô hình đọc cả mô tả, yêu cầu và tám trường phụ.
 
 ## 3.4. Mô tả hệ thống
@@ -147,7 +141,6 @@ Cách sửa:
 - [3.4.1-4] Khối 3, thân RNN dùng chung: SpatialDropout 0,2; hai nhánh song song BiGRU và BiLSTM 256 nút mỗi chiều; sau mỗi nhánh Conv1D cửa sổ 3, 64 kênh, GELU; gộp trung bình và cực đại bỏ qua phần đệm; ghép thành vectơ 256 chiều.
 - [3.4.1-5] Khối 4, hai đầu ra: LayerNorm, FC 256 nút GELU, dropout 0,3, lớp ra 16 giá trị cho ngành và một giá trị log1p lương; lương quy đổi ngược về triệu đồng.
 - [3.4.1-6] Hàm mất mát (2.1) với trọng số lớp và trọng số khoảng lương (mục 2.3); sai số lương chỉ tính trên tin có công bố; siêu tham số ở mục 4.2.
-- [3.4.1-7] Mỗi đầu giữ trọng số ở epoch tốt nhất riêng trên dev: đầu ngành epoch 19 theo macro-F1, đầu lương epoch 78 theo MAE (nguồn: chưa ghi).
 
 ### 3.4.2. Phần kế thừa
 > Hướng:
