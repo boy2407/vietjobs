@@ -247,23 +247,21 @@ Bộ mã hóa tiền huấn luyện. Năm bộ mã hóa PhoBERT, CafeBERT, ViSoB
 
 ### 3.4.3. Phần cải tiến
 
-Trên phần kế thừa, đề tài thêm năm thay đổi, mỗi thay đổi xuất phát từ một đặc điểm của dữ liệu đã đo ở mục 3.2 và 3.3.
+Trên phần kế thừa, đề tài thêm bốn thay đổi, mỗi thay đổi xuất phát từ một đặc điểm của dữ liệu đã đo ở mục 3.2 và 3.3.
 
 1. Học đa nhiệm ngành và lương. Một thân RNN dùng chung, hai đầu ra (mục 2.2.3). Hai bài toán đọc cùng một tin và cùng 30.279 tin đã làm sạch, nên một mô hình phục vụ được cả hai.
 
-2. Che lương chống rò rỉ. Con số lương trong 11 cột được thay bằng ký hiệu trước khi vào bộ mã hóa (mục 3.2.2), vì cột phúc lợi nhắc lại con số lương ở 10,65 % số dòng của tệp gốc. Hàm che còn sót 0,62 % số tin (mục 3.2.2).
+2. Che lương chống rò rỉ. Con số lương trong 11 cột được thay bằng ký hiệu trước khi vào bộ mã hóa, vì cột phúc lợi nhắc lại con số lương ở 10,65 % số dòng của tệp gốc. Hàm che còn sót 0,62 % số tin (mục 3.2.2).
 
 3. Chia đoạn cho tin dài. Tin dài hơn độ dài tối đa được chia đoạn thay vì cắt bỏ (mục 2.1.4), vì với CafeBERT 18,7 % tin train dài hơn 512 token (Bảng 3.6).
 
 4. Hàm mất mát cho lệch lớp và lương lệch phải. Trọng số lớp hiệu dụng và làm mịn nhãn cho bài toán ngành; log1p, SmoothL1 và trọng số theo khoảng lương cho bài toán lương (mục 2.3), vì tỷ lệ lệch lớp là 28,9:1 và độ lệch phân bố lương thô là 12,15.
 
-5. So sánh năm bộ mã hóa trên cùng cấu hình. Cùng dữ liệu, cùng đầu mạng, cùng siêu tham số, chỉ đổi bộ mã hóa; kết quả ở Chương 4.
-
 **Bảng 3.8: Phần kế thừa và phần cải tiến của hệ thống**
 
 | Thành phần | Kế thừa | Cải tiến của đề tài |
 |---|---|---|
-| Bộ mã hóa | Năm bộ mã hóa tiền huấn luyện, đóng băng | So sánh cả năm trên cùng cấu hình; trung bình bốn lớp ẩn cuối |
+| Bộ mã hóa | Năm bộ mã hóa tiền huấn luyện, đóng băng | Trung bình bốn lớp ẩn cuối |
 | Đầu vào | Văn bản tin tuyển dụng | Ghép 11 cột, che số lương |
 | Tin dài | — | Chia đoạn thay vì cắt bỏ |
 | Đầu mạng | BiGRU‖BiLSTM→CNN, gộp trung bình và cực đại [14] | Thân dùng chung cho hai đầu ra |
