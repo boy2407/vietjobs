@@ -15,7 +15,8 @@ writing rules govern every sentence written here.
 ## Steps
 
 1. **Read the author's edits.** Find the baseline commit
-   (`git log --format=%H --grep='^dan-y: chương N' -n1 -- tasks/dan-y/chuong-N.md`) and
+   (`git log --format=%H --grep='^\(dan-y\|tim-y\): chương N' -n1 -- tasks/dan-y/chuong-N.md`;
+   `tim-y` makes it for a chapter that had no text yet) and
    diff the outline against it, working tree included. Turn the diff into an **edit
    list**, one row per change, by type: point removed, point added, point reworded,
    point moved (same code, new place), heading renamed or added, `> Hướng` note,

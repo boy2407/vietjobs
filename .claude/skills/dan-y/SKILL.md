@@ -30,6 +30,9 @@ edited outline. This skill only reads the chapter: it never edits the chapter or
    | 5 | `docs/bao-cao/06-chuong-5-he-thong.md` |
    | 6 | `docs/bao-cao/07-chuong-6-ket-luan.md` |
 
+   If the chapter has headings but no text in the Doc, stop and use
+   [`tim-y`](../tim-y/SKILL.md) instead: it finds the points in the repo.
+
    Save the cut chapter text verbatim to `tasks/dan-y/chuong-N.goc.txt`. `viet-lai`
    keeps untouched sections from this snapshot and uses it to spot Doc edits made
    in between.
