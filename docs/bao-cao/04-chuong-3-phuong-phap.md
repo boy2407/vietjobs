@@ -134,7 +134,7 @@ Hệ quả cho việc đánh giá: luôn đoán lớp lớn nhất (học trên 
 
 ### 3.3.2. Phân bố mức lương
 
-Trên 30.279 tin, 28.159 tin (93,0 %) ghi lương dưới dạng một khoảng và 2.120 tin ghi một mức; nhãn là trung điểm của khoảng. Bảng 3.5 tóm tắt phân bố của nhãn lương.
+Trên 30.279 tin, phần lớn tin (93,0 %) ghi lương dưới dạng một khoảng; nhãn là trung điểm của khoảng. Bảng 3.5 tóm tắt phân bố của nhãn lương.
 
 **Bảng 3.5: Phân bố nhãn lương (triệu đồng/tháng, 30.279 tin)**
 
@@ -150,7 +150,7 @@ Trên 30.279 tin, 28.159 tin (93,0 %) ghi lương dưới dạng một khoảng 
 | Phân vị 99 % | 50 |
 | Lớn nhất | 500 |
 
-Một nửa số tin trả từ 10,5 đến 17,5 triệu. Trung bình cao hơn trung vị 2,07 triệu, vì một số ít tin lương rất cao kéo nó lên: 99 % số tin trả không quá 50 triệu, nhưng tin cao nhất ghi 500 triệu. Theo quy tắc IQR, 1.948 tin nằm trên hàng rào 28 triệu. Ở hai biên có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, nghi nhập sai đơn vị. Đề tài giữ nguyên các tin này, không sửa và không bỏ; cái đuôi được xử lý trong hàm mất mát (mục 2.3.2). Độ lệch (skewness) đo mức mất cân đối của phân bố: bằng 0 khi hai phía cân nhau, càng lớn khi đuôi bên phải càng dài. Độ lệch của phân bố lương bằng 12,15 trên thang thô (Hình 3.2). Sau phép biến đổi log1p, độ lệch còn 0,04, gần như đối xứng (Hình 3.3). Vì vậy mô hình học trên log1p của lương, và mọi kết quả được quy đổi ngược về triệu đồng.
+Một nửa số tin trả từ 10,5 đến 17,5 triệu. Trung bình cao hơn trung vị 2,07 triệu, vì một số ít tin lương rất cao kéo nó lên: 99 % số tin trả không quá 50 triệu, nhưng tin cao nhất ghi 500 triệu. Theo quy tắc IQR, 1.948 tin nằm trên hàng rào 28 triệu. Ở hai biên có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, nghi nhập sai đơn vị. Đề tài giữ nguyên các tin này, không sửa và không bỏ; cái đuôi được xử lý trong hàm mất mát (mục 2.3.2). Phân bố lệch mạnh về bên phải, độ lệch (skewness) bằng 12,15 trên thang thô (Hình 3.2). Sau phép biến đổi log1p, độ lệch còn 0,04, gần như đối xứng (Hình 3.3). Vì vậy mô hình học trên log1p của lương, và mọi kết quả được quy đổi ngược về triệu đồng.
 
 ![Hình 3.2](../figures/eda/eda-v3-02a-luong-thang-tho.png)
 
@@ -217,7 +217,7 @@ Mục này kiểm tra xem chỉ riêng tiêu đề có đủ để phân biệt 
 | Sản xuất – lao động phổ thông | nhân viên (56 / 43), kỹ thuật (12 / 3), sản xuất (7 / 0) |
 | Nhóm nghề khác | nhân viên (47 / 44); không từ nào khác đủ 20 tiêu đề |
 
-Nhiều ngành có từ riêng rất rõ: 69 % tiêu đề ngành kế toán chứa chữ “kế toán”, trong khi ở các ngành khác chỉ 1 %. Ngược lại, bốn ngành lớn là du lịch, kinh doanh, sản xuất và logistics có từ dẫn đầu hoặc gần đầu là “nhân viên”, một từ có mặt trong hơn 40 % tiêu đề của các ngành khác. Từ riêng của du lịch – nhà hàng lại là “bán” và “cửa hàng”, vốn là từ của bán hàng. Ngành công nghệ thông tin có từ dẫn đầu là “thiết kế”, cũng là từ dẫn đầu của ngành thiết kế – nghệ thuật. Nhóm nghề khác không có từ riêng nào. Từ “nhà” của ngành công nghệ thông tin đến từ các chức danh như “nhà phát triển”, “nhà phân tích”.
+Nhiều ngành có từ riêng rất rõ: 69 % tiêu đề ngành kế toán chứa chữ “kế toán”, trong khi ở các ngành khác chỉ 1 %. Ngược lại, bốn ngành lớn là du lịch, kinh doanh, sản xuất và logistics có từ dẫn đầu hoặc gần đầu là “nhân viên”, một từ có mặt trong hơn 40 % tiêu đề của các ngành khác. Từ riêng của du lịch – nhà hàng lại là “bán” và “cửa hàng”, vốn là từ của bán hàng. Ngành công nghệ thông tin có từ dẫn đầu là “thiết kế”, cũng là từ dẫn đầu của ngành thiết kế – nghệ thuật. Nhóm nghề khác không có từ riêng nào.
 
 Hệ quả: với các ngành lớn và gần nhau, tiêu đề một mình không đủ để phân biệt. Du lịch, kinh doanh và sản xuất cũng là ba ngành của các cặp mà mô hình chốt nhầm nhiều nhất trên dev (mục 4.8.1). Mô hình vì vậy đọc cả mô tả, yêu cầu và tám trường phụ, không chỉ tiêu đề.
 
