@@ -101,7 +101,7 @@ Phép chia chạy hai tầng: train và test theo tỷ lệ 8:2, rồi phần tr
 
 Tập dev dùng để chọn mô hình và siêu tham số. Tập test không dùng để chọn mô hình và không bao giờ bị biến đổi; các cấu hình trên bảng kết quả được chấm trên test nhiều nhất một lần, từ checkpoint đã lưu. Cái giá của tỷ lệ 9:1 là tập dev mỏng: lớp nhóm nghề khác chỉ có 14 dòng trong dev.
 
-Phân phối lớp của dev và test gần như trùng nhau, nhưng train lệch khỏi hai tập này (Bảng 3.4). Kiểm định χ² cho biết phân phối lớp có khác nhau giữa các tập hay không; giá trị p nhỏ nghĩa là khác biệt không do ngẫu nhiên. Trên bảng số tin theo lớp và tập, χ² = 414,44, p < 0,001.
+Phân phối lớp của dev và test gần như trùng nhau, nhưng train lệch khỏi hai tập này (Bảng 3.4). Kiểm định χ² cho biết phân phối lớp có khác nhau giữa các tập hay không; giá trị p nhỏ nghĩa là khác biệt khó do ngẫu nhiên. Trên bảng số tin theo lớp và tập, χ² = 414,44, p < 0,001.
 
 Kiểm định χ² không cho biết khác nhiều hay ít. Mức khác được đo bằng chỉ số ổn định quần thể (PSI): cộng độ chênh tỷ lệ của từng lớp giữa hai tập, mỗi lớp nhân với logarit tỷ số hai tỷ lệ. PSI giữa train và dev là 0,0739, giữa train và test là 0,0645, tức lệch nhẹ.
 
@@ -109,12 +109,12 @@ Kiểm định χ² không cho biết khác nhiều hay ít. Mức khác đượ
 
 | Nhóm ngành | train | dev | test |
 |---|---|---|---|
-| kinh_doanh_bán_hàng_chăm_sóc_khách_hàng | 16,54 | 19,41 | 19,98 |
-| du_lịch_nhà_hàng_khách_sạn_dịch_vụ | 7,64 | 12,35 | 11,25 |
-| sản_xuất_lao_động_phổ_thông_cơ_khí | 13,75 | 10,61 | 10,93 |
-| xây_dựng_kiến_trúc_bất_động_sản | 6,71 | 4,13 | 4,14 |
-| công_nghệ_thông_tin_kỹ_thuật_số | 2,81 | 4,58 | 4,57 |
-| y_tế_dược_chăm_sóc_sức_khỏe_công_nghệ_sinh_học | 2,24 | 1,36 | 1,39 |
+| Kinh doanh – bán hàng | 16,54 | 19,41 | 19,98 |
+| Du lịch – nhà hàng | 7,64 | 12,35 | 11,25 |
+| Sản xuất – lao động phổ thông | 13,75 | 10,61 | 10,93 |
+| Xây dựng – bất động sản | 6,71 | 4,13 | 4,14 |
+| Công nghệ thông tin | 2,81 | 4,58 | 4,57 |
+| Y tế – dược | 2,24 | 1,36 | 1,39 |
 
 Một khác biệt đo được giữa các tập là tin đăng lại: 11.788 tin train có ít nhất một bản đăng lại trong cùng tập, so với 16 tin ở dev và 186 tin ở test. Đây là một dạng lệch dữ liệu (mục 2.4.3) giữa train và hai tập đánh giá. Mức lương không lệch: trung vị bằng 13,5 triệu ở cả ba tập.
 
@@ -150,7 +150,7 @@ Trên 30.279 tin, phần lớn tin (93,0 %) ghi lương dưới dạng một kho
 | Phân vị 99 % | 50 |
 | Lớn nhất | 500 |
 
-Một nửa số tin trả từ 10,5 đến 17,5 triệu. Trung bình (15,57 triệu) cao hơn trung vị (13,5 triệu), vì có một số ít tin lương rất cao: 99 % số tin trả không quá 50 triệu, nhưng tin cao nhất ghi 500 triệu. Theo quy tắc IQR, 1.948 tin có lương trên 28 triệu được xem là cao bất thường. Ở hai đầu có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, có thể do nhập sai đơn vị. Đề tài giữ nguyên các tin này và giảm ảnh hưởng của chúng bằng hàm mất mát (mục 2.3.2).
+Một nửa số tin trả từ 10,5 đến 17,5 triệu. Trung bình (15,57 triệu) cao hơn trung vị (13,5 triệu), vì có một số ít tin lương rất cao: 99 % số tin trả không quá 50 triệu, nhưng tin cao nhất ghi 500 triệu. Theo quy tắc IQR (tứ phân vị trên cộng 1,5 lần khoảng tứ phân vị), 1.948 tin có lương trên 28 triệu được xem là cao bất thường. Ở hai đầu có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, có thể do nhập sai đơn vị. Đề tài giữ nguyên các tin này và giảm ảnh hưởng của chúng bằng hàm mất mát (mục 2.3.2).
 
 Vì có đuôi dài bên phải, phân bố lương lệch mạnh, hệ số lệch bằng 12,15 (Hình 3.2). Sau khi lấy log1p, hệ số lệch còn 0,04, phân bố gần như cân đối (Hình 3.3). Vì vậy mô hình học trên log1p của lương, rồi đổi kết quả ngược về triệu đồng.
 
@@ -257,7 +257,7 @@ Trên phần kế thừa, đề tài thêm bốn thay đổi, mỗi thay đổi 
 
 3. Chia đoạn cho tin dài. Tin dài hơn độ dài tối đa được chia đoạn thay vì cắt bỏ (mục 2.1.4), vì với CafeBERT 18,7 % tin train dài hơn 512 token (Bảng 3.6).
 
-4. Hàm mất mát cho lệch lớp và lương lệch phải. Trọng số lớp hiệu dụng và làm mịn nhãn cho bài toán ngành; log1p, SmoothL1 và trọng số theo khoảng lương cho bài toán lương (mục 2.3), vì tỷ lệ lệch lớp là 28,9:1 và độ lệch phân bố lương thô là 12,15.
+4. Hàm mất mát cho lệch lớp và lương lệch phải. Trọng số lớp hiệu dụng và làm mịn nhãn cho bài toán ngành; log1p, SmoothL1 và trọng số theo khoảng lương cho bài toán lương (mục 2.3), vì tỷ lệ lệch lớp là 28,9:1 và hệ số lệch của lương là 12,15.
 
 **Bảng 3.8: Phần kế thừa và phần cải tiến của hệ thống**
 
@@ -268,4 +268,4 @@ Trên phần kế thừa, đề tài thêm bốn thay đổi, mỗi thay đổi 
 | Tin dài | — | Chia đoạn thay vì cắt bỏ |
 | Đầu mạng | BiGRU‖BiLSTM→CNN, gộp trung bình và cực đại [14] | Thân dùng chung cho hai đầu ra |
 | Bài toán | Phân loại | Phân loại ngành và ước lượng lương trong một mô hình |
-| Hàm mất mát | — | CE có trọng số lớp và làm mịn nhãn; SmoothL1 có trọng số khoảng lương; α = 5 |
+| Hàm mất mát | — | CE có trọng số lớp và làm mịn nhãn; SmoothL1 có trọng số khoảng lương; α = 5 (công thức 2.1) |
