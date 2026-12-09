@@ -7,7 +7,7 @@
 > **Nguồn số liệu:**
 > - Tệp gốc: `data/processed/splits-sal17-11c/manifest.json` (48.092 tin, 18 cột, sha256, 47.707 sau xóa trùng khớp, 385 tin bị xóa).
 > - Các bước lọc v3 và số chia: `data/processed/splits-sal17/build_meta.json` (5.220; 30.279; 21.801 / 2.422 / 6.056). 42.487 và 12.208 là phép trừ.
-> - Độ điền trường phụ, lương v3, chia tập (χ², PSI, tin đăng lại, Bảng 3.4): `artifacts/eda/ch3-v3.json`.
+> - Độ điền trường phụ, lương v3, chia tập (χ², tin đăng lại, Bảng 3.4): `artifacts/eda/ch3-v3.json`.
 > - Cỡ lớp, độ lệch lương, eta² trên v3: `artifacts/eda/ch1-v3.json`. 55,5 % và 4,0 % cộng từ `class_counts` của file này.
 > - Mốc đoán lớp lớn nhất: `artifacts/eda/floors-sal17-11c.json`.
 > - Tỷ lệ công bố lương (trước bước lọc): 71,5 % (34.093 / 47.707), 58,6 %–76,5 % theo ngành, Pearson 0,610 (p = 0,0122): `artifacts/eda/summary.json` (`disclosure_rate`, `per_category`; tệp gốc 47.707).
@@ -102,8 +102,6 @@ Phép chia chạy hai tầng: train và test theo tỷ lệ 8:2, rồi phần tr
 Tập dev dùng để chọn mô hình và siêu tham số. Tập test không dùng để chọn mô hình và không bao giờ bị biến đổi; các cấu hình trên bảng kết quả được chấm trên test nhiều nhất một lần, từ checkpoint đã lưu. Cái giá của tỷ lệ 9:1 là tập dev mỏng: lớp nhóm nghề khác chỉ có 14 dòng trong dev.
 
 Phân phối lớp của dev và test gần như trùng nhau, nhưng train lệch khỏi hai tập này (Bảng 3.4). Kiểm định χ² cho biết phân phối lớp có khác nhau giữa các tập hay không; giá trị p nhỏ nghĩa là khác biệt khó do ngẫu nhiên. Trên bảng số tin theo lớp và tập, χ² = 414,44, p < 0,001.
-
-Kiểm định χ² không cho biết khác nhiều hay ít. Mức khác được đo bằng chỉ số ổn định quần thể (PSI): cộng độ chênh tỷ lệ của từng lớp giữa hai tập, mỗi lớp nhân với logarit tỷ số hai tỷ lệ. PSI giữa train và dev là 0,0739, giữa train và test là 0,0645, tức lệch nhẹ.
 
 **Bảng 3.4: Tỷ lệ tin theo tập của sáu nhóm ngành lệch nhiều nhất (30.279 tin)**
 
@@ -245,7 +243,7 @@ Mô hình học bằng hàm mất mát (2.1), với trọng số lớp và trọ
 
 Bộ mã hóa tiền huấn luyện. Năm bộ mã hóa PhoBERT, CafeBERT, ViSoBERT, XLM-R và BamiBERT (mục 2.1) được dùng nguyên trọng số đã công bố, không huấn luyện lại.
 
-Đầu mạng BiGRU‖BiLSTM→CNN của Tran, Vo và Luu [14]. Bài báo dùng đầu mạng này để dự đoán chức danh từ mô tả công việc tiếng Việt, trên các bộ mã hóa mBERT, XLM-R, PhoBERT và DistilBERT. Đề tài giữ cách ghép hai nhánh BiGRU và BiLSTM song song, lớp tích chập sau mỗi nhánh, và hai phép gộp trung bình và cực đại (mục 2.2.2).
+Đầu mạng BiGRU‖BiLSTM→CNN của Tran, Vo và Luu [14]. Bài báo dùng đầu mạng này để dự đoán chức danh từ mô tả công việc tiếng Việt. Đề tài giữ cách ghép hai nhánh BiGRU và BiLSTM song song, lớp tích chập sau mỗi nhánh, và hai phép gộp trung bình và cực đại (mục 2.2.2).
 
 ### 3.4.3. Phần cải tiến
 
