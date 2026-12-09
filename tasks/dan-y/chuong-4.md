@@ -13,12 +13,13 @@ Cách sửa:
 Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chunk-h256-s42`; "MC/" là `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/`. Mọi số đo trên bộ dữ liệu đã làm sạch (dev 2.422 tin, test 6.056 tin).
 
 > Hướng chung:
+> Không bao giờ ghi lại (tác giả đã bỏ): cụm từ "hạt giống" và số hạt giống (42, 42–46).
 
 ## 4.1. Độ đo đánh giá
 > Hướng:
 - [4.1-1] Phân loại: độ đo chính là macro-F1; kèm macro-F1 bỏ lớp nhóm nghề khác và accuracy — nguồn: tasks/T29-nhap-4.1-do-do.md
 - [4.1-2] Lương: độ đo chính là MAE (triệu đồng); kèm RMSE và R² trên log1p của lương — nguồn: tasks/T29-nhap-4.1-do-do.md
-- [4.1-3] Mô hình Dense chạy 5 hạt giống, báo trung bình ± độ lệch chuẩn — nguồn: tasks/T29-nhap-4.1-do-do.md
+- [4.1-3] Mô hình Dense chạy 5 lần, báo trung bình ± độ lệch chuẩn — nguồn: tasks/T29-nhap-4.1-do-do.md
 - [4.1-4] Chọn mô hình chỉ trên dev; chênh dưới 0,008 macro-F1 coi là hòa, khi hòa chọn mô hình đơn giản hơn — nguồn: docs/adr/0001-mo-hinh-chot.md
 - [4.1-5] Test chấm một lần từ checkpoint đã lưu, không huấn luyện lại — nguồn: tasks/T28-cham-test-vast.md
 
@@ -30,10 +31,10 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
 - [4.2-4] Độ dài tối đa: PhoBERT 256, CafeBERT / XLM-R / ViSoBERT 512, BamiBERT 1024 — nguồn: artifacts/eda/token_lengths-sal17-11c-5enc.json
 ### 4.2.1. Đầu Dense
 > Hướng:
-- [4.2.1-1] Một lớp ẩn 256 nút, 5 hạt giống (42–46), huấn luyện trên cpu — nguồn: artifacts/dl-cat-cafebert-dense-sal17chunk-s42/config.json
+- [4.2.1-1] Một lớp ẩn 256 nút, chạy 5 lần, huấn luyện trên cpu — nguồn: artifacts/dl-cat-cafebert-dense-sal17chunk-s42/config.json
 ### 4.2.2. Đầu RNN
 > Hướng:
-- [4.2.2-1] BiGRU‖BiLSTM→CNN, SpatialDropout 0,2, hạt giống 42 — nguồn: artifacts/dl-cat-cafebert-rnn-sal17chunk-s42/config.json
+- [4.2.2-1] BiGRU‖BiLSTM→CNN, SpatialDropout 0,2 — nguồn: artifacts/dl-cat-cafebert-rnn-sal17chunk-s42/config.json
 - [4.2.2-2] RNN đơn nhiệm và đa nhiệm h100: 100 nút ẩn, 50 kênh tích chập; mô hình chốt: 256 nút ẩn, 64 kênh — nguồn: các config.json tương ứng, MC/config.json
 ### 4.2.3. Mô hình đa nhiệm
 > Hướng:
@@ -42,14 +43,14 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
 
 ## 4.3. Môi trường thực nghiệm
 > Hướng:
-- [4.3-1] Mô hình chốt huấn luyện trên máy thuê RTX 5080 16 GB, RAM 61 GB; Python 3.12, torch 2.14.1; 12.715,6 giây (khoảng 3 giờ 32 phút) — nguồn: MC/metrics.json (env), vast/dot-30-t28-cham-test.md
-- [4.3-2] Các lần chạy Dense: máy bàn RTX 5060 8 GB; mã hóa trên GPU, huấn luyện trên cpu, 6–22 giây mỗi lần — nguồn: tasks/T23-train-lai.md
-- [4.3-3] RNN đơn nhiệm và đa nhiệm h100 chạy trên máy bàn; BamiBERT và các bản h256 còn lại chạy trên máy thuê — nguồn: vast/dot-29-*.md, vast/dot-32-*.md, tasks/T32-mtl-rnn-h256-4enc.md
+- [4.3-1] Mô hình chốt huấn luyện trên GPU RTX 5080 16 GB, RAM 61 GB; Python 3.12, torch 2.14.1; 12.715,6 giây (khoảng 3 giờ 32 phút) — nguồn: MC/metrics.json (env), vast/dot-30-t28-cham-test.md
+- [4.3-2] Các mô hình RNN dùng để so sánh cũng huấn luyện trên GPU, mỗi mô hình chạy một lần (không ghi tên GPU) — nguồn: env.json của từng lần chạy
+- [4.3-3] Đầu Dense chạy trên máy có GPU RTX 5060: mã hóa văn bản trên GPU, huấn luyện đầu Dense trên CPU của máy đó, 6–22 giây mỗi lần — nguồn: tasks/T23-train-lai.md
 - [4.3-4] Trước khi chấm test, mọi lần chạy được chấm lại trên dev và khớp metrics.json trong 1e-3 — nguồn: tasks/T28-cham-test-vast.md
 
 ## 4.4. Giai đoạn 1: đầu Dense trên năm bộ mã hóa
 > Hướng:
-- [4.4-1] Mọi số ở mục này là dev, trung bình ± độ lệch chuẩn trên 5 hạt giống — nguồn: docs/06-baseline-dl.md §5.10
+- [4.4-1] Mọi số ở mục này là dev, trung bình ± độ lệch chuẩn trên 5 lần chạy — nguồn: docs/06-baseline-dl.md §5.10
 ### 4.4.1. Phân loại ngành nghề
 > Hướng:
 - [4.4.1-1] [Bảng] macro-F1 khi cắt bỏ: PhoBERT 0,6182 ± 0,0067; CafeBERT 0,6231 ± 0,0047; XLM-R 0,6159 ± 0,0038; ViSoBERT 0,5795 ± 0,0064; BamiBERT 0,6149 ± 0,0033 — nguồn: artifacts/dl-cat-*-dense-sal17-s4{2..6}/metrics.json
@@ -64,15 +65,15 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
 ### 4.4.4. Cắt bỏ và cắt đoạn
 > Hướng:
 - [4.4.4-1] Cắt bỏ làm PhoBERT mất 21,4 % token, các bộ 512 token mất khoảng 5 %, BamiBERT 0,10 % — nguồn: artifacts/eda/token_lengths-sal17-11c-5enc.json
-- [4.4.4-2] Cắt đoạn, phân loại: CafeBERT 0,6296 ± 0,0023 (+0,0064, cả 5 hạt giống đều tăng); PhoBERT 0,6203; XLM-R 0,6171; ViSoBERT 0,5807; BamiBERT 0,6144 — nguồn: artifacts/dl-cat-*-dense-sal17chunk-s4{2..6}/metrics.json
-- [4.4.4-3] Cắt đoạn, lương: PhoBERT 4,087 (−0,059, cả 5 hạt giống); CafeBERT 4,103 — nguồn: artifacts/dl-sal-*-dense-sal17chunk-s4{2..6}/metrics.json
+- [4.4.4-2] Cắt đoạn, phân loại: CafeBERT 0,6296 ± 0,0023 (+0,0064, cả 5 lần chạy đều tăng); PhoBERT 0,6203; XLM-R 0,6171; ViSoBERT 0,5807; BamiBERT 0,6144 — nguồn: artifacts/dl-cat-*-dense-sal17chunk-s4{2..6}/metrics.json
+- [4.4.4-3] Cắt đoạn, lương: PhoBERT 4,087 (−0,059, cả 5 lần chạy); CafeBERT 4,103 — nguồn: artifacts/dl-sal-*-dense-sal17chunk-s4{2..6}/metrics.json
 - [4.4.4-4] Cắt đoạn, đa nhiệm: macro-F1 CafeBERT 0,6258; MAE PhoBERT 4,053, CafeBERT 4,063 — nguồn: artifacts/dl-mtl-*-dense-sal17chunk-s4{2..6}/metrics.json
 - [4.4.4-5] Với 799 tin dev ngắn, PhoBERT cho vectơ giống hệt giữa hai cách, nên cắt đoạn không làm hỏng tin ngắn — nguồn: logs/t23-chunk-gate.txt
 - [4.4.4-6] Từ đây cắt đoạn là cấu hình chính — nguồn: tasks/T23-train-lai.md (2026-11-25)
 
 ## 4.5. Giai đoạn 2: đầu RNN và đa nhiệm RNN
 > Hướng:
-- [4.5-1] Mọi số ở mục này là dev, hạt giống 42, cắt đoạn — nguồn: docs/04-results.md (các dòng *-rnn-sal17chunk-s42)
+- [4.5-1] Mọi số ở mục này là dev, mỗi cấu hình chạy một lần, cắt đoạn — nguồn: docs/04-results.md (các dòng *-rnn-sal17chunk-s42)
 ### 4.5.1. RNN đơn nhiệm
 > Hướng:
 - [4.5.1-1] [Bảng] macro-F1: PhoBERT 0,6330; CafeBERT 0,6406; XLM-R 0,6290; ViSoBERT 0,6210; BamiBERT 0,6402; cao hơn Dense cắt đoạn 0,011–0,040 — nguồn: docs/04-results.md
@@ -87,8 +88,8 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
 
 ## 4.6. Thử nghiệm xử lý nhãn nhiễu
 > Hướng:
-- [4.6-1] Thiết lập: CafeBERT, đầu Dense cắt đoạn, 5 hạt giống, trên cpu — nguồn: tasks/T24-tran-nhan-11c.md
-- [4.6-2] Ngưỡng đặt trước khi chạy: phải tăng ít nhất 0,01 macro-F1 trung bình 5 hạt giống — nguồn: tasks/T24-tran-nhan-11c.md
+- [4.6-1] Thiết lập: CafeBERT, đầu Dense cắt đoạn, chạy 5 lần, trên cpu — nguồn: tasks/T24-tran-nhan-11c.md
+- [4.6-2] Ngưỡng đặt trước khi chạy: phải tăng ít nhất 0,01 macro-F1 trung bình 5 lần chạy — nguồn: tasks/T24-tran-nhan-11c.md
 - [4.6-3] [Bảng] macro-F1: gốc 0,6296 ± 0,0023; nhãn mềm 0,6300 ± 0,0029; SCE 0,6233 ± 0,0044; GCE 0,6226 ± 0,0059; điều chỉnh logit τ = 1 0,4532 ± 0,0015 — nguồn: artifacts/dl-cat-cafebert-dense-sal17chunk-t24*-s4{2..6}/metrics.json
 - [4.6-4] SCE và GCE tăng accuracy (0,6703; 0,6709 so với 0,6634) nhưng giảm macro-F1 — nguồn: như trên
 - [4.6-5] Không cách nào qua ngưỡng; không chạy lại trên mô hình chốt — nguồn: tasks/T24-tran-nhan-11c.md (tác giả chốt 2026-12-03)
@@ -142,5 +143,5 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
 - [4.10-1] Đầu RNN hơn Dense ở cả năm bộ mã hóa, phần tăng ở lương lớn hơn ở ngành — nguồn: docs/04-results.md
 - [4.10-2] Mô hình chốt còn cách trần do nhãn 0,17 macro-F1 (0,6425 so với 0,8133) — nguồn: MC/metrics.json, artifacts/eda/t24-ceiling.json
 - [4.10-3] Đầu ngành đạt đỉnh sớm (epoch 19) rồi giảm còn 0,6161 ở epoch 80; đầu lương đến epoch 78 vẫn còn cải thiện — nguồn: logs/dl-mtl-cafebert-rnn-sal17chunk-h256-s42.txt
-- [4.10-4] Dense có độ lệch chuẩn giữa hạt giống 0,002–0,007; RNN và mô hình chốt chỉ chạy một hạt giống nên chưa đo được — nguồn: docs/06-baseline-dl.md §5.10, docs/adr/0001-mo-hinh-chot.md
+- [4.10-4] Dense chạy 5 lần có độ lệch chuẩn 0,002–0,007; RNN và mô hình chốt chỉ chạy một lần nên chưa đo được độ dao động này — nguồn: docs/06-baseline-dl.md §5.10, docs/adr/0001-mo-hinh-chot.md
 - [4.10-5] Trên test, 710 tin (11,7 %) gần trùng tin train (Jaccard ≥ 0,9) — nguồn: artifacts/eda/near_dup_test-splits-sal17-11c.json
