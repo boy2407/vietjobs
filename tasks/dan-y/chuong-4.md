@@ -114,7 +114,11 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
 - [4.7.3-3] Mô hình chốt hơn dò tuyến tính 0,0482 macro-F1 và giảm 0,72 MAE — nguồn: tính từ hai nguồn trên
 ### 4.7.4. Ba tin minh họa
 > Hướng:
-- (chưa tìm thấy ý trong repo) — chưa trích tin nào; có thể lấy từ MC/predictions_dev.parquet
+- [4.7.4-1] Ba tin lấy từ dev, mỗi tin cho một tình huống: đoán đúng cả hai, sai ngành ở cặp hay nhầm nhất, sai lương lớn. Với mỗi tin nêu tiêu đề, vài ý của mô tả, nhãn thật, nhãn đoán kèm xác suất, lương thật và lương đoán.
+- [4.7.4-2] Tin 1, "Nhân Viên Điều Hành Tour" (Hà Nội, 1 năm kinh nghiệm): mô tả là đặt vé máy bay, khách sạn, xe cho tour. Mô hình đoán đúng du lịch – nhà hàng với xác suất 0,82 (kinh doanh – bán hàng 0,12). Lương thật 11,0 triệu, đoán 11,1 triệu — nguồn: MC/predictions_dev.parquet và data/processed/splits-sal17-11c/dev.csv, dòng 42
+- [4.7.4-3] Tin 2, "Nhân Viên Tư Vấn Du Lịch" (Hồ Chí Minh): mô tả là tư vấn, chốt đơn hàng tại sự kiện du lịch, chăm sóc khách hàng. Nhãn thật du lịch – nhà hàng, mô hình đoán kinh doanh – bán hàng với xác suất 0,41 (du lịch 0,28). Lương đoán vẫn đúng: thật 17,0, đoán 17,1 triệu. Tin thuộc cặp ngành bị nhầm nhiều nhất ở Bảng 4.12 — nguồn: MC/predictions_dev.parquet và data/processed/splits-sal17-11c/dev.csv, dòng 114
+- [4.7.4-4] Tin 3, "Lập Trình Viên Từ N3 (Visa Nhanh)": yêu cầu tiếng Nhật N3; phúc lợi tính bằng yên và theo ngày lễ của Nhật. Ngành đoán đúng công nghệ thông tin (0,87), nhưng lương thật 80,0 triệu, đoán 23,5 triệu. Trường quốc gia của tin ghi Việt Nam, nên dấu hiệu làm việc ở Nhật chỉ nằm trong văn bản — nguồn: MC/predictions_dev.parquet và data/processed/splits-sal17-11c/dev.csv, dòng 990
+  > Chọn tin: tin 1 và tin 3 trong số tin đoán đúng ngành; tin 2 trong số tin du lịch bị đoán là kinh doanh. Nếu muốn đổi tin khác, ghi chú ở đây.
 
 ## 4.8. Phân tích lỗi
 > Hướng:
