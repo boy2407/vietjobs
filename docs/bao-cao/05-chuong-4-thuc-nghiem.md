@@ -223,20 +223,32 @@ sai trên cùng những tin mơ hồ, nên phép so ghép cặp nhạy hơn hẳ
 
 ## 4.1. Độ đo đánh giá
 
-Với bài toán phân loại, độ đo chính là F1 trung bình macro (macro-F1). Với mỗi lớp c, độ chính xác P_c là tỷ lệ đoán đúng trong các tin được đoán là c, độ phủ R_c là tỷ lệ tin thuộc c được đoán đúng, và F1_c = 2·P_c·R_c / (P_c + R_c). Macro-F1 là trung bình cộng của F1_c trên K lớp:
+Với bài toán phân loại, độ đo chính là F1 trung bình macro (macro-F1). Với mỗi lớp c, các tin của tập đánh giá được đếm thành ba loại:
 
-macro-F1 = (1/K) · Σ_c F1_c        (4.1)
+- TP_c: số tin thuộc lớp c và được đoán đúng là c;
+- FP_c: số tin không thuộc lớp c nhưng bị đoán là c;
+- FN_c: số tin thuộc lớp c nhưng bị đoán sang lớp khác.
 
-Macro-F1 coi mọi lớp nặng như nhau, nên không bị các lớp lớn chi phối như độ chính xác tổng (accuracy). Đề tài báo cáo thêm accuracy và macro-F1 khi bỏ lớp nhóm nghề khác, vì lớp này không mô tả một ngành cụ thể.
+Từ ba số này, đề tài tính độ chính xác theo lớp P_c (precision), độ phủ R_c (recall) và F1_c:
 
-Với bài toán lương, gọi y_i là lương thật, ŷ_i là lương dự đoán (triệu đồng/tháng), n là số tin và z = log(1 + y):
+![Công thức (4.1)](../figures/cong-thuc/4-1.png)
+P_c cho biết trong các tin được đoán là c, bao nhiêu phần đoán đúng. R_c cho biết trong các tin thật sự thuộc c, mô hình tìm ra được bao nhiêu phần. F1_c là trung bình điều hòa của P_c và R_c, nên chỉ cao khi cả hai cùng cao. Macro-F1 là trung bình cộng của F1_c trên mọi lớp:
 
-MAE = (1/n) · Σ_i |y_i − ŷ_i|        (4.2)
+![Công thức (4.2)](../figures/cong-thuc/4-2.png)
+trong đó K = 16 là số nhóm ngành nghề. Macro-F1 coi mọi lớp nặng như nhau, nên không bị các lớp lớn chi phối như tỷ lệ tin đoán đúng trên toàn tập (accuracy). Đề tài báo cáo thêm accuracy và macro-F1 bỏ nhóm nghề khác. Độ đo sau bỏ các tin thuộc lớp nhóm nghề khác rồi tính macro-F1 trên 15 lớp còn lại, vì lớp này không mô tả một ngành cụ thể.
 
-RMSE = √[(1/n) · Σ_i (y_i − ŷ_i)²]        (4.3)
+Với bài toán lương, đề tài dùng các ký hiệu sau:
 
-R² = 1 − Σ_i (z_i − ẑ_i)² / Σ_i (z_i − z̄)²        (4.4)
+- n: số tin trong tập đánh giá;
+- y_i: lương thật của tin thứ i, tính bằng triệu đồng/tháng;
+- z_i = log(1 + y_i): lương thật của tin i trên thang log, với log là logarit tự nhiên;
+- ẑ_i: giá trị mô hình dự đoán cho tin i, trên cùng thang log;
+- ŷ_i = e^{ẑ_i} − 1: lương dự đoán của tin i, đổi về triệu đồng/tháng;
+- z̄: trung bình của z_i trên n tin.
 
+![Công thức (4.3)](../figures/cong-thuc/4-3.png)
+![Công thức (4.4)](../figures/cong-thuc/4-4.png)
+![Công thức (4.5)](../figures/cong-thuc/4-5.png)
 MAE là độ đo chính, vì đọc được trực tiếp bằng tiền: trung bình mỗi tin sai bao nhiêu triệu đồng. RMSE phạt nặng các sai số lớn. R² tính trên thang log, cùng thang mà mô hình học, và cho biết mô hình giải thích được bao nhiêu phần biến thiên của lương.
 
 Mỗi cấu hình đầu Dense được chạy 5 lần và báo cáo trung bình kèm độ lệch chuẩn. Mô hình được chọn chỉ dựa trên tập dev. Chênh lệch dưới 0,008 macro-F1 trên dev được coi là hòa; khi hòa, đề tài chọn mô hình đơn giản hơn. Tập test được chấm một lần, từ checkpoint đã lưu, không huấn luyện lại.
@@ -274,15 +286,38 @@ Hàm mất mát của bài toán ngành là cross-entropy có trọng số lớp
 
 ### 4.2.1. Đầu Dense
 
-Đầu Dense có một lớp ẩn 256 nút. Mỗi cấu hình chạy 5 lần, huấn luyện trên CPU.
+Đầu Dense nhận một vectơ duy nhất cho mỗi tin. Vectơ này là trung bình vectơ của mọi token trong mọi đoạn của tin (mục 2.1.4). Vectơ có 1024 chiều với CafeBERT và 768 chiều với bốn bộ mã hóa còn lại. Trước khi vào mạng, mỗi chiều được chuẩn hóa về trung bình 0 và độ lệch chuẩn 1; trung bình và độ lệch chuẩn tính trên train.
+
+Đầu Dense đơn nhiệm gồm bốn lớp, theo thứ tự:
+
+1. LayerNorm trên vectơ đầu vào;
+2. lớp kết nối đầy đủ 256 nút, hàm kích hoạt GELU, dropout 0,3;
+3. lớp kết nối đầy đủ 128 nút, GELU, dropout 0,3;
+4. lớp ra: 16 giá trị cho ngành, hoặc một giá trị là log1p của lương.
+
+Bộ mã hóa không được huấn luyện, nên chỉ các lớp này được cập nhật. Với CafeBERT, đầu phân loại có 299.408 tham số và đầu lương có 297.473 tham số. Mỗi cấu hình chạy 5 lần, huấn luyện trên CPU.
 
 ### 4.2.2. Đầu RNN
 
-Đầu RNN là cấu trúc BiGRU‖BiLSTM→CNN (mục 3.4.1), với SpatialDropout 0,2. Các mô hình RNN đơn nhiệm và bản đa nhiệm đầu tiên dùng 100 nút ẩn mỗi chiều và 50 kênh tích chập. Mô hình chốt dùng 256 nút ẩn và 64 kênh.
+Đầu RNN không đọc một vectơ trung bình mà đọc cả dãy vectơ token. Các đoạn của một tin được nối lại theo đúng thứ tự thành một dãy (mục 2.1.4). Dãy đi qua năm bước:
+
+1. SpatialDropout 0,2: mỗi lần học, mỗi chiều của vectơ bị tắt với xác suất 0,2, và bị tắt trên mọi token cùng lúc, để mạng không dựa vào vài chiều riêng lẻ;
+2. hai nhánh song song, BiGRU và BiLSTM, mỗi nhánh đọc dãy theo cả hai chiều; phần đệm bị bỏ qua, nên chiều ngược bắt đầu từ token thật cuối cùng;
+3. sau mỗi nhánh, một lớp tích chập một chiều cửa sổ 3 với GELU;
+4. gộp trung bình và gộp cực đại trên các token thật của mỗi nhánh, rồi ghép bốn vectơ gộp thành một vectơ;
+5. LayerNorm, một lớp kết nối đầy đủ có số nút bằng số nút ẩn, GELU, dropout 0,3, rồi lớp ra.
+
+Đề tài dùng hai cỡ đầu RNN. Cỡ nhỏ có 100 nút ẩn mỗi chiều và 50 kênh tích chập, nên vectơ ghép ở bước 4 có 4 × 50 = 200 chiều. Cỡ này dùng cho các mô hình RNN đơn nhiệm và bản đa nhiệm đầu tiên; với CafeBERT, đầu phân loại cỡ nhỏ có 1.658.616 tham số. Cỡ lớn có 256 nút ẩn mỗi chiều và 64 kênh, nên vectơ ghép có 256 chiều. Cỡ lớn chỉ dùng cho mô hình chốt.
 
 ### 4.2.3. Mô hình đa nhiệm
 
-Mô hình đa nhiệm dùng một thân chung cho hai đầu ra, và phần mất mát lương được nhân hệ số α = 5 (công thức 2.1). Mỗi đầu ra giữ checkpoint ở epoch tốt nhất của riêng nó trên dev. Với mô hình chốt, đầu ngành tốt nhất ở epoch 19 theo macro-F1, đầu lương ở epoch 78 theo MAE; mô hình chạy đủ 80 epoch.
+Mô hình đa nhiệm dùng một thân chung cho hai đầu ra. Với thân Dense, phần chung là LayerNorm và lớp 256 nút; mỗi đầu ra có lớp 128 nút và lớp ra riêng. Với thân RNN, phần chung là bước 1 đến bước 4 ở mục 4.2.2; mỗi đầu ra có bước 5 riêng. Hình 4.1 vẽ mô hình chốt theo cách này.
+
+![Hình 4.1](../figures/07-mtl-rnn.png)
+
+**Hình 4.1: Mô hình chốt: CafeBERT đóng băng, thân RNN dùng chung và hai đầu ra**
+
+Với CafeBERT, mô hình đa nhiệm thân Dense có 332.433 tham số, và mô hình chốt có 4.928.401 tham số. Phần mất mát lương được nhân hệ số α = 5 (công thức 2.1). Mỗi đầu ra giữ checkpoint ở epoch tốt nhất của riêng nó trên dev. Với mô hình chốt, đầu ngành tốt nhất ở epoch 19 theo macro-F1, đầu lương ở epoch 78 theo MAE; mô hình chạy đủ 80 epoch.
 
 ## 4.3. Môi trường thực nghiệm
 
