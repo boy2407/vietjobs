@@ -81,7 +81,7 @@ Chỉ PhoBERT được tách từ, vì PhoBERT học trên văn bản đã tách
 
 Bước 4 là cơ chế chống rò rỉ dữ liệu. Rò rỉ dữ liệu là khi mô hình nhìn thấy thông tin mà lúc dự đoán thật nó không có. Với bài toán lương, đường rò rỉ là chính con số lương được nhắc lại trong văn bản tin đăng. Rò rỉ không làm chương trình báo lỗi, nên chỉ phát hiện được bằng kiểm tra riêng. Điểm số đo khi có rò rỉ không phản ánh khả năng thật của mô hình.
 
-Mỗi cột văn bản vì vậy có thêm một bản đã che (masked), trong đó mọi con số lương được thay bằng ký hiệu `<SALARY>`. Hàm `features.resolve_column` là nơi duy nhất quyết định bài toán nào đọc bản nào. Cả hai bài toán đọc cùng chuỗi đã che, và tám trường phụ cũng được che trước khi nối vào chuỗi đầu vào. Cột phúc lợi là cột nhắc lại con số lương nhiều nhất, ở 10,65 % số dòng của tệp gốc (47.707 tin).
+Mỗi cột văn bản vì vậy có thêm một bản đã che (masked), trong đó mọi con số lương được thay bằng ký hiệu `<SALARY>`. Hàm `features.resolve_column` là nơi duy nhất quyết định bài toán nào đọc bản nào. Cả hai bài toán đọc cùng chuỗi đã che, và tám trường phụ cũng được che trước khi nối vào chuỗi đầu vào. Cột phúc lợi thường nhắc lại con số lương.
 
 Ràng buộc này được giữ bằng hai bộ kiểm thử tự động, `tests/test_no_leak.py` và `tests/test_dl_text.py`. Sau khi che, kiểm tra lại 11 cột bằng biểu thức chính quy cho 0 tin còn con số kèm đồng hoặc USD.
 
@@ -251,7 +251,7 @@ Trên phần kế thừa, đề tài thêm bốn thay đổi, mỗi thay đổi 
 
 1. Học đa nhiệm ngành và lương. Một thân RNN dùng chung, hai đầu ra (mục 2.2.3). Hai bài toán đọc cùng một tin và cùng 30.279 tin đã làm sạch, nên một mô hình phục vụ được cả hai.
 
-2. Che lương chống rò rỉ. Con số lương trong 11 cột được thay bằng ký hiệu trước khi vào bộ mã hóa, vì cột phúc lợi nhắc lại con số lương ở 10,65 % số dòng của tệp gốc. Hàm che còn sót 0,62 % số tin (mục 3.2.2).
+2. Che lương chống rò rỉ. Con số lương trong 11 cột được thay bằng ký hiệu trước khi vào bộ mã hóa, vì cột phúc lợi thường nhắc lại con số lương. Hàm che còn sót 0,62 % số tin (mục 3.2.2).
 
 3. Chia đoạn cho tin dài. Tin dài hơn độ dài tối đa được chia đoạn thay vì cắt bỏ (mục 2.1.4), vì với CafeBERT 18,7 % tin train dài hơn 512 token (Bảng 3.6).
 
