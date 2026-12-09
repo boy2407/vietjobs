@@ -150,7 +150,9 @@ Trên 30.279 tin, phần lớn tin (93,0 %) ghi lương dưới dạng một kho
 | Phân vị 99 % | 50 |
 | Lớn nhất | 500 |
 
-Một nửa số tin trả từ 10,5 đến 17,5 triệu. Trung bình cao hơn trung vị 2,07 triệu, vì một số ít tin lương rất cao kéo nó lên: 99 % số tin trả không quá 50 triệu, nhưng tin cao nhất ghi 500 triệu. Theo quy tắc IQR, 1.948 tin nằm trên hàng rào 28 triệu. Ở hai biên có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, nghi nhập sai đơn vị. Đề tài giữ nguyên các tin này, không sửa và không bỏ; cái đuôi được xử lý trong hàm mất mát (mục 2.3.2). Phân bố lệch mạnh về bên phải, độ lệch (skewness) bằng 12,15 trên thang thô (Hình 3.2). Sau phép biến đổi log1p, độ lệch còn 0,04, gần như đối xứng (Hình 3.3). Vì vậy mô hình học trên log1p của lương, và mọi kết quả được quy đổi ngược về triệu đồng.
+Một nửa số tin trả từ 10,5 đến 17,5 triệu. Trung bình (15,57 triệu) cao hơn trung vị (13,5 triệu), vì có một số ít tin lương rất cao: 99 % số tin trả không quá 50 triệu, nhưng tin cao nhất ghi 500 triệu. Theo quy tắc IQR, 1.948 tin có lương trên 28 triệu được xem là cao bất thường. Ở hai đầu có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, có thể do nhập sai đơn vị. Đề tài giữ nguyên các tin này và giảm ảnh hưởng của chúng bằng hàm mất mát (mục 2.3.2).
+
+Vì có đuôi dài bên phải, phân bố lương lệch mạnh, hệ số lệch bằng 12,15 (Hình 3.2). Sau khi lấy log1p, hệ số lệch còn 0,04, phân bố gần như cân đối (Hình 3.3). Vì vậy mô hình học trên log1p của lương, rồi đổi kết quả ngược về triệu đồng.
 
 ![Hình 3.2](../figures/eda/eda-v3-02a-luong-thang-tho.png)
 
