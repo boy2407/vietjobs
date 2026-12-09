@@ -1,4 +1,4 @@
-"""Vẽ Hình 4.1 (mô hình chốt: CafeBERT đóng băng, thân RNN chung, hai đầu ra).
+"""Vẽ Hình 4.2 (mô hình chốt: CafeBERT đóng băng, thân RNN chung, hai đầu ra).
 
 Kích thước lấy từ `src/vietjobs/dl/heads.py` (MultiTaskRnn) và
 `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/config.json`.

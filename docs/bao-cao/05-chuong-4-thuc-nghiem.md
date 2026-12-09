@@ -288,7 +288,7 @@ Hàm mất mát của bài toán ngành là cross-entropy có trọng số lớp
 
 Đầu Dense nhận một vectơ duy nhất cho mỗi tin. Vectơ này là trung bình vectơ của mọi token trong mọi đoạn của tin (mục 2.1.4). Vectơ có 1024 chiều với CafeBERT và 768 chiều với bốn bộ mã hóa còn lại. Trước khi vào mạng, mỗi chiều được chuẩn hóa về trung bình 0 và độ lệch chuẩn 1; trung bình và độ lệch chuẩn tính trên train.
 
-Đầu Dense đơn nhiệm gồm bốn lớp, theo thứ tự:
+Đầu Dense đơn nhiệm gồm bốn lớp, theo thứ tự (Hình 4.1a):
 
 1. LayerNorm trên vectơ đầu vào;
 2. lớp kết nối đầy đủ 256 nút, hàm kích hoạt GELU, dropout 0,3;
@@ -297,9 +297,13 @@ Hàm mất mát của bài toán ngành là cross-entropy có trọng số lớp
 
 Bộ mã hóa không được huấn luyện, nên chỉ các lớp này được cập nhật. Với CafeBERT, đầu phân loại có 299.408 tham số và đầu lương có 297.473 tham số. Mỗi cấu hình chạy 5 lần, huấn luyện trên CPU.
 
+![Hình 4.1](../figures/08-dense.png)
+
+**Hình 4.1: Đầu Dense: (a) đơn nhiệm, (b) đa nhiệm**
+
 ### 4.2.2. Đầu RNN
 
-Đầu RNN không đọc một vectơ trung bình mà đọc cả dãy vectơ token. Các đoạn của một tin được nối lại theo đúng thứ tự thành một dãy (mục 2.1.4). Dãy đi qua năm bước:
+Đầu RNN không đọc một vectơ trung bình mà đọc cả dãy vectơ token. Các đoạn của một tin được nối lại theo đúng thứ tự thành một dãy (mục 2.1.4). Dãy đi qua năm bước, vẽ trong khung "thân RNN dùng chung" và hai đầu ra của Hình 4.2:
 
 1. SpatialDropout 0,2: mỗi lần học, mỗi chiều của vectơ bị tắt với xác suất 0,2, và bị tắt trên mọi token cùng lúc, để mạng không dựa vào vài chiều riêng lẻ;
 2. hai nhánh song song, BiGRU và BiLSTM, mỗi nhánh đọc dãy theo cả hai chiều; phần đệm bị bỏ qua, nên chiều ngược bắt đầu từ token thật cuối cùng;
@@ -311,13 +315,13 @@ Bộ mã hóa không được huấn luyện, nên chỉ các lớp này đượ
 
 ### 4.2.3. Mô hình đa nhiệm
 
-Mô hình đa nhiệm dùng một thân chung cho hai đầu ra. Với thân Dense, phần chung là LayerNorm và lớp 256 nút; mỗi đầu ra có lớp 128 nút và lớp ra riêng. Với thân RNN, phần chung là bước 1 đến bước 4 ở mục 4.2.2; mỗi đầu ra có bước 5 riêng. Hình 4.1 vẽ mô hình chốt theo cách này.
-
-![Hình 4.1](../figures/07-mtl-rnn.png)
-
-**Hình 4.1: Mô hình chốt: CafeBERT đóng băng, thân RNN dùng chung và hai đầu ra**
+Mô hình đa nhiệm dùng một thân chung cho hai đầu ra. Với thân Dense, phần chung là LayerNorm và lớp 256 nút; mỗi đầu ra có lớp 128 nút và lớp ra riêng (Hình 4.1b). Với thân RNN, phần chung là bước 1 đến bước 4 ở mục 4.2.2; mỗi đầu ra có bước 5 riêng. Hình 4.2 vẽ mô hình chốt theo cách này.
 
 Với CafeBERT, mô hình đa nhiệm thân Dense có 332.433 tham số, và mô hình chốt có 4.928.401 tham số. Phần mất mát lương được nhân hệ số α = 5 (công thức 2.1). Mỗi đầu ra giữ checkpoint ở epoch tốt nhất của riêng nó trên dev. Với mô hình chốt, đầu ngành tốt nhất ở epoch 19 theo macro-F1, đầu lương ở epoch 78 theo MAE; mô hình chạy đủ 80 epoch.
+
+![Hình 4.2](../figures/07-mtl-rnn.png)
+
+**Hình 4.2: Mô hình chốt: CafeBERT đóng băng, thân RNN dùng chung và hai đầu ra**
 
 ## 4.3. Môi trường thực nghiệm
 
