@@ -130,11 +130,11 @@ Hình 3.1 cho số tin của 16 nhóm ngành. Lớp lớn nhất là kinh doanh 
 
 **Hình 3.1: Số tin của 16 nhóm ngành nghề (30.279 tin)**
 
-Hệ quả cho việc đánh giá: luôn đoán lớp lớn nhất (học trên train, chấm trên dev 2.422 tin) đã cho accuracy 0,1941 nhưng macro-F1 chỉ 0,0203. Vì vậy độ đo chính của bài toán phân loại là macro-F1, và hàm mất mát có trọng số lớp (mục 2.3.1).
+Hệ quả cho việc đánh giá: luôn đoán lớp lớn nhất (học trên train, chấm trên dev 2.422 tin) đã cho accuracy 0,1941 nhưng macro-F1 chỉ 0,0203 (mô hình đối chứng, mục 2.4.1). Vì vậy độ đo chính của bài toán phân loại là macro-F1, và hàm mất mát có trọng số lớp (mục 2.3.1).
 
 ### 3.3.2. Phân bố mức lương
 
-Trên 30.279 tin, 93,0 % công bố lương dưới dạng một khoảng; nhãn là trung điểm của khoảng. Bảng 3.5 tóm tắt phân bố của nhãn lương.
+Trên 30.279 tin, 28.159 tin (93,0 %) ghi lương dưới dạng một khoảng và 2.120 tin ghi một mức; nhãn là trung điểm của khoảng. Bảng 3.5 tóm tắt phân bố của nhãn lương.
 
 **Bảng 3.5: Phân bố nhãn lương (triệu đồng/tháng, 30.279 tin)**
 
@@ -150,7 +150,7 @@ Trên 30.279 tin, 93,0 % công bố lương dưới dạng một khoảng; nhãn
 | Phân vị 99 % | 50 |
 | Lớn nhất | 500 |
 
-Một nửa số tin trả từ 10,5 đến 17,5 triệu. Trung bình cao hơn trung vị khoảng 2 triệu, vì một số ít tin lương rất cao kéo nó lên: 99 % số tin trả không quá 50 triệu, nhưng tin cao nhất ghi 500 triệu. Theo quy tắc IQR, 1.948 tin nằm trên hàng rào 28 triệu. Ở hai biên có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, nghi nhập sai đơn vị. Đề tài giữ nguyên các tin này, không sửa và không bỏ; cái đuôi được xử lý trong hàm mất mát (mục 2.3.2). Độ lệch của phân bố bằng 12,15 trên thang thô (Hình 3.2). Sau phép biến đổi log1p, độ lệch còn 0,04, gần như đối xứng (Hình 3.3). Vì vậy mô hình học trên log1p của lương, và mọi kết quả được quy đổi ngược về triệu đồng.
+Một nửa số tin trả từ 10,5 đến 17,5 triệu. Trung bình cao hơn trung vị 2,07 triệu, vì một số ít tin lương rất cao kéo nó lên: 99 % số tin trả không quá 50 triệu, nhưng tin cao nhất ghi 500 triệu. Theo quy tắc IQR, 1.948 tin nằm trên hàng rào 28 triệu. Ở hai biên có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, nghi nhập sai đơn vị. Đề tài giữ nguyên các tin này, không sửa và không bỏ; cái đuôi được xử lý trong hàm mất mát (mục 2.3.2). Độ lệch (skewness) đo mức mất cân đối của phân bố: bằng 0 khi hai phía cân nhau, càng lớn khi đuôi bên phải càng dài. Độ lệch của phân bố lương bằng 12,15 trên thang thô (Hình 3.2). Sau phép biến đổi log1p, độ lệch còn 0,04, gần như đối xứng (Hình 3.3). Vì vậy mô hình học trên log1p của lương, và mọi kết quả được quy đổi ngược về triệu đồng.
 
 ![Hình 3.2](../figures/eda/eda-v3-02a-luong-thang-tho.png)
 
@@ -168,7 +168,7 @@ Ngành nói rất ít về lương (Hình 3.4). Trung vị lương của các ng
 
 **Hình 3.4: Lương theo ngành (30.279 tin; hộp là khoảng tứ phân vị, vạch giữa là trung vị, không vẽ điểm ngoại lai)**
 
-Kinh nghiệm nói nhiều hơn (Hình 3.5). Trung vị lương tăng đều theo số năm kinh nghiệm yêu cầu, từ 11 triệu ở tin không yêu cầu kinh nghiệm lên 25 triệu ở tin yêu cầu trên 3 năm. Sáu nhóm kinh nghiệm giải thích 19,9 % biến thiên của log-lương, gấp khoảng sáu lần ngành; hệ số tương quan hạng Spearman giữa số tháng kinh nghiệm và lương là 0,45.
+Kinh nghiệm nói nhiều hơn (Hình 3.5). Trung vị lương tăng đều theo số năm kinh nghiệm yêu cầu, từ 11 triệu ở tin không yêu cầu kinh nghiệm lên 25 triệu ở tin yêu cầu trên 3 năm. Sáu nhóm kinh nghiệm giải thích 19,9 % biến thiên của log-lương, gấp 6,2 lần ngành; hệ số tương quan hạng Spearman giữa số tháng kinh nghiệm và lương là 0,45.
 
 ![Hình 3.5](../figures/eda/eda-v3-04-luong-theo-kinh-nghiem.png)
 
@@ -194,7 +194,7 @@ Nếu cắt bỏ, PhoBERT mất phần đuôi của 67,4 % số tin và chỉ gi
 
 ### 3.3.5. Từ đặc trưng của tiêu đề theo ngành
 
-Mục này hỏi: chỉ nhìn tiêu đề thì các ngành có tách được nhau không. Với mỗi từ trong tiêu đề (sau khi tách từ), đề tài lấy tỷ lệ tin của một ngành có từ đó, trừ đi tỷ lệ ấy ở các ngành còn lại. Từ có hiệu số lớn là từ đặc trưng của ngành. Bảng 3.7 liệt kê ba từ đặc trưng nhất của mỗi ngành, chỉ tính các từ xuất hiện trong ít nhất 20 tiêu đề của ngành.
+Mục này kiểm tra xem chỉ riêng tiêu đề có đủ để phân biệt các ngành hay không. Với mỗi từ trong tiêu đề (sau khi tách từ), đề tài lấy tỷ lệ tin của một ngành có từ đó, trừ đi tỷ lệ ấy ở các ngành còn lại. Từ có hiệu số lớn là từ đặc trưng của ngành. Bảng 3.7 liệt kê ba từ đặc trưng nhất của mỗi ngành, chỉ tính các từ xuất hiện trong ít nhất 20 tiêu đề của ngành.
 
 **Bảng 3.7: Ba từ đặc trưng nhất trong tiêu đề của mỗi ngành (30.279 tin; trong ngoặc: % tiêu đề của ngành có từ đó / % ở các ngành khác)**
 
@@ -210,14 +210,14 @@ Mục này hỏi: chỉ nhìn tiêu đề thì các ngành có tách được nh
 | Kỹ thuật điện – điện tử | kỹ thuật (30 / 3), kỹ sư (23 / 4), điện (14 / 1) |
 | Nông nghiệp – môi trường | kỹ sư (31 / 4), môi trường (15 / 0), an toàn lao động (13 / 0) |
 | Y tế – dược | điều dưỡng (8 / 0), trình dược viên (7 / 0), bác sĩ (7 / 0) |
-| Công nghệ thông tin | thiết kế (15 / 5), nhà, trong “nhà phát triển”, “nhà phân tích” (9 / 0), phần mềm (8 / 0) |
+| Công nghệ thông tin | thiết kế (15 / 5), nhà (9 / 0), phần mềm (8 / 0) |
 | Logistics – vận tải | nhân viên (62 / 44), mua (17 / 0), hàng (17 / 3) |
 | Kinh doanh – bán hàng | kinh doanh (25 / 6), nhân viên (55 / 42), khách hàng (13 / 1) |
 | Du lịch – nhà hàng | nhân viên (60 / 43), bán (8 / 2), cửa hàng (5 / 0) |
 | Sản xuất – lao động phổ thông | nhân viên (56 / 43), kỹ thuật (12 / 3), sản xuất (7 / 0) |
 | Nhóm nghề khác | nhân viên (47 / 44); không từ nào khác đủ 20 tiêu đề |
 
-Nhiều ngành có từ riêng rất rõ: 69 % tiêu đề ngành kế toán chứa chữ “kế toán”, trong khi ở các ngành khác chỉ 1 %. Ngược lại, bốn ngành lớn là du lịch, kinh doanh, sản xuất và logistics có từ dẫn đầu hoặc gần đầu là “nhân viên”, một từ có mặt trong hơn 40 % tiêu đề của các ngành khác. Từ riêng của du lịch – nhà hàng lại là “bán” và “cửa hàng”, vốn là từ của bán hàng. Ngành công nghệ thông tin có từ dẫn đầu là “thiết kế”, cũng là từ dẫn đầu của ngành thiết kế – nghệ thuật. Nhóm nghề khác không có từ riêng nào.
+Nhiều ngành có từ riêng rất rõ: 69 % tiêu đề ngành kế toán chứa chữ “kế toán”, trong khi ở các ngành khác chỉ 1 %. Ngược lại, bốn ngành lớn là du lịch, kinh doanh, sản xuất và logistics có từ dẫn đầu hoặc gần đầu là “nhân viên”, một từ có mặt trong hơn 40 % tiêu đề của các ngành khác. Từ riêng của du lịch – nhà hàng lại là “bán” và “cửa hàng”, vốn là từ của bán hàng. Ngành công nghệ thông tin có từ dẫn đầu là “thiết kế”, cũng là từ dẫn đầu của ngành thiết kế – nghệ thuật. Nhóm nghề khác không có từ riêng nào. Từ “nhà” của ngành công nghệ thông tin đến từ các chức danh như “nhà phát triển”, “nhà phân tích”.
 
 Hệ quả: với các ngành lớn và gần nhau, tiêu đề một mình không đủ để phân biệt. Du lịch, kinh doanh và sản xuất cũng là ba ngành của các cặp mà mô hình chốt nhầm nhiều nhất trên dev (mục 4.8.1). Mô hình vì vậy đọc cả mô tả, yêu cầu và tám trường phụ, không chỉ tiêu đề.
 
