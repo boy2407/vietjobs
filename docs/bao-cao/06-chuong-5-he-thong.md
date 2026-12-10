@@ -77,7 +77,7 @@ nội dung chung. Chỉ riêng lớp này kéo macro-F1 của mô hình chốt t
 (Bảng 4.10).
 
 **Các ngành lớn gần nhau về nội dung.** Tiêu đề của bốn ngành lớn du lịch, kinh doanh,
-sản xuất và logistics đều dẫn đầu bằng từ “nhân viên”, và từ riêng của du lịch – nhà
+sản xuất và logistics đều có từ “nhân viên” ở đầu hoặc gần đầu danh sách từ đặc trưng, và từ riêng của du lịch – nhà
 hàng lại là từ của bán hàng (mục 3.3.6). Lỗi của mô hình dồn vào các cặp ngành gần nhau: riêng
 cặp du lịch – nhà hàng và kinh doanh – bán hàng có 105 lỗi trên dev, và năm cặp có nhiều tin xung đột nhãn nhất trong train chiếm 32,8 % số lỗi (Bảng 4.12).
 

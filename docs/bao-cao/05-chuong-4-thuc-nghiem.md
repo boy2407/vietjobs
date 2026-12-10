@@ -327,7 +327,7 @@ Với CafeBERT, mô hình đa nhiệm thân Dense có 332.433 tham số, và mô
 
 Mô hình chốt được huấn luyện trên GPU RTX 5080 16 GB, RAM 61 GB, với Python 3.12 và PyTorch 2.14.1. Quá trình huấn luyện mất 12.715,6 giây, khoảng 3 giờ 32 phút. Các mô hình RNN dùng để so sánh cũng được huấn luyện trên GPU, mỗi mô hình chạy một lần.
 
-Đầu Dense chạy trên máy có GPU RTX 5060. Văn bản được mã hóa trên GPU, còn đầu Dense huấn luyện trên CPU của máy đó, mỗi lần chạy mất 6–22 giây.
+Đầu Dense chạy trên máy có GPU RTX 5060. Văn bản được mã hóa trên GPU, còn đầu Dense huấn luyện trên CPU của máy đó, mỗi lần chạy mất 4,7–30,8 giây.
 
 Trước khi chấm test, mọi mô hình được chấm lại trên dev, và kết quả khớp với lần chấm lúc huấn luyện, sai lệch dưới 0,001.
 
@@ -379,7 +379,7 @@ Với CafeBERT, một mô hình đa nhiệm đạt macro-F1 0,6248 và MAE 4,092
 
 ### 4.4.4. Cắt bỏ và cắt đoạn
 
-Khi cắt bỏ phần vượt độ dài tối đa, PhoBERT mất 21,4 % số token của train, các bộ mã hóa 512 token mất khoảng 5 %, BamiBERT mất 0,10 % (Bảng 3.5). Cắt đoạn chia tin dài thành nhiều đoạn, nên không mất token nào. Bảng 4.6 so hai cách trên các mô hình đơn nhiệm.
+Khi cắt bỏ phần vượt độ dài tối đa, PhoBERT mất 21,6 % số token của train, các bộ mã hóa 512 token mất khoảng 5 %, BamiBERT mất 0,10 % (Bảng 3.5). Cắt đoạn chia tin dài thành nhiều đoạn, nên không mất token nào. Bảng 4.6 so hai cách trên các mô hình đơn nhiệm.
 
 **Bảng 4.6: Cắt bỏ và cắt đoạn với đầu Dense (dev)**
 
@@ -551,7 +551,7 @@ Bộ dữ liệu này chỉ dùng để nêu giới hạn của mô hình, khôn
 
 ## 4.10. Thảo luận
 
-Đầu RNN hơn đầu Dense ở cả năm bộ mã hóa, và phần tăng ở bài toán lương lớn hơn ở bài toán ngành (mục 4.5.1).
+Đầu RNN hơn đầu Dense ở cả năm bộ mã hóa: so với đầu Dense, macro-F1 tăng 1,7–6,9 % và MAE giảm 12,0–18,0 % (mục 4.5.1).
 
 Mô hình chốt còn cách trần do nhãn khoảng 0,17 macro-F1: 0,6425 so với 0,8133 (mục 4.6).
 
