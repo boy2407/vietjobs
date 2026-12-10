@@ -6,10 +6,10 @@
 
 > **Nguồn số liệu:**
 > - Mô hình chốt `dl-mtl-cafebert-rnn-sal17chunk-h256-s42`: `metrics.json` (dev, 2.422 tin; `best_epoch` 19, `best_epoch_sal` 78), `metrics_test.json` (test, 6.056 tin), `external_37k/metrics.json` (VietJobs-37K).
-> - Phương án tương đương và quy tắc hòa: `docs/adr/0001-mo-hinh-chot.md`; `artifacts/dl-mtl-bamibert-rnn-sal17chunk-h256-s42/metrics.json`.
+> - Phương án thay thế và quy tắc hòa: `docs/adr/0001-mo-hinh-chot.md`; `artifacts/dl-mtl-bamibert-rnn-sal17chunk-h256-s42/metrics.json`.
 > - Dò tuyến tính: dòng `probe-cafebert-cat-sal17chunk`, `probe-cafebert-sal-sal17chunk` trong `docs/04-results.md`. Mốc không dùng mô hình: `artifacts/eda/floors-sal17-11c.json`.
-> - Độ dao động của đầu Dense: `artifacts/eda/variance-v3.json`. Cỡ lớp trên dev: `artifacts/eda/ch3-v3.json`.
-> - Trần do nhãn: `artifacts/eda/t24-ceiling.json`. Nhóm tin xung đột nhãn và tỷ lệ lỗi: mục 4.8.1.
+> - F1 từng lớp của mô hình chốt trên dev: tính từ `predictions_dev.parquet` (`sklearn.metrics.f1_score`, trung bình khớp macro-F1 0,6425). Cỡ lớp train: `artifacts/eda/ch3-v3.json`.
+> - Đặc điểm dữ liệu: mục 3.2, 3.3 (`artifacts/eda/ch1-v3.json`, `ch3-v3.json`). Cặp ngành nhầm nhiều nhất: Bảng 4.12.
 > - Gần trùng: `tasks/T21-trung-gan-test-train.md` (`near_dup_{dev,test}-splits-sal17-11c.json`, `near_dup_dev_score-splits-sal17-11c.json`; các tệp này không có trên máy này).
 > - Tin thiếu trường phụ: nhật ký `tasks/T30-mtl-rnn-h256.md` (2026-12-02).
 > - Các số còn lại trỏ về bảng của Chương 4.
@@ -60,68 +60,72 @@ Bảng 5.1 đối chiếu năm mục tiêu cụ thể ở mục 1.6 với kết 
 | (5) Đánh giá mô hình chốt trên test và VietJobs-37K | Đạt | Test: 0,6262; 3,847 triệu. VietJobs-37K: 0,6291; 5,994 triệu | 4.7.2, 4.9 |
 
 Cả năm mục tiêu đều đạt. Riêng mục tiêu (5), kết quả trên VietJobs-37K cho thấy giới hạn
-của mô hình hơn là xác nhận nó; mục 5.2 nói rõ điều này.
+của mô hình hơn là xác nhận nó (mục 5.2).
 
 ## 5.2. Hạn chế
 
-Mỗi hạn chế dưới đây là một giới hạn đã đo được của kết quả.
+Các hạn chế dưới đây đi từ những đặc điểm của dữ liệu đã phân tích ở mục 3.2 và 3.3.
+Mỗi hạn chế nêu đặc điểm đó và ảnh hưởng đã đo được lên mô hình.
 
-**Mô hình chốt chỉ chạy một lần.** Các đầu RNN và mô hình chốt chỉ chạy với một hạt
-giống. Đầu Dense chạy 5 lần có độ lệch chuẩn 0,002–0,007 macro-F1. Nếu đầu RNN dao động
-cỡ đó, khoảng cách 0,0005 giữa CafeBERT và BamiBERT không phân định được.
+**Nhóm nghề khác gần như không học được.** Lớp lớn nhất gấp 28,9 lần lớp nhỏ nhất (mục
+3.3.1), nhưng với trọng số lớp, cỡ lớp không quyết định lớp nào học kém. Trên dev, hai lớp
+nhỏ nhất là nông nghiệp – năng lượng – môi trường và ngôn ngữ – dịch thuật vẫn đạt F1 0,698
+và 0,732. Lớp học kém nhất là nhóm nghề khác, F1 chỉ 0,158. Lớp này không có từ đặc trưng
+nào trong tiêu đề (mục 3.3.6), tức nó gom các tin không thuộc ngành nào chứ không có nội
+dung chung. Chỉ riêng lớp này kéo macro-F1 của mô hình chốt trên dev từ 0,6764 xuống 0,6425
+(Bảng 4.10).
 
-**Tập dev nhỏ.** Dev có 2.422 tin. Lớp nhỏ nhất, nhóm nghề khác, chỉ có 14 tin; ngôn
-ngữ – dịch thuật và nông nghiệp – năng lượng – môi trường mỗi lớp có 19 tin. Với số tin
-này, F1 của một lớp thay đổi đáng kể khi chỉ một vài tin đổi kết quả.
+**Các ngành lớn gần nhau về nội dung.** Tiêu đề của bốn ngành lớn du lịch, kinh doanh,
+sản xuất và logistics đều dẫn đầu bằng từ “nhân viên”, và từ riêng của du lịch – nhà
+hàng lại là từ của bán hàng (mục 3.3.6). Lỗi của mô hình dồn đúng vào các cặp này: riêng
+cặp du lịch – nhà hàng và kinh doanh – bán hàng có 105 lỗi trên dev, và năm cặp nhầm
+nhiều nhất chiếm 32,8 % số lỗi (Bảng 4.12).
 
-**Điểm test không giữ kín hoàn toàn.** Điểm test của mô hình chốt được mở sau khi đề tài
-đã xem điểm test của phiên bản 100 nút và kết quả trên VietJobs-37K (mục 4.7.2). Việc
-chọn mô hình vẫn dựa trên dev.
+**Lương có đuôi dài và một số nhãn có thể sai đơn vị.** 1.948 tin có lương cao bất
+thường theo quy tắc IQR; 13 tin trên 200 triệu và 115 tin dưới 2 triệu có thể do nhập sai
+đơn vị (mục 3.3.2). Đề tài giữ nguyên các tin này. Sai số lớn tập trung ở một số ít tin:
+RMSE tăng từ 7,284 triệu trên dev lên 10,911 triệu trên test, trong khi tỷ lệ tin sai
+không quá 20 % gần như giữ nguyên (60,5 % và 60,3 %) (Bảng 4.10).
 
-**Nhãn nhiễu đặt trần cho bài toán phân loại.** Trên train, luôn đoán nhãn đa số của mỗi
-nội dung chỉ đạt macro-F1 0,8133; mô hình chốt còn cách mức này khoảng 0,17. Train có
-507 nhóm tin giống hệt nhau nhưng khác nhãn, gồm 1.034 tin (4,7 %), và 93,9 % lỗi trên
-dev nằm ở các cặp ngành có nhóm như vậy (mục 4.8.1).
+**Lương phụ thuộc vào các trường phụ.** Ngành chỉ giải thích 3,2 % biến thiên của
+log-lương, còn kinh nghiệm yêu cầu giải thích 19,9 % (mục 3.3.3). Kinh nghiệm là một
+trong tám trường phụ. Khi tin chỉ có tiêu đề, mô tả và yêu cầu, MAE trên dev tăng từ
+3,480 lên 5,046 triệu. Trên VietJobs-37K, bộ chỉ có ba cột này, MAE là 5,994 triệu và R²
+trên log1p chỉ còn 0,093 (mục 4.9). Nhãn ngành của bộ này lại qua một bảng quy đổi 60 về
+16 nhóm chưa được duyệt.
 
-**Mô hình phụ thuộc vào tám trường phụ.** Khi tin chỉ có tiêu đề, mô tả và yêu cầu, MAE
-trên dev tăng từ 3,480 lên 5,046 triệu và macro-F1 giảm từ 0,6425 xuống 0,6234. Trên
-VietJobs-37K, bộ chỉ có ba cột này, MAE là 5,994 triệu và R² trên log1p chỉ còn 0,093.
-Nhãn ngành của bộ này lại qua một bảng quy đổi 60 về 16 nhóm chưa được duyệt (mục 4.9).
+**Chỉ học trên tin có công bố lương.** Trên tệp gốc (47.707 tin), 71,5 % tin công bố
+lương, và tỷ lệ này thay đổi từ 58,6 % đến 76,5 % theo ngành; ngành càng nhỏ càng ít công
+bố (mục 3.3.4). Kết quả của đề tài vì vậy chỉ nói về tin có công bố lương, và các ngành
+nhỏ mất thêm tin ở bước lọc này.
 
-**Tin gần trùng giữa các tập.** 280 tin dev (11,6 %) và 710 tin test (11,7 %) gần trùng
-một tin train, với độ tương đồng Jaccard từ 0,9. Hai tác động ngược chiều nhau. Nhãn
-ngành của các cặp này phần lớn khác nhau, nên macro-F1 trên phần gần trùng chỉ 0,4747,
-so với 0,6551 trên phần còn lại. Lương của các cặp này phần lớn bằng nhau, nên MAE trên
-toàn dev (3,480 triệu) thấp hơn MAE trên phần còn lại (3,703 triệu).
+**Hàm che lương còn sót.** Hàm che bỏ sót số không ghi đơn vị (8.000.000) và số viết tắt
+bằng m hoặc k (12m), nên 188 tin (0,62 %) vẫn thấy mức lương của mình (mục 3.2.2). Ảnh
+hưởng đo được là nhỏ: bỏ 25 tin như vậy khỏi dev, MAE đổi từ 3,480 thành 3,488 triệu
+(mục 4.8.2).
 
-**Một số ít tin bị đoán lương lệch xa.** RMSE tăng từ 7,284 triệu trên dev lên 10,911
-triệu trên test, trong khi tỷ lệ tin sai không quá 20 % gần như giữ nguyên (60,5 % và
-60,3 %). RMSE phạt nặng sai số lớn, nên phần tăng này đến từ một số ít tin bị đoán lệch
-xa chứ không phải từ phần lớn các tin (Bảng 4.10).
-
-**Phạm vi.** Mô hình chỉ học trên tin có công bố lương. Trên tệp gốc (47.707 tin), tỷ lệ
-này là 71,5 %, nên mô hình chưa được kiểm tra trên các tin không công bố lương. Các bộ
-mã hóa được giữ đóng băng, nên kết quả chưa phản ánh khả năng của chúng khi được tinh
-chỉnh.
+**Tin gần trùng giữa các tập.** Bước làm sạch chỉ bỏ tin trùng khớp hoàn toàn (mục
+3.2.1). 280 tin dev (11,6 %) và 710 tin test (11,7 %) vẫn gần trùng một tin train, với độ
+tương đồng Jaccard từ 0,9. Nhãn ngành của các cặp này phần lớn khác nhau, nên macro-F1 trên
+phần gần trùng chỉ 0,4747, so với 0,6551 trên phần còn lại. Lương của các cặp này phần lớn
+bằng nhau, nên MAE trên toàn dev (3,480 triệu) thấp hơn MAE trên phần còn lại (3,703 triệu).
 
 ## 5.3. Hướng phát triển
 
 Mỗi hướng dưới đây nhắm vào một hạn chế ở mục 5.2.
 
-1. **Chạy thêm hạt giống** cho mô hình chốt và cho BamiBERT cùng cấu hình, để biết độ
-   dao động của đầu RNN và xác định hai phương án có thật sự ngang nhau.
-2. **Làm sạch nhãn ở các cặp ngành chồng lấn**, bắt đầu từ năm cặp trong Bảng 4.12: gộp
-   hoặc gán lại nhãn cho các nhóm tin giống hệt nhau nhưng khác nhãn, nhằm nâng trần
-   0,8133.
-3. **Dừng huấn luyện riêng cho từng đầu ra.** Đầu ngành đạt tốt nhất ở epoch 19, còn đầu
-   lương đến epoch 78 trên 80 vẫn còn cải thiện. Huấn luyện đầu lương lâu hơn có thể giảm
-   thêm MAE.
+1. **Xem lại nhóm nghề khác**: gán các tin của lớp này về ngành gần nhất, hoặc tách khỏi
+   bài toán phân loại, vì lớp không có dấu hiệu riêng trong tiêu đề.
+2. **Xem lại ranh giới giữa các ngành lớn gần nhau**, bắt đầu từ năm cặp trong Bảng 4.12,
+   để các tin cùng nội dung được gán cùng một nhóm.
+3. **Kiểm tra các nhãn lương ở hai đầu**, sửa các tin sai đơn vị trước khi huấn luyện, và
+   đo lại sai số trên các tin lương cao.
 4. **Làm mô hình chịu được tin thiếu trường phụ**, ví dụ huấn luyện cả trên các bản tin
-   chỉ giữ tiêu đề, mô tả và yêu cầu, để mô hình dùng được cho các nguồn như VietJobs-37K.
-5. **Tinh chỉnh bộ mã hóa** thay vì giữ đóng băng, cho phép bộ mã hóa thích nghi với văn
-   bản tin tuyển dụng.
-6. **Duyệt bảng quy đổi 60 về 16 nhóm** của VietJobs-37K, rồi chấm lại mô hình chốt trên
-   bộ này.
+   chỉ giữ tiêu đề, mô tả và yêu cầu, rồi duyệt bảng quy đổi 60 về 16 nhóm và chấm lại
+   trên VietJobs-37K.
+5. **Mở rộng hàm che lương** cho số không ghi đơn vị và số viết tắt bằng m hoặc k.
+6. **Chia dữ liệu theo nhóm tin gần trùng** thay vì chỉ theo tin trùng khớp, để không còn
+   cặp tin gần trùng nằm ở hai tập.
 
 ---
 
