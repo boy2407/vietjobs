@@ -38,5 +38,5 @@ own rows, status and log; status is authoritative **in the sheet**.
 | 042 | Skill `dan-y` (liệt kê ý từng chương) và `viet-lai` (viết lại theo dàn ý đã sửa) ([sheet](042-skill-dan-y-viet-lai.md)) | done (chưa chạy thử) | Claude (main session) | 2026-12-09 |
 | 043 | Viết lại Chương 3 theo dàn ý đã sửa, đồng bộ Doc ([sheet](043-viet-lai-chuong-3.md)) | doing (chờ tác giả làm mới mục lục Doc) | Claude (main session) | 2026-12-09 |
 | 044 | Skill `tim-y` (tìm ý cho chương chưa viết) và dàn ý Chương 4 ([sheet](044-skill-tim-y-chuong-4.md)) | doing (Chương 4 đã lên Doc; chờ tác giả quyết 4.7.4, 4.8.2) | Claude (main session) | 2026-12-09 |
-| 045 | Skill `kiem-tra-trinh-bay` (lề, font, mục lục, ngắt trang bảng, hình mờ, thuật ngữ) ([sheet](045-skill-kiem-tra-trinh-bay.md)) | done | Claude (main session) | 2026-12-10 |
 | 045 | Kiểm tra độ chính xác Chương 4, 5 so với mã và kết quả chạy ([sheet](045-kiem-tra-chinh-xac-chuong-4-5.md)) | done (sửa 4 điểm, giữ 92) | Claude (main session) | 2026-12-10 |
+| 046 | Skill `kiem-tra-trinh-bay` (lề, font, mục lục, ngắt trang bảng, hình mờ, thuật ngữ) ([sheet](046-skill-kiem-tra-trinh-bay.md)) | done | Claude (main session) | 2026-12-10 |

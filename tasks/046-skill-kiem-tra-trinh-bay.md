@@ -1,4 +1,4 @@
-# 045 — Skill `kiem-tra-trinh-bay`: kiểm tra trình bày báo cáo
+# 046 — Skill `kiem-tra-trinh-bay`: kiểm tra trình bày báo cáo
 
 **Status:** done · **Assignee:** Claude (main session) · **Updated:** 2026-12-10
 
