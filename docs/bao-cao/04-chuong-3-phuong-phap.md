@@ -120,7 +120,7 @@ Một khác biệt đo được giữa các tập là tin đăng lại: 11.788 t
 
 ## 3.3. Phân tích khám phá dữ liệu
 
-Mọi con số trong mục này đo trên bộ dữ liệu đã làm sạch, gồm 30.279 tin của cả ba tập. Ngoại lệ duy nhất là độ dài token (mục 3.3.4), đo trên train và ghi rõ phạm vi tại chỗ. Mỗi mục con nêu một đặc điểm của dữ liệu, con số cho thấy đặc điểm đó, và lựa chọn của đề tài đi theo nó.
+Mọi con số trong mục này đo trên bộ dữ liệu đã làm sạch, gồm 30.279 tin của cả ba tập. Có hai ngoại lệ, ghi rõ phạm vi tại chỗ: tỷ lệ công bố lương (mục 3.3.4) đo trên tệp gốc (47.707 tin), và độ dài token (mục 3.3.5) đo trên train. Mỗi mục con nêu một đặc điểm của dữ liệu, con số cho thấy đặc điểm đó, và lựa chọn của đề tài đi theo nó.
 
 ### 3.3.1. Độ lệch lớp
 
@@ -178,7 +178,11 @@ Kinh nghiệm nói nhiều hơn (Hình 3.5). Trung vị lương tăng đều the
 
 Hệ quả: trên dữ liệu này, lương gắn với kinh nghiệm yêu cầu chặt hơn nhiều so với ngành. Đây là mối liên hệ quan sát được, chưa cho biết trường kinh nghiệm giúp mô hình dự đoán tốt hơn đến đâu. Trường kinh nghiệm nằm trong chuỗi 11 cột mà mô hình đọc (Bảng 3.1).
 
-### 3.3.4. Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa
+### 3.3.4. Tỷ lệ công bố lương theo ngành
+
+Trên tệp gốc sau khi xóa trùng khớp, 34.093 trên 47.707 tin có công bố lương, tức 71,5 %. Tỷ lệ này khác nhau theo ngành, từ 58,6 % ở nhóm nghề khác đến 76,5 % ở du lịch – nhà hàng, và ngành càng nhỏ càng ít công bố (tương quan Pearson giữa tỷ lệ công bố và logarit cỡ lớp là 0,610, p = 0,0122). Các ngành công bố ít vì vậy mất một phần tin lớn hơn ở bước giữ tin có công bố lương (mục 3.2.1). Cái giá là phạm vi nghiên cứu hẹp lại: kết quả của đề tài chỉ nói về những tin tuyển dụng có công bố lương.
+
+### 3.3.5. Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa
 
 Mỗi bộ mã hóa chỉ nhận một chuỗi có độ dài tối đa. Chuỗi dài hơn mặc định bị cắt bỏ phần đuôi. Bảng 3.6 đo độ dài chuỗi ghép 11 cột của 21.801 tin train, bằng chính bộ tách token của từng bộ mã hóa.
 
@@ -194,7 +198,7 @@ Mỗi bộ mã hóa chỉ nhận một chuỗi có độ dài tối đa. Chuỗi
 
 Nếu cắt bỏ, PhoBERT mất phần đuôi của 67,4 % số tin và chỉ giữ 78,4 % số token; CafeBERT mất phần đuôi của 18,7 % số tin. Phần đuôi gồm các trường phụ như kinh nghiệm, ngôn ngữ và phúc lợi (mục 3.2.2). Cắt bỏ cũng không công bằng giữa các bộ mã hóa, vì bộ có giới hạn ngắn mất nhiều văn bản hơn. Đề tài vì vậy chia tin dài thành nhiều đoạn thay cho cắt bỏ (mục 2.1.4), cho cả năm bộ mã hóa; số đoạn trung bình mỗi tin ở cột cuối của Bảng 3.6. Kết quả so sánh hai cách trên dev ở mục 4.4.4.
 
-### 3.3.5. Từ đặc trưng của tiêu đề theo ngành
+### 3.3.6. Từ đặc trưng của tiêu đề theo ngành
 
 Mục này kiểm tra xem chỉ riêng tiêu đề có đủ để phân biệt các ngành hay không. Với mỗi từ trong tiêu đề (sau khi tách từ), đề tài lấy tỷ lệ tin của một ngành có từ đó, trừ đi tỷ lệ ấy ở các ngành còn lại. Từ có hiệu số lớn là từ đặc trưng của ngành. Bảng 3.7 liệt kê ba từ đặc trưng nhất của mỗi ngành, chỉ tính các từ xuất hiện trong ít nhất 20 tiêu đề của ngành.
 

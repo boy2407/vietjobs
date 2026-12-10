@@ -96,8 +96,10 @@ Quyết định chốt trong phiên grilling 2026-11-27 (Q1–Q21): sửa thẳn
 - **3.3 Phân tích khám phá dữ liệu** *(đo trên tệp gốc 47.707 tin, Rule 8)*
   - 3.3.1 Độ lệch lớp
   - 3.3.2 Phân bố mức lương
-  - 3.3.3 Tỷ lệ công bố lương
-  - 3.3.4 Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa (số đo trên train v3 trong T23)
+  - 3.3.3 Lương theo ngành và theo kinh nghiệm
+  - 3.3.4 Tỷ lệ công bố lương theo ngành *(tệp gốc 47.707 tin)*
+  - 3.3.5 Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa (số đo trên train v3 trong T23)
+  - 3.3.6 Từ đặc trưng của tiêu đề theo ngành
 - **3.4 Mô tả hệ thống** *(mục mới, ghi chú "rõ, kế thừa và cải tiến")*
   - 3.4.1 Kiến trúc tổng thể: tin thô → tiền xử lý → bộ mã hóa đóng băng → đầu mạng → hai đầu ra (Hình 4.2 cũ chuyển về đây).
   - 3.4.2 Phần kế thừa: các bộ mã hóa tiền huấn luyện; đầu BiGRU‖BiLSTM→CNN của [14].
@@ -202,3 +204,4 @@ Thất bại không kể lại ở chương này, đã có ở Chương 4: nhãn
 | 2026-12-10 | Claude | Theo tác giả: bỏ chữ "nút". Lớp Dense dùng "nơ-ron", RNN dùng "kích thước ẩn (hidden size)"; tiêu đề Bảng 4.8 ghi "hidden 100/256". Thêm định nghĩa nơ-ron ở 2.2.1 và trạng thái ẩn, kích thước ẩn ở 2.2.2. Sửa luôn câu sai ở 4.2.2 "Cỡ lớn chỉ dùng cho mô hình chốt" thành dùng cho năm mô hình đa nhiệm ở hai cột phải Bảng 4.8. Doc: 21 `replaceAllText`, mỗi chuỗi 1 chỗ, đọc lại còn 0 chữ "nút". Repo: Ch2 (§2.4.1, cấu trúc repo còn lệch Doc), Ch3 §3.4.1, Ch5 §5.1.1; repo Ch2 chưa có câu "trí nhớ" nên chưa thêm định nghĩa kích thước ẩn |
 | 2026-12-10 | Claude | /kiem-tra-van Chương 5: Doc chưa có thân Ch5, kiểm bản repo đối chiếu Doc. Áp 9 sửa vào repo: tách câu mô tả mô hình 5.1.1; "hai lớp nhỏ nhất sau nhóm nghề khác"; bỏ vế "với trọng số lớp" (chưa có lần chạy bỏ trọng số để so); hạ các câu suy luận ("cho thấy"); 3.2.1 "không bỏ tin gần trùng"; Bảng 5.1 gọn, mỗi ô một kết quả. Bỏ vế MAE phần dev sạch 3,703 vì Chương 4 chưa có số này. Kiểm lại: đạt. Còn chờ tác giả: mục lục Doc thiếu dòng 3.3.4 "Tỷ lệ công bố lương theo ngành" (thân Doc có 6 tiểu mục 3.3); §4.8.3 "Độ lệch và phương sai" mới có tiêu đề; ghi Ch5 lên Doc |
 | 2026-12-10 | Claude | Ghi Chương 5 lên Doc, trước "TÀI LIỆU THAM KHẢO": đề mục chữ số như Ch4 (H1 ngắt trang, H2 thụt 18/36, H3 thụt 36/54 có tab), 7 hạn chế và 6 hướng có cụm đầu in đậm, Bảng 5.1 định dạng như Bảng 4.12 (viền 0,75, hàng tiêu đề xám, tổng rộng 451 pt). Ba lệnh batchUpdate có `requiredRevisionId`. Đọc lại: 35/35 đoạn và dòng bảng khớp bản repo `06-chuong-5-he-thong.md` (trừ khối nguồn số liệu và điều hướng, chỉ có ở repo). Mục lục Doc đã có đủ đề mục Ch5; danh mục bảng cần tác giả làm mới |
+| 2026-12-10 | Claude | Mục lục Doc: thêm dòng "3.3.4. Tỷ lệ công bố lương theo ngành", đổi số độ dài văn bản thành 3.3.5 và từ đặc trưng thành 3.3.6 (đọc lại khớp thân Doc; mọi "mục 3.3.x" trong Doc trỏ đúng). Repo Ch3: thêm §3.3.4 chép từ Doc, đánh lại số 3.3.5, 3.3.6, đoạn mở §3.3 chép theo Doc. Khung Ch3 ở trên cập nhật theo |
