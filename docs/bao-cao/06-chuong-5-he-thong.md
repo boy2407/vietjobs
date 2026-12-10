@@ -27,10 +27,12 @@ băng, đưa qua một thân RNN 256 nút dùng chung rồi tách thành hai đ�
 hình đạt macro-F1 0,6425 và MAE 3,480 triệu đồng. Trên test, hai con số này là 0,6262
 và 3,847 triệu đồng (Bảng 4.10).
 
-Mô hình được chọn trên dev. Chênh lệch macro-F1 dưới 0,008 được coi là hòa, và khi hòa
-thì chọn mô hình đơn giản hơn. Vì vậy một mô hình đa nhiệm được chọn thay cho hai mô
-hình đơn nhiệm gần ngang nó. BamiBERT với cùng cấu hình đạt 0,6420 và 3,510 triệu, là
-phương án tương đương (mục 4.5.2).
+Mô hình được chọn bằng điểm trên dev. Trong năm mô hình đa nhiệm cùng cấu hình, mô hình
+dùng CafeBERT có điểm cao nhất ở cả hai bài toán. Các mô hình đơn nhiệm tốt nhất đạt
+điểm gần bằng nó, nhưng phải dùng hai mô hình mới làm được hai bài toán. Đề tài coi
+chênh lệch macro-F1 dưới 0,008 là ngang nhau, nên chọn một mô hình đa nhiệm cho gọn.
+BamiBERT có điểm sát nhất với mô hình chốt (0,6420 và 3,510 triệu), nên được ghi là
+phương án thay thế (mục 4.5.2).
 
 So với các mốc trên cùng dev, mô hình chốt hơn rõ (Bảng 4.11). Luôn đoán lớp lớn nhất
 chỉ cho macro-F1 0,0203, và luôn đoán trung vị lương cho MAE 5,586 triệu. Dò tuyến tính
