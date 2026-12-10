@@ -126,3 +126,8 @@
   classification families, not 14.
 - 2026-12-10 — 4.8.3 heading written to the Doc: MỤC LỤC line after 4.8.2 and HEADING_3 in the body before 4.9
   (same indents as 4.8.2). Body text not written yet. Backup copy `17RqSPVeL7U49KchHFs1lCvhly_xrd3yHJxMZc0sG3kQ`.
+- 2026-12-10 — `artifacts/eda/variance-v3.json` was missing from disk; re-ran `scripts/t29_variance_v3.py` (`.venv`).
+  Every number in `T29-nhap-4.8.3.md` matches the new file: seed sd 0.0023–0.0068 (13 `f1_macro` families),
+  0.0235–0.0353 (5 `mae_trieu`), best→last drop median 0.0093 Dense (65) / 0.0157 RNN (15), 80 runs; final model
+  epoch 19/78/80 = 0.6425 / MAE 3.480 / 0.6161 from `history.jsonl`. Tie threshold 0.008 is in Doc §4.2. Draft still
+  waits for the author's approval before it goes into the Doc.
