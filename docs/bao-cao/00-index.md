@@ -26,8 +26,7 @@ chuyển sang `xong` khi mọi con số trong chương đã có nguồn đo th�
 | 2 | [03-chuong-2-tong-quan.md](03-chuong-2-tong-quan.md) | Cơ sở lý thuyết | **Đã cập nhật phần hàm mất mát ngày 2026-12-07: 12 công thức và Bảng 2.2; Doc §2.3 tương ứng repo §2.5. Cấu trúc toàn chương chưa đồng nhất (T36).** | mã loss và artifact v3; số của [13], [14] đối chiếu với bản PDF |
 | 3 | [04-chuong-3-phuong-phap.md](04-chuong-3-phuong-phap.md) | Dữ liệu và hệ thống đề xuất | **khớp Doc** (chép lại từ Doc 2026-12-07, T37: 3.1–3.4, §3.2 gom ba tiểu mục) | [01](../01-data-audit.md) · [02](../02-vietnamese-nlp.md) · [03](../03-protocol.md) · [06](../06-baseline-dl.md) |
 | 4 | [05-chuong-4-thuc-nghiem.md](05-chuong-4-thuc-nghiem.md) | Thực nghiệm và đánh giá | **bản thảo · phân tích lỗi §4.5 chờ T2.1** | [04-results.md](../04-results.md) — xem §3 |
-| 5 | [06-chuong-5-he-thong.md](06-chuong-5-he-thong.md) | Cài đặt mã nguồn thực nghiệm | **xong bản thảo** | [08](../08-ma-nguon.md) · `pytest -q` |
-| 6 | [07-chuong-6-ket-luan.md](07-chuong-6-ket-luan.md) | Kết luận và hướng phát triển | **bản thảo một phần** | [09](../09-lo-trinh.md) |
+| 5 | [06-chuong-5-he-thong.md](06-chuong-5-he-thong.md) | Kết luận và hướng phát triển (gộp Ch5, Ch6 cũ 2026-12-10) | **thân còn nội dung mã nguồn cũ; chờ viết theo dàn ý Ch5 trong T25** | ADR 0001 · `04-results.md` · Doc Chương 4 |
 | — | [08-tai-lieu-tham-khao.md](08-tai-lieu-tham-khao.md) | Tài liệu tham khảo (IEEE) | **đang bổ sung** | — |
 | — | [09-phu-luc.md](09-phu-luc.md) | Phụ lục | **bản thảo** | — |
 
@@ -195,7 +194,7 @@ Quy tắc 11 trong [../../AGENTS.md](../../AGENTS.md).
    thành phương pháp, kiến trúc, hệ thống hay kết quả; không có câu "sẽ", "dự kiến",
    "đề xuất" trong thân bài.
 2. **Việc cần làm vẫn giữ**, nhưng chỉ ở chỗ dành cho nó: `TASKS.md`,
-   [09-lo-trinh.md](../09-lo-trinh.md), mục tiêu ở §1.2 và hướng phát triển ở §6.3.
+   [09-lo-trinh.md](../09-lo-trinh.md), mục tiêu ở §1.2 và hướng phát triển ở §5.3.
    Ở mọi chỗ khác, số liệu còn thiếu là **một dòng** `⛔` kèm mã task.
 3. **Việc đã làm thì viết gọn.** Chỉ kể các bước nằm trên đường dữ liệu mô hình thật
    sự đọc, đúng thứ tự, một lần. Không liệt kê bước đã gỡ hay việc cố ý không làm

@@ -1,4 +1,4 @@
-[← Chương 4](05-chuong-4-thuc-nghiem.md) · [Bảng điều khiển](00-index.md) · [Chương 6 →](07-chuong-6-ket-luan.md)
+[← Chương 4](05-chuong-4-thuc-nghiem.md) · [Bảng điều khiển](00-index.md) · [Tài liệu tham khảo →](08-tai-lieu-tham-khao.md)
 
 # CHƯƠNG 5. CÀI ĐẶT MÃ NGUỒN THỰC NGHIỆM
 
@@ -94,4 +94,4 @@ thử xanh, ba bất biến chống rò rỉ được canh bằng 30 kiểm th�
 
 ---
 
-[← Chương 4](05-chuong-4-thuc-nghiem.md) · [Chương 6 →](07-chuong-6-ket-luan.md)
+[← Chương 4](05-chuong-4-thuc-nghiem.md) · [Tài liệu tham khảo →](08-tai-lieu-tham-khao.md)

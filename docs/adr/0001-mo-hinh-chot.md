@@ -23,5 +23,5 @@ one multi-task run was chosen over the two single-task runs, which tie with it (
 - The `disclosed` task leaves the thesis: every v3 row is salary-disclosed.
 - Only one seed exists for this run. Its seed variance is a stated limitation, not measured.
 - If a posting lacks the extra fields (location, experience, benefits, …), dev salary MAE rises
-  to 5.046 (T30). This is reported in §6.3.
+  to 5.046 (T30). This is reported in §5.2.
 - The linear probe on v3, which Rule 12 needs as a bar, is still to run (T34).
