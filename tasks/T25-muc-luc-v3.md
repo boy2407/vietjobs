@@ -145,7 +145,7 @@ Quyết định chốt trong phiên grilling 2026-11-27 (Q1–Q21): sửa thẳn
   3. Điểm test không giữ kín hoàn toàn: mở sau khi đã xem test bản 100 nút và VietJobs-37K. *(ADR 0001, mục 4.7.2)*
   4. Trần do nhãn 0,8133, mô hình chốt cách khoảng 0,17; train có 507 nhóm tin xung đột nhãn (4,7 %); 93,9 % lỗi ở các cặp có xung đột. *(`t24-ceiling.json`; mục 4.6, 4.8.1)*
   5. Phụ thuộc tám trường phụ: bỏ khỏi dev thì MAE 3,480 → 5,046, macro-F1 0,6425 → 0,6234; VietJobs-37K MAE 5,994, R² log 0,093, bảng quy đổi 60 → 16 còn nháp. *(theo T30; mục 4.9)*
-  6. Gần trùng: 11,7 % tin test gần trùng train; 280 tin dev gần trùng có macro-F1 0,4747. *(`near_dup_dev.json`, `near_dup_test.json`; mục 4.8.1)*
+  6. Gần trùng: 11,7 % tin test gần trùng train; 280 tin dev gần trùng có macro-F1 0,4747. *(T21: `near_dup_{dev,test}-splits-sal17-11c.json`; mục 4.8.1)*
   7. Lỗi lương dồn ở đuôi cao: RMSE 7,284 (dev) → 10,911 (test), tỷ lệ sai không quá 20 % gần như giữ nguyên. *(Bảng 4.10)*
   8. Phạm vi: chỉ tin có công bố lương; bộ mã hóa đóng băng. Tệp gốc (47.707 tin) có 71,5 % tin công bố lương. *(mục 1.7)*
 - **5.3 Hướng phát triển**: mỗi hướng đáp một hạn chế ở 5.2, theo thứ tự đó; không có hướng nào thiếu hạn chế đi kèm.
@@ -194,3 +194,4 @@ Thất bại không kể lại ở chương này, đã có ở Chương 4: nhãn
 
 | 2026-12-07 | Codex | T38: sửa riêng §3.1 trong Doc và repo; chi tiết mã băm/đọc tệp chuyển sang Phụ lục B. Đã đọc lại nội dung. Mục lục Doc và §1.10 khớp năm chương; thân Ch4 còn trống, Ch5 chưa có. Repo Ch1 vẫn §1.9/tên Ch3 cũ; chưa sửa ngoài phạm vi. Xem tasks/T38-sua-muc-3-1.md. |
 | 2026-12-10 | Claude | Chương 5: tìm ý (/tim-y) rồi dàn ý (/dan-y), tác giả duyệt ý. Mục lục Doc đọc lại, không đổi: 5 chương, Ch5 = 5.1.1, 5.1.2, 5.2, 5.3. Ch5 và Ch6 cũ của repo gộp làm một; phần mã nguồn cũ không đưa vào. Dàn ý ghi ở mục Chương 5 bên trên, kèm 4 điểm mở. Chưa viết nháp, chưa ghi Doc |
+| 2026-12-10 | Claude | Nháp Chương 5 viết vào `docs/bao-cao/06-chuong-5-he-thong.md` theo dàn ý (thay nội dung mã nguồn cũ). Điểm mở xử lý tạm: VietJobs-37K ở hạn chế; mục tiêu (4) đáp cả đầu Dense và dò tuyến tính; giữ hướng 6; bỏ hướng 7 (demo). Thêm vào hạn chế gần trùng: MAE toàn dev 3,480 thấp hơn phần sạch 3,703 (T21). Chưa chạy /kiem-tra-van, /kiem-tra-chinh-xac; chưa ghi Doc |
