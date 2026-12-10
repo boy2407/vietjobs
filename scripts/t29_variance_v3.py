@@ -40,6 +40,10 @@ def main() -> None:
         if not hit or not (d / "metrics.json").exists():
             continue
         family, task, seed = hit.groups()
+        if family.endswith("-t24base"):
+            # T24's baseline re-runs dl-cat-cafebert-dense-sal17chunk with the same seeds
+            # and gives identical numbers; counting it twice would skew both summaries.
+            continue
         families[family][int(seed)] = score(json.loads((d / "metrics.json").read_text()), task)
         if task != "sal":
             f1 = [json.loads(line)["val_macro_f1"] for line in (d / "history.jsonl").open()]
