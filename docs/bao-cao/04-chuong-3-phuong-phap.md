@@ -233,9 +233,9 @@ Hệ thống nhận một tin tuyển dụng thô và trả về hai kết quả
 
 2. Bộ mã hóa đóng băng. CafeBERT tách chuỗi thành token và chia thành các đoạn 512 token. Mỗi đoạn cho một vectơ 1024 chiều cho mỗi token, lấy trung bình bốn lớp ẩn cuối. Token của mọi đoạn được nối liền thành một dãy. Bộ mã hóa không được huấn luyện; các vectơ được tính một lần và lưu lại.
 
-3. Thân RNN dùng chung. Dãy vectơ qua lớp SpatialDropout 0,2, rồi đi song song qua hai nhánh BiGRU và BiLSTM, mỗi nhánh 256 nút ẩn mỗi chiều. Sau mỗi nhánh là một lớp tích chập một chiều, rồi gộp trung bình và gộp cực đại, bỏ qua phần đệm. Lớp tích chập có cửa sổ 3, 64 kênh và hàm kích hoạt GELU. Bốn vectơ gộp được ghép thành một vectơ 256 chiều.
+3. Thân RNN dùng chung. Dãy vectơ qua lớp SpatialDropout 0,2, rồi đi song song qua hai nhánh BiGRU và BiLSTM, mỗi nhánh có kích thước ẩn 256 mỗi chiều. Sau mỗi nhánh là một lớp tích chập một chiều, rồi gộp trung bình và gộp cực đại, bỏ qua phần đệm. Lớp tích chập có cửa sổ 3, 64 kênh và hàm kích hoạt GELU. Bốn vectơ gộp được ghép thành một vectơ 256 chiều.
 
-4. Hai đầu ra. Mỗi đầu có lớp chuẩn hóa LayerNorm, một lớp kết nối đầy đủ 256 nút với GELU và dropout 0,3, rồi lớp ra: 16 giá trị cho ngành, một giá trị cho log1p của lương. Lương dự đoán được quy đổi ngược về triệu đồng.
+4. Hai đầu ra. Mỗi đầu có lớp chuẩn hóa LayerNorm, một lớp kết nối đầy đủ 256 nơ-ron với GELU và dropout 0,3, rồi lớp ra: 16 giá trị cho ngành, một giá trị cho log1p của lương. Lương dự đoán được quy đổi ngược về triệu đồng.
 
 Mô hình học bằng hàm mất mát (2.1), với trọng số lớp và trọng số theo khoảng lương như mô tả ở mục 2.3. Sai số lương chỉ tính trên tin có công bố lương. Các siêu tham số huấn luyện được liệt kê ở mục 4.2. Mỗi đầu ra giữ trọng số ở epoch tốt nhất của riêng nó trên dev: đầu ngành ở epoch 19 theo macro-F1, đầu lương ở epoch 78 theo MAE.
 

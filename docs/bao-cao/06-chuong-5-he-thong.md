@@ -23,7 +23,7 @@ mục 1.6, nêu các giới hạn đã đo được của kết quả và các h
 
 Đề tài xây dựng được một mô hình học sâu làm cả hai bài toán: phân loại tin tuyển dụng
 vào 16 nhóm ngành và ước lượng mức lương. Mô hình dùng vectơ của CafeBERT, giữ đóng
-băng, đưa qua một thân RNN 256 nút dùng chung rồi tách thành hai đầu ra. Trên dev, mô
+băng, đưa qua một thân RNN có kích thước ẩn 256, dùng chung, rồi tách thành hai đầu ra. Trên dev, mô
 hình đạt macro-F1 0,6425 và MAE 3,480 triệu đồng. Trên test, hai con số này là 0,6262
 và 3,847 triệu đồng (Bảng 4.10).
 
