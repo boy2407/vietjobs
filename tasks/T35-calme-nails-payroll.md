@@ -17,6 +17,8 @@ Each month's sheet has day rows and each employee's sales columns, then a monthl
 
 ## Progress log
 
+- 2026-12-07 — Added one employee slot to all 13 month sheets. Pending the author's details, the name is `Nhân viên mới`; base pay and commission rate are blank editable cells C44:D44. The daily header reads the name at A44. New daily revenue is in D6:D36; store revenue moved to E, daily totals to F. Store payroll moved to row 45, new employee payroll is row 44. Report references now include the new revenue column. Missing new pay settings prevent a complete payroll total once that employee has revenue. Native LibreOffice recalculation verified preserved inputs/totals across all months and a temporary scenario: 1,000,000 revenue with 4,000,000 base and 10% commission produces 4,100,000 new employee pay and 17,500,005 total payroll. Scenario values were not saved in the delivered file. Updated the existing `Calme_Nails_Doanh_Thu_Ngay_Theo_Thang_Da_Sua.xlsx`.
+
 - 2026-12-07 — Removed `Nhân viên` and all job-count columns from daily and salary tables at the author's request. Remapped revenue inputs and month totals into A:E and pay into A:F; updated report references. Verified in LibreOffice, then reopened the saved deliverable: 15 sheets, every daily revenue and monthly pay/rate input preserved in all 13 months, matching monthly totals, no removed labels/references or formula errors. December remains 53,000,045 revenue and 13,400,005 payroll. Updated `Calme_Nails_Doanh_Thu_Ngay_Theo_Thang_Da_Sua.xlsx` in place after checking the source had not changed during editing.
 
 ### Formula verification — 2026-12-07 repair

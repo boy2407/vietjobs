@@ -28,8 +28,13 @@ own rows, status and log; status is authoritative **in the sheet**.
 | T32 | MTL RNN h256 / conv 64 cho PhoBERT, XLM-R, ViSoBERT, BamiBERT trên v3, chẩn đoán sau T30 ([sheet](T32-mtl-rnn-h256-4enc.md)) | doing (Đợt 31 đang chạy) | Claude | 2026-12-03 |
 | T33 | Lỗ hổng che lương: 188/30.279 tin v3 còn lộ mức lương, ext37k 1/6.161 — ghi thành hạn chế trong nháp 3.2.3 ([sheet](T33-lo-che-luong.md)) | done | Claude (main session) | 2026-12-04 |
 | T34 | Chốt mô hình cho đề tài (CafeBERT MTL RNN h256, v3, bỏ `disclosed`) và các việc kéo theo: probe v3, sửa Chương 1, §6.3 ([sheet](T34-chot-mo-hinh.md)) | doing (probe xong; còn sửa Doc) | Claude (main session) | 2026-12-04 |
-| T35 | Sheet từng tháng: bỏ danh sách nhân viên và cột số việc ([sheet](T35-calme-nails-payroll.md)) | done | Codex (main session) | 2026-12-07 |
+| T35 | Sheet từng tháng: thêm một nhân viên vào doanh thu và lương ([sheet](T35-calme-nails-payroll.md)) | done | Codex (main session) | 2026-12-07 |
 | T36 | Viết lại mục hàm mất mát (Doc §2.3) và xuất hình công thức ([sheet](T36-ham-mat-mat.md)) | doing (2.3 bản chỉ bằng lời đã lên Doc; chờ tác giả đánh số tiểu mục, cập nhật mục lục) | Claude (main session) | 2026-12-07 |
 | T37 | Trình bày lại mục 3.2 Tiền xử lý: bỏ bảng năm bước, gom ba tiểu mục theo mục đích ([sheet](T37-trinh-bay-lai-3-2.md)) | done | Claude (main session) | 2026-12-07 |
 | T38 | Làm rõ mục 3.1, chuyển chi tiết đọc tệp xuống Phụ lục B ([sheet](T38-sua-muc-3-1.md)) | done | Codex (main session) | 2026-12-07 |
 | T39 | Cập nhật lời mở đầu Chương 3 ([sheet](T39-mo-dau-chuong-3.md)) | done | Codex (main session) | 2026-12-07 |
+| 040 | Pull repository updates ([sheet](040-pull-code.md)) | done | Claude (main session) | 2026-12-10 |
+| 041 | Kiểm tra văn Chương 3, bỏ PSI và danh sách bộ mã hóa của [14] ([sheet](041-kiem-tra-van-chuong-3.md)) | doing (chờ tác giả duyệt các điểm còn lại) | Claude (main session) | 2026-12-09 |
+| 042 | Skill `dan-y` (liệt kê ý từng chương) và `viet-lai` (viết lại theo dàn ý đã sửa) ([sheet](042-skill-dan-y-viet-lai.md)) | done (chưa chạy thử) | Claude (main session) | 2026-12-09 |
+| 043 | Viết lại Chương 3 theo dàn ý đã sửa, đồng bộ Doc ([sheet](043-viet-lai-chuong-3.md)) | doing (chờ tác giả làm mới mục lục Doc) | Claude (main session) | 2026-12-09 |
+| 044 | Skill `tim-y` (tìm ý cho chương chưa viết) và dàn ý Chương 4 ([sheet](044-skill-tim-y-chuong-4.md)) | doing (Chương 4 đã lên Doc; chờ tác giả quyết 4.7.4, 4.8.2) | Claude (main session) | 2026-12-09 |
