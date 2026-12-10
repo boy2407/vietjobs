@@ -118,3 +118,11 @@
 - 2026-12-04 — Bảng 3.1 and the paragraph after it rewritten (author approved): input counts (3 + 8 = 11 columns)
   in the table, label column is `salary_mid` (the model predicts the midpoint only), paragraph keeps only the
   "11 columns" sentence and fill rates. Draft and Doc. Backup copy `1QNXbBGEW9zr1XJrJixHzlpdBF5bBe8S2IoFF5lxAQ0Y`.
+- 2026-12-10 — author: the bias–variance measurements go in a new Ch.4 heading 4.8.3 "Độ lệch và phương sai"
+  (definitions stay in 2.4.2 of the Doc). Added to T25's outline; not yet in the Doc's MỤC LỤC or body (gws login
+  expired). Open: measure train macro-F1 for the bias gap or state it as a limitation; use the label ceiling 0.8133
+  as a bar or not; T25 says 2.4 = nhãn nhiễu / 2.5 = đánh giá while the Doc's MỤC LỤC says 2.4 = đánh giá.
+  Note: `variance-v3.json` lists `cafebert-dense` and `t24base` separately but they are the same runs → 13 Dense
+  classification families, not 14.
+- 2026-12-10 — 4.8.3 heading written to the Doc: MỤC LỤC line after 4.8.2 and HEADING_3 in the body before 4.9
+  (same indents as 4.8.2). Body text not written yet. Backup copy `17RqSPVeL7U49KchHFs1lCvhly_xrd3yHJxMZc0sG3kQ`.
