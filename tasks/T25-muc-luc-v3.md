@@ -131,6 +131,7 @@ Quyết định chốt trong phiên grilling 2026-11-27 (Q1–Q21): sửa thẳn
 - **4.8 Phân tích lỗi**
   - 4.8.1 Lỗi phân loại: ma trận nhầm lẫn; 5 cặp lớp chồng lấn; trần nhãn ≈ 0,81 (đo trên train)
   - 4.8.2 Lỗi ước lượng lương theo khoảng lương
+  - 4.8.3 Độ lệch và phương sai: dao động giữa các hạt giống và mức giảm dev từ epoch tốt nhất tới epoch cuối; định nghĩa ở 2.4.2. *(mục mới, theo T29, tác giả chọn 2026-12-10; số đo `artifacts/eda/variance-v3.json`; độ lệch train–dev `⛔`)*
 - **4.9 Đánh giá trên tập dữ liệu ngoài (VietJobs-37K)** `⛔ (T23.6b, T23.11b)`
 - **4.10 Thảo luận**
 
@@ -197,3 +198,4 @@ Thất bại không kể lại ở chương này, đã có ở Chương 4: nhãn
 | 2026-12-10 | Claude | Nháp Chương 5 viết vào `docs/bao-cao/06-chuong-5-he-thong.md` theo dàn ý (thay nội dung mã nguồn cũ). Điểm mở xử lý tạm: VietJobs-37K ở hạn chế; mục tiêu (4) đáp cả đầu Dense và dò tuyến tính; giữ hướng 6; bỏ hướng 7 (demo). Thêm vào hạn chế gần trùng: MAE toàn dev 3,480 thấp hơn phần sạch 3,703 (T21). Chưa chạy /kiem-tra-van, /kiem-tra-chinh-xac; chưa ghi Doc |
 | 2026-12-10 | Claude | Viết lại câu lý do chọn mô hình cho dễ hiểu (CafeBERT cao nhất trong năm mô hình đa nhiệm; 0,008 chỉ để chọn đa nhiệm thay hai đơn nhiệm; BamiBERT là phương án thay thế vì sát nhất) ở repo Ch1 §1.8, repo Ch5 §5.1.1 và Doc §4.5.2 (`replaceAllText`, 1 chỗ, đọc lại khớp). Doc §1.9 không có câu này. Repo Ch4 chưa có bản §4.5.2 trên dữ liệu hiện tại để sửa |
 | 2026-12-10 | Claude | Theo tác giả: §5.2 bỏ ba hạn chế (test không giữ kín, trần nhãn, dev nhỏ) và viết lại theo đặc điểm dữ liệu ở 3.2–3.3: nhóm nghề khác (F1 dev 0,158, tính từ `predictions_dev.parquet`; hai lớp nhỏ nhất vẫn 0,698 và 0,732), ngành lớn gần nhau, đuôi lương, trường phụ, chỉ tin công bố lương, che lương sót 0,62 %, gần trùng. Bỏ luôn hạn chế một seed và đóng băng; §5.3 còn 6 hướng, mỗi hướng một hạn chế. Dàn ý Ch5 ở trên chưa cập nhật theo |
+| 2026-12-10 | Claude | Doc §4.8.1: thêm Bảng 4.13 "F1 của từng ngành của mô hình chốt (dev, 2.422 tin)" sau đoạn gần trùng, kèm một câu dẫn và một đoạn đọc bảng; định dạng chép theo Bảng 4.12. F1 tính từ `predictions_dev.parquet`, trung bình 16 lớp khớp 0,6425. Ghi bằng ba lệnh batchUpdate có `requiredRevisionId`, đọc lại khớp. Lỡ tạo bản sao lưu `1z-JW8BCQRbqudRKMnJvaiKaF8xxn2wnKF4MdTkD2Y0Y` (quy ước không cần). Repo Ch5 trỏ về Bảng 4.13. Repo Ch4 chưa có §4.8.1 bản hiện tại nên chưa thêm. Danh mục bảng: tác giả làm mới trên Doc |
