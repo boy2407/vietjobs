@@ -131,3 +131,7 @@
   0.0235–0.0353 (5 `mae_trieu`), best→last drop median 0.0093 Dense (65) / 0.0157 RNN (15), 80 runs; final model
   epoch 19/78/80 = 0.6425 / MAE 3.480 / 0.6161 from `history.jsonl`. Tie threshold 0.008 is in Doc §4.1, as the draft says. Draft still
   waits for the author's approval before it goes into the Doc.
+- 2026-12-10 — author approved; 4.8.3 body (5 paragraphs, verbatim from `T29-nhap-4.8.3.md`) written to the Doc under
+  the 4.8.3 heading with `requiredRevisionId`, NORMAL_TEXT justified like 4.8.2. Re-read: all 5 paragraphs match the
+  draft, 4.9 heading untouched. Same text plus the source block added to `05-chuong-4-thuc-nghiem.md`. Doc and repo
+  4.8.3 compared at this revision: identical.
