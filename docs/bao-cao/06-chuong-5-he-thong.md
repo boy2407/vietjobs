@@ -10,7 +10,7 @@
 > - Dò tuyến tính: dòng `probe-cafebert-cat-sal17chunk`, `probe-cafebert-sal-sal17chunk` trong `docs/04-results.md`. Mốc không dùng mô hình: `artifacts/eda/floors-sal17-11c.json`.
 > - F1 từng lớp của mô hình chốt trên dev: Bảng 4.13, tính từ `predictions_dev.parquet` (`sklearn.metrics.f1_score`, trung bình khớp macro-F1 0,6425).
 > - Đặc điểm dữ liệu: mục 3.2, 3.3 (`artifacts/eda/ch1-v3.json`, `ch3-v3.json`). Cặp ngành nhầm nhiều nhất: Bảng 4.12.
-> - Gần trùng: `tasks/T21-trung-gan-test-train.md` (`near_dup_{dev,test}-splits-sal17-11c.json`, `near_dup_dev_score-splits-sal17-11c.json`; các tệp này không có trên máy này).
+> - Gần trùng: mục 4.8.1, 4.10; `tasks/T21-trung-gan-test-train.md` (`near_dup_{dev,test}-splits-sal17-11c.json`; các tệp này không có trên máy này).
 > - Tin thiếu trường phụ: nhật ký `tasks/T30-mtl-rnn-h256.md` (2026-12-02).
 > - Các số còn lại trỏ về bảng của Chương 4.
 
@@ -22,10 +22,11 @@ mục 1.6, nêu các giới hạn đã đo được của kết quả và các h
 ### 5.1.1. Kết quả đạt được
 
 Đề tài xây dựng được một mô hình học sâu làm cả hai bài toán: phân loại tin tuyển dụng
-vào 16 nhóm ngành và ước lượng mức lương. Mô hình dùng vectơ của CafeBERT, giữ đóng
-băng, đưa qua một thân RNN có kích thước ẩn 256, dùng chung, rồi tách thành hai đầu ra. Trên dev, mô
-hình đạt macro-F1 0,6425 và MAE 3,480 triệu đồng. Trên test, hai con số này là 0,6262
-và 3,847 triệu đồng (Bảng 4.10).
+vào 16 nhóm ngành và ước lượng mức lương. Mô hình lấy vectơ từ CafeBERT, bộ mã hóa được
+giữ đóng băng. Các vectơ đi qua một thân RNN dùng chung có kích thước ẩn 256, rồi tách
+thành hai đầu ra, một cho ngành và một cho lương. Trên dev, mô hình đạt macro-F1 0,6425
+và MAE 3,480 triệu đồng. Trên test, hai con số này là 0,6262 và 3,847 triệu đồng
+(Bảng 4.10).
 
 Mô hình được chọn bằng điểm trên dev. Trong năm mô hình đa nhiệm cùng cấu hình, mô hình
 dùng CafeBERT có điểm cao nhất ở cả hai bài toán. Các mô hình đơn nhiệm tốt nhất đạt
@@ -51,13 +52,13 @@ Bảng 5.1 đối chiếu năm mục tiêu cụ thể ở mục 1.6 với kết 
 
 **Bảng 5.1: Đối chiếu mục tiêu và kết quả**
 
-| Mục tiêu | Mức đạt | Kết quả đo được | Mục |
+| Mục tiêu | Mức đạt | Kết quả chính | Mục |
 |---|---|---|---|
-| (1) Biểu diễn tin tuyển dụng bằng vectơ ngữ cảnh | Đạt | Năm bộ mã hóa giữ đóng băng; mô hình chốt dùng trung bình bốn lớp cuối của CafeBERT | 3.4 |
-| (2) So sánh năm bộ mã hóa trên cùng cấu hình | Đạt | Đầu Dense: CafeBERT cao nhất, 0,6296 ± 0,0023; đầu RNN: CafeBERT 0,6406, BamiBERT 0,6402 | 4.4, 4.5 |
-| (3) Thử Dense, RNN, đa nhiệm và chọn trên dev | Đạt | Đa nhiệm RNN CafeBERT: 0,6425; 3,480 triệu | 4.5.2 |
-| (4) Đối chiếu với mốc không dùng mô hình và đầu Dense trên cùng vectơ | Đạt | Hơn mốc 0,6222 macro-F1; hơn đầu Dense CafeBERT 0,0129 macro-F1; hơn dò tuyến tính 0,0482 | 4.5.1, 4.7.3 |
-| (5) Đánh giá mô hình chốt trên test và VietJobs-37K | Đạt | Test: 0,6262; 3,847 triệu. VietJobs-37K: 0,6291; 5,994 triệu | 4.7.2, 4.9 |
+| (1) Biểu diễn tin tuyển dụng bằng vectơ ngữ cảnh | Đạt | Năm bộ mã hóa, giữ đóng băng | 3.4 |
+| (2) So sánh năm bộ mã hóa trên cùng cấu hình | Đạt | CafeBERT cao nhất với cả đầu Dense và đầu RNN | 4.4, 4.5 |
+| (3) Thử Dense, RNN, đa nhiệm và chọn trên dev | Đạt | Chọn mô hình đa nhiệm CafeBERT, thân RNN | 4.5.2 |
+| (4) Đối chiếu với mốc không dùng mô hình và đầu Dense trên cùng vectơ | Đạt | Hơn cả hai; hơn đầu Dense CafeBERT 0,0129 macro-F1 | 4.5.1, 4.7.3 |
+| (5) Đánh giá mô hình chốt trên test và VietJobs-37K | Đạt | Test: 0,6262; VietJobs-37K: 0,6291 | 4.7.2, 4.9 |
 
 Cả năm mục tiêu đều đạt. Riêng mục tiêu (5), kết quả trên VietJobs-37K cho thấy giới hạn
 của mô hình hơn là xác nhận nó (mục 5.2).
@@ -68,24 +69,24 @@ Các hạn chế dưới đây đi từ những đặc điểm của dữ liệu
 Mỗi hạn chế nêu đặc điểm đó và ảnh hưởng đã đo được lên mô hình.
 
 **Nhóm nghề khác gần như không học được.** Lớp lớn nhất gấp 28,9 lần lớp nhỏ nhất (mục
-3.3.1), nhưng với trọng số lớp, cỡ lớp không quyết định lớp nào học kém. Trên dev, hai lớp
-nhỏ nhất là nông nghiệp – năng lượng – môi trường và ngôn ngữ – dịch thuật vẫn đạt F1 0,698
-và 0,732. Lớp học kém nhất là nhóm nghề khác, F1 chỉ 0,158 (Bảng 4.13). Lớp này không có từ đặc trưng
-nào trong tiêu đề (mục 3.3.6), tức nó gom các tin không thuộc ngành nào chứ không có nội
-dung chung. Chỉ riêng lớp này kéo macro-F1 của mô hình chốt trên dev từ 0,6764 xuống 0,6425
+3.3.1), nhưng cỡ lớp không quyết định lớp nào học kém. Trên dev, hai lớp nhỏ nhất sau nhóm
+nghề khác là nông nghiệp – năng lượng – môi trường và ngôn ngữ – dịch thuật vẫn đạt F1
+0,698 và 0,732. Lớp học kém nhất là nhóm nghề khác, F1 chỉ 0,158 (Bảng 4.13). Lớp này
+không có từ đặc trưng nào trong tiêu đề (mục 3.3.6), cho thấy các tin của lớp không có
+nội dung chung. Chỉ riêng lớp này kéo macro-F1 của mô hình chốt trên dev từ 0,6764 xuống 0,6425
 (Bảng 4.10).
 
 **Các ngành lớn gần nhau về nội dung.** Tiêu đề của bốn ngành lớn du lịch, kinh doanh,
 sản xuất và logistics đều dẫn đầu bằng từ “nhân viên”, và từ riêng của du lịch – nhà
-hàng lại là từ của bán hàng (mục 3.3.6). Lỗi của mô hình dồn đúng vào các cặp này: riêng
+hàng lại là từ của bán hàng (mục 3.3.6). Lỗi của mô hình dồn vào các cặp ngành gần nhau: riêng
 cặp du lịch – nhà hàng và kinh doanh – bán hàng có 105 lỗi trên dev, và năm cặp nhầm
 nhiều nhất chiếm 32,8 % số lỗi (Bảng 4.12).
 
 **Lương có đuôi dài và một số nhãn có thể sai đơn vị.** 1.948 tin có lương cao bất
 thường theo quy tắc IQR; 13 tin trên 200 triệu và 115 tin dưới 2 triệu có thể do nhập sai
-đơn vị (mục 3.3.2). Đề tài giữ nguyên các tin này. Sai số lớn tập trung ở một số ít tin:
-RMSE tăng từ 7,284 triệu trên dev lên 10,911 triệu trên test, trong khi tỷ lệ tin sai
-không quá 20 % gần như giữ nguyên (60,5 % và 60,3 %) (Bảng 4.10).
+đơn vị (mục 3.3.2). Đề tài giữ nguyên các tin này. Trên test, RMSE tăng từ 7,284 lên
+10,911 triệu so với dev, trong khi tỷ lệ tin sai không quá 20 % gần như giữ nguyên, 60,5 %
+và 60,3 % (Bảng 4.10). Điều này cho thấy sai số tăng ở một số ít tin bị đoán lệch xa.
 
 **Lương phụ thuộc vào các trường phụ.** Ngành chỉ giải thích 3,2 % biến thiên của
 log-lương, còn kinh nghiệm yêu cầu giải thích 19,9 % (mục 3.3.3). Kinh nghiệm là một
@@ -104,11 +105,10 @@ bằng m hoặc k (12m), nên 188 tin (0,62 %) vẫn thấy mức lương của 
 hưởng đo được là nhỏ: bỏ 25 tin như vậy khỏi dev, MAE đổi từ 3,480 thành 3,488 triệu
 (mục 4.8.2).
 
-**Tin gần trùng giữa các tập.** Bước làm sạch chỉ bỏ tin trùng khớp hoàn toàn (mục
-3.2.1). 280 tin dev (11,6 %) và 710 tin test (11,7 %) vẫn gần trùng một tin train, với độ
-tương đồng Jaccard từ 0,9. Nhãn ngành của các cặp này phần lớn khác nhau, nên macro-F1 trên
-phần gần trùng chỉ 0,4747, so với 0,6551 trên phần còn lại. Lương của các cặp này phần lớn
-bằng nhau, nên MAE trên toàn dev (3,480 triệu) thấp hơn MAE trên phần còn lại (3,703 triệu).
+**Tin gần trùng giữa các tập.** Bước làm sạch bỏ các tin trùng khớp, nhưng không bỏ tin
+gần trùng (mục 3.2.1). 280 tin dev (11,6 %) và 710 tin test (11,7 %) vẫn gần trùng một tin
+train, với độ tương đồng Jaccard từ 0,9. Trên 280 tin dev này, macro-F1 chỉ 0,4747, so với
+0,6551 trên phần còn lại (mục 4.8.1).
 
 ## 5.3. Hướng phát triển
 
