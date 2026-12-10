@@ -151,10 +151,12 @@ với mốc không dùng mô hình cùng đầu dò tuyến tính trên vectơ C
 ## 1.8. Những đóng góp của đề tài
 
 1. **Mô hình chốt cho hai bài toán.** Mô hình đa nhiệm CafeBERT + RNN đạt macro-F1
-   0,6425 và MAE 3,480 triệu trên dev. Chênh lệch macro-F1 dưới 0,008 được xem là hòa;
-   theo tiêu chí này, BamiBERT (0,6420; MAE 3,510 triệu) là phương án tương đương.
-   Mô hình đa nhiệm được chọn thay cho hai mô hình đơn nhiệm gần ngang nhau (phân loại
-   macro-F1 0,6406; lương MAE 3,540 triệu). Trên test, mô hình chốt đạt macro-F1 0,6262
+   0,6425 và MAE 3,480 triệu trên dev, cao nhất trong năm mô hình đa nhiệm cùng cấu
+   hình. Các mô hình đơn nhiệm tốt nhất đạt điểm gần bằng (phân loại macro-F1 0,6406;
+   lương MAE 3,540 triệu), nhưng phải dùng hai mô hình mới làm được hai bài toán. Đề
+   tài coi chênh lệch macro-F1 dưới 0,008 là ngang nhau, nên chọn một mô hình đa nhiệm
+   cho gọn. BamiBERT có điểm sát nhất với mô hình chốt (0,6420; MAE 3,510 triệu), nên
+   được ghi là phương án thay thế. Trên test, mô hình chốt đạt macro-F1 0,6262
    và MAE 3,847 triệu. Điểm test này được ghi nhận là test-informed; việc chọn mô hình
    vẫn dựa trên dev.
 2. **So sánh năm bộ mã hóa và các đầu mạng** trên cùng dữ liệu v3; CafeBERT dẫn đầu

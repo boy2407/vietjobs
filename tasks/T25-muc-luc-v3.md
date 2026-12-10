@@ -96,8 +96,10 @@ Quyết định chốt trong phiên grilling 2026-11-27 (Q1–Q21): sửa thẳn
 - **3.3 Phân tích khám phá dữ liệu** *(đo trên tệp gốc 47.707 tin, Rule 8)*
   - 3.3.1 Độ lệch lớp
   - 3.3.2 Phân bố mức lương
-  - 3.3.3 Tỷ lệ công bố lương
-  - 3.3.4 Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa (số đo trên train v3 trong T23)
+  - 3.3.3 Lương theo ngành và theo kinh nghiệm
+  - 3.3.4 Tỷ lệ công bố lương theo ngành *(tệp gốc 47.707 tin)*
+  - 3.3.5 Độ dài văn bản và tỷ lệ bị cắt theo từng bộ mã hóa (số đo trên train v3 trong T23)
+  - 3.3.6 Từ đặc trưng của tiêu đề theo ngành
 - **3.4 Mô tả hệ thống** *(mục mới, ghi chú "rõ, kế thừa và cải tiến")*
   - 3.4.1 Kiến trúc tổng thể: tin thô → tiền xử lý → bộ mã hóa đóng băng → đầu mạng → hai đầu ra (Hình 4.2 cũ chuyển về đây).
   - 3.4.2 Phần kế thừa: các bộ mã hóa tiền huấn luyện; đầu BiGRU‖BiLSTM→CNN của [14].
@@ -131,13 +133,42 @@ Quyết định chốt trong phiên grilling 2026-11-27 (Q1–Q21): sửa thẳn
 - **4.8 Phân tích lỗi**
   - 4.8.1 Lỗi phân loại: ma trận nhầm lẫn; 5 cặp lớp chồng lấn; trần nhãn ≈ 0,81 (đo trên train)
   - 4.8.2 Lỗi ước lượng lương theo khoảng lương
+  - 4.8.3 Độ lệch và phương sai: dao động giữa các hạt giống và mức giảm dev từ epoch tốt nhất tới epoch cuối; định nghĩa ở 2.4.2. *(mục mới, theo T29, tác giả chọn 2026-12-10; số đo `artifacts/eda/variance-v3.json`; độ lệch train–dev `⛔`)*
 - **4.9 Đánh giá trên tập dữ liệu ngoài (VietJobs-37K)** `⛔ (T23.6b, T23.11b)`
 - **4.10 Thảo luận**
 
 ### Chương 5. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
-- 5.1 Kết luận: 5.1.1 Kết quả đạt được, 5.1.2 Đối chiếu với mục tiêu
-- 5.2 Hạn chế (dev nhỏ; RNN chỉ một seed; trần nhãn)
-- 5.3 Hướng phát triển (tinh chỉnh bộ mã hóa, …)
+*(Dàn ý duyệt ý 2026-12-10. Gộp Ch5 "Cài đặt mã nguồn" và Ch6 "Kết luận" cũ của repo; phần mã nguồn không có chỗ trong mục lục, hệ thống ở 3.4.)*
+- **5.1 Kết luận**: điều đề tài làm được và đối chiếu với năm mục tiêu ở 1.6; số trỏ về Chương 4, không chép lại bảng.
+  - 5.1.1 Kết quả đạt được: một mô hình đa nhiệm CafeBERT, thân RNN 256 nút, cho cả hai bài toán; dev macro-F1 0,6425, MAE 3,480 triệu; test 0,6262 và 3,847 triệu (mục 4.7). Hơn dò tuyến tính trên cùng vectơ 0,0482 macro-F1 và 0,72 triệu MAE. Chọn trên dev theo quy tắc hòa 0,008; BamiBERT (0,6420; 3,510) tương đương. Kèm hai phát hiện: đầu RNN hơn Dense ở cả năm bộ mã hóa (+0,011–0,040 macro-F1; MAE −0,49–0,81 triệu); cắt đoạn tăng CafeBERT 0,0064, cả 5 seed. *(`metrics.json`, `metrics_test.json` của `dl-mtl-cafebert-rnn-sal17chunk-h256-s42`; `probe-cafebert-*-sal17chunk` trong `04-results.md`; ADR 0001)*
+  - 5.1.2 Đối chiếu với mục tiêu: năm mục tiêu ở 1.6, mỗi mục một câu, mức đạt, một số đo, mục bằng chứng: vectơ ngữ cảnh (3.4); năm bộ mã hóa (4.4, 4.5); chọn trên dev (4.5.2); so với mốc (Bảng 4.11); test và VietJobs-37K (4.7.2, 4.9). *(mục tiêu (4) chờ điểm mở Ch5-2)*
+- **5.2 Hạn chế**: mỗi hạn chế là một giới hạn đã đo, kèm số và mục gốc.
+  1. Mô hình chốt và các đầu RNN chỉ một seed; Dense 5 seed có sd 0,002–0,007. *(`variance-v3.json`, ADR 0001)*
+  2. Dev nhỏ: 2.422 tin; lớp nhỏ nhất 14 tin, hai lớp kế 19 tin. *(`artifacts/eda/ch3-v3.json`)*
+  3. Điểm test không giữ kín hoàn toàn: mở sau khi đã xem test bản 100 nút và VietJobs-37K. *(ADR 0001, mục 4.7.2)*
+  4. Trần do nhãn 0,8133, mô hình chốt cách khoảng 0,17; train có 507 nhóm tin xung đột nhãn (4,7 %); 93,9 % lỗi ở các cặp có xung đột. *(`t24-ceiling.json`; mục 4.6, 4.8.1)*
+  5. Phụ thuộc tám trường phụ: bỏ khỏi dev thì MAE 3,480 → 5,046, macro-F1 0,6425 → 0,6234; VietJobs-37K MAE 5,994, R² log 0,093, bảng quy đổi 60 → 16 còn nháp. *(theo T30; mục 4.9)*
+  6. Gần trùng: 11,7 % tin test gần trùng train; 280 tin dev gần trùng có macro-F1 0,4747. *(T21: `near_dup_{dev,test}-splits-sal17-11c.json`; mục 4.8.1)*
+  7. Lỗi lương dồn ở đuôi cao: RMSE 7,284 (dev) → 10,911 (test), tỷ lệ sai không quá 20 % gần như giữ nguyên. *(Bảng 4.10)*
+  8. Phạm vi: chỉ tin có công bố lương; bộ mã hóa đóng băng. Tệp gốc (47.707 tin) có 71,5 % tin công bố lương. *(mục 1.7)*
+- **5.3 Hướng phát triển**: mỗi hướng đáp một hạn chế ở 5.2, theo thứ tự đó; không có hướng nào thiếu hạn chế đi kèm.
+  1. Thêm seed cho mô hình chốt và BamiBERT. *(hạn chế 1)*
+  2. Làm sạch hoặc gộp nhãn ở năm cặp ngành chồng lấn, nhắm vào trần 0,8133. *(hạn chế 4; theo T24)*
+  3. Huấn luyện đầu lương lâu hơn hoặc dừng riêng từng đầu: đầu ngành đạt đỉnh epoch 19, đầu lương còn cải thiện ở epoch 78/80. *(`metrics.json`: `best_epoch` 19, `best_epoch_sal` 78)*
+  4. Chịu được đầu vào thiếu trường phụ (huấn luyện cả trên tin chỉ ba cột chính). *(hạn chế 5; theo T30)*
+  5. Tinh chỉnh bộ mã hóa. *(hạn chế 8)*
+  6. Duyệt bảng quy đổi 60 → 16 rồi chấm lại VietJobs-37K. *(hạn chế 5; chờ điểm mở Ch5-3)*
+  7. Hệ thống demo cho người dùng cuối. *(CBHD, tab "Tuần 5"; chờ điểm mở Ch5-4)*
+
+Thất bại không kể lại ở chương này, đã có ở Chương 4: nhãn mềm, SCE, GCE (Bảng 4.9); lần chạy lương dừng ở epoch 53 (4.5.1).
+
+**Bảng và hình của Chương 5**: Bảng 5.1 đối chiếu năm mục tiêu với kết quả (5.1.2, bảng mới, số từ Bảng 4.6–4.11). Không có hình.
+
+**Điểm mở Chương 5**
+1. §1.9 trên Doc đưa điểm VietJobs-37K vào "đóng góp"; dàn ý xếp nó ở hạn chế 5 (quy ước: chỉ để nêu giới hạn). Sửa §1.9 cho khớp?
+2. Mục tiêu (4) ở 1.6 ghi "đầu Dense trên cùng vectơ", Bảng 4.11 so với dò tuyến tính. Sửa câu mục tiêu?
+3. Giữ hướng 6 (bảng quy đổi 60 → 16)?
+4. Demo `vietjobs-demo/` chạy mô hình cũ `dl-mtl-cafe-rnn-a5-s42` trên bộ chia cũ, chỉ vào được 5.3. Giữ hướng 7?
 
 ### TÀI LIỆU THAM KHẢO · PHỤ LỤC A (16 nhóm ngành) · PHỤ LỤC B (lệnh tái lập)
 
@@ -165,3 +196,12 @@ Quyết định chốt trong phiên grilling 2026-11-27 (Q1–Q21): sửa thẳn
 | 2026-12-04 | Codex | Thêm Rule 15 để mục lục và Chương 1 §1.10 luôn được kiểm tra cùng nhau khi cấu trúc còn thay đổi. Đồng bộ bản repo Chương 1 với Doc và kết quả chốt CafeBERT MTL RNN h256; Chương 3 giữ nguyên theo yêu cầu tác giả. Phần ghi kết quả/lý do chọn trong Google Doc còn chờ editor connector. |
 
 | 2026-12-07 | Codex | T38: sửa riêng §3.1 trong Doc và repo; chi tiết mã băm/đọc tệp chuyển sang Phụ lục B. Đã đọc lại nội dung. Mục lục Doc và §1.10 khớp năm chương; thân Ch4 còn trống, Ch5 chưa có. Repo Ch1 vẫn §1.9/tên Ch3 cũ; chưa sửa ngoài phạm vi. Xem tasks/T38-sua-muc-3-1.md. |
+| 2026-12-10 | Claude | Chương 5: tìm ý (/tim-y) rồi dàn ý (/dan-y), tác giả duyệt ý. Mục lục Doc đọc lại, không đổi: 5 chương, Ch5 = 5.1.1, 5.1.2, 5.2, 5.3. Ch5 và Ch6 cũ của repo gộp làm một; phần mã nguồn cũ không đưa vào. Dàn ý ghi ở mục Chương 5 bên trên, kèm 4 điểm mở. Chưa viết nháp, chưa ghi Doc |
+| 2026-12-10 | Claude | Nháp Chương 5 viết vào `docs/bao-cao/06-chuong-5-he-thong.md` theo dàn ý (thay nội dung mã nguồn cũ). Điểm mở xử lý tạm: VietJobs-37K ở hạn chế; mục tiêu (4) đáp cả đầu Dense và dò tuyến tính; giữ hướng 6; bỏ hướng 7 (demo). Thêm vào hạn chế gần trùng: MAE toàn dev 3,480 thấp hơn phần sạch 3,703 (T21). Chưa chạy /kiem-tra-van, /kiem-tra-chinh-xac; chưa ghi Doc |
+| 2026-12-10 | Claude | Viết lại câu lý do chọn mô hình cho dễ hiểu (CafeBERT cao nhất trong năm mô hình đa nhiệm; 0,008 chỉ để chọn đa nhiệm thay hai đơn nhiệm; BamiBERT là phương án thay thế vì sát nhất) ở repo Ch1 §1.8, repo Ch5 §5.1.1 và Doc §4.5.2 (`replaceAllText`, 1 chỗ, đọc lại khớp). Doc §1.9 không có câu này. Repo Ch4 chưa có bản §4.5.2 trên dữ liệu hiện tại để sửa |
+| 2026-12-10 | Claude | Theo tác giả: §5.2 bỏ ba hạn chế (test không giữ kín, trần nhãn, dev nhỏ) và viết lại theo đặc điểm dữ liệu ở 3.2–3.3: nhóm nghề khác (F1 dev 0,158, tính từ `predictions_dev.parquet`; hai lớp nhỏ nhất vẫn 0,698 và 0,732), ngành lớn gần nhau, đuôi lương, trường phụ, chỉ tin công bố lương, che lương sót 0,62 %, gần trùng. Bỏ luôn hạn chế một seed và đóng băng; §5.3 còn 6 hướng, mỗi hướng một hạn chế. Dàn ý Ch5 ở trên chưa cập nhật theo |
+| 2026-12-10 | Claude | Doc §4.8.1: thêm Bảng 4.13 "F1 của từng ngành của mô hình chốt (dev, 2.422 tin)" sau đoạn gần trùng, kèm một câu dẫn và một đoạn đọc bảng; định dạng chép theo Bảng 4.12. F1 tính từ `predictions_dev.parquet`, trung bình 16 lớp khớp 0,6425. Ghi bằng ba lệnh batchUpdate có `requiredRevisionId`, đọc lại khớp. Lỡ tạo bản sao lưu `1z-JW8BCQRbqudRKMnJvaiKaF8xxn2wnKF4MdTkD2Y0Y` (quy ước không cần), đã chuyển vào thùng rác theo tác giả. Repo Ch5 trỏ về Bảng 4.13. Repo Ch4 chưa có §4.8.1 bản hiện tại nên chưa thêm. Danh mục bảng: tác giả làm mới trên Doc |
+| 2026-12-10 | Claude | Theo tác giả: bỏ chữ "nút". Lớp Dense dùng "nơ-ron", RNN dùng "kích thước ẩn (hidden size)"; tiêu đề Bảng 4.8 ghi "hidden 100/256". Thêm định nghĩa nơ-ron ở 2.2.1 và trạng thái ẩn, kích thước ẩn ở 2.2.2. Sửa luôn câu sai ở 4.2.2 "Cỡ lớn chỉ dùng cho mô hình chốt" thành dùng cho năm mô hình đa nhiệm ở hai cột phải Bảng 4.8. Doc: 21 `replaceAllText`, mỗi chuỗi 1 chỗ, đọc lại còn 0 chữ "nút". Repo: Ch2 (§2.4.1, cấu trúc repo còn lệch Doc), Ch3 §3.4.1, Ch5 §5.1.1; repo Ch2 chưa có câu "trí nhớ" nên chưa thêm định nghĩa kích thước ẩn |
+| 2026-12-10 | Claude | /kiem-tra-van Chương 5: Doc chưa có thân Ch5, kiểm bản repo đối chiếu Doc. Áp 9 sửa vào repo: tách câu mô tả mô hình 5.1.1; "hai lớp nhỏ nhất sau nhóm nghề khác"; bỏ vế "với trọng số lớp" (chưa có lần chạy bỏ trọng số để so); hạ các câu suy luận ("cho thấy"); 3.2.1 "không bỏ tin gần trùng"; Bảng 5.1 gọn, mỗi ô một kết quả. Bỏ vế MAE phần dev sạch 3,703 vì Chương 4 chưa có số này. Kiểm lại: đạt. Còn chờ tác giả: mục lục Doc thiếu dòng 3.3.4 "Tỷ lệ công bố lương theo ngành" (thân Doc có 6 tiểu mục 3.3); §4.8.3 "Độ lệch và phương sai" mới có tiêu đề; ghi Ch5 lên Doc |
+| 2026-12-10 | Claude | Ghi Chương 5 lên Doc, trước "TÀI LIỆU THAM KHẢO": đề mục chữ số như Ch4 (H1 ngắt trang, H2 thụt 18/36, H3 thụt 36/54 có tab), 7 hạn chế và 6 hướng có cụm đầu in đậm, Bảng 5.1 định dạng như Bảng 4.12 (viền 0,75, hàng tiêu đề xám, tổng rộng 451 pt). Ba lệnh batchUpdate có `requiredRevisionId`. Đọc lại: 35/35 đoạn và dòng bảng khớp bản repo `06-chuong-5-he-thong.md` (trừ khối nguồn số liệu và điều hướng, chỉ có ở repo). Mục lục Doc đã có đủ đề mục Ch5; danh mục bảng cần tác giả làm mới |
+| 2026-12-10 | Claude | Mục lục Doc: thêm dòng "3.3.4. Tỷ lệ công bố lương theo ngành", đổi số độ dài văn bản thành 3.3.5 và từ đặc trưng thành 3.3.6 (đọc lại khớp thân Doc; mọi "mục 3.3.x" trong Doc trỏ đúng). Repo Ch3: thêm §3.3.4 chép từ Doc, đánh lại số 3.3.5, 3.3.6, đoạn mở §3.3 chép theo Doc. Khung Ch3 ở trên cập nhật theo |

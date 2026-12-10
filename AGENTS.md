@@ -254,7 +254,7 @@ session**, exactly as Rule 1 requires for `docs/`:
 | Changed Vietnamese preprocessing | `05-chuong-4-thuc-nghiem.md` draft Chương 4 section (old §3.3) |
 | Re-ran the data analysis | `04-chuong-3-phuong-phap.md` §3.5 |
 | Added / changed a module in `src/` | `06-chuong-5-he-thong.md` §5.2 |
-| Completed a roadmap item | `07-chuong-6-ket-luan.md` §6.1 (and drop the item from §6.3) |
+| Completed a roadmap item | Chương 5 `06-chuong-5-he-thong.md` §5.1 (and drop the item from §5.3) |
 | Read a paper worth citing | `08-tai-lieu-tham-khao.md` **and** Table 2.1 in `03-chuong-2-tong-quan.md` |
 
 Six absolutes:
@@ -410,7 +410,7 @@ Changing this list means editing **three** places: this rule, §7 of
    the body, no diagram node for something that does not exist.
 2. **Work still to do is kept**, but only in the places made for it:
    `TASKS.md`, `docs/09-lo-trinh.md`, the objectives in `02-chuong-1` §1.2 and
-   the future-work section `07-chuong-6` §6.3. Inside any other section, a
+   the future-work section, Chương 5 §5.3. Inside any other section, a
    missing number is a **one-line** `⛔` marker naming its task ID — never a
    paragraph describing the undone step. Move a to-do item to one of those
    places before deleting it from a note.

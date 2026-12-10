@@ -140,9 +140,10 @@ nhiệm.
 ### 2.4.1. Mạng kết nối đầy đủ (Dense)
 
 Mạng kết nối đầy đủ biến đổi vectơ đầu vào qua một chuỗi phép nhân ma trận và hàm kích
-hoạt phi tuyến. Trong đề tài, vectơ của tin được gộp bằng trung bình các token, đi qua
-LayerNorm, rồi qua hai lớp ẩn 256 và 128 nút với hàm kích hoạt GELU và dropout 0,3. Cuối
-cùng là lớp đầu ra 16 nút cho phân loại, hoặc 1 nút cho lương.
+hoạt phi tuyến. Mỗi lớp gồm nhiều nơ-ron; mỗi nơ-ron tính ra một con số, nên số nơ-ron
+của một lớp là độ dài vectơ mà lớp đó trả ra. Trong đề tài, vectơ của tin được gộp bằng trung bình các token, đi qua
+LayerNorm, rồi qua hai lớp ẩn 256 và 128 nơ-ron với hàm kích hoạt GELU và dropout 0,3. Cuối
+cùng là lớp đầu ra 16 nơ-ron cho phân loại, hoặc 1 nơ-ron cho lương.
 
 Ưu điểm của đầu Dense là nhỏ và nhanh. Hạn chế là phép gộp trung bình xóa mất thứ tự từ và
 các cấu trúc như phủ định.

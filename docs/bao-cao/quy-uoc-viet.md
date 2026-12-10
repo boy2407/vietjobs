@@ -34,7 +34,7 @@ chung một bộ. Muốn sửa quy ước thì sửa ở đây.
   không đưa vào báo cáo. ext37k dùng để nêu giới hạn, không dùng để chọn mô hình.
 - Đầu vào là văn bản một tin tuyển dụng. Khi tin chỉ có tiêu đề, mô tả, yêu cầu (thiếu
   địa điểm, kinh nghiệm, hình thức, phúc lợi…), MAE lương trên dev tăng 3,480 → 5,046,
-  macro-F1 0,6425 → 0,6234 (T30). Ghi ở mục hạn chế §6.3.
+  macro-F1 0,6425 → 0,6234 (T30). Ghi ở mục hạn chế §5.2.
 - Văn bản nộp cho trường và câu trả lời trong chat đều viết ngắn: nêu việc đã làm
   và kết quả đo được. Không liệt kê công cụ hay thư viện, trừ khi được hỏi.
 
