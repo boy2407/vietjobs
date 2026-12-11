@@ -11,8 +11,9 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from t29_figs_483 import ART, BASE, FINAL, INK, cm_fig, conflict_pairs, fmt, load, plt, save, style, vn
+from t29_figs_483 import ART, FINAL, INK, cm_fig, conflict_pairs, fmt, load, plt, save, style, vn
 
+ORANGE = "#E07B24"  # cam đậm, tách rõ khỏi đường xanh của lương thật
 EXT = ART / FINAL / "external_37k/sample1k/predictions.parquet"
 
 
@@ -20,7 +21,7 @@ def sal_line(y: np.ndarray, p: np.ndarray, name: str) -> None:
     o = np.argsort(y, kind="stable")
     x = np.arange(1, len(y) + 1)
     fig, ax = plt.subplots(figsize=(10, 6))
-    ax.scatter(x, p[o], s=6, alpha=0.45, color=BASE, linewidths=0, label="Lương đoán")
+    ax.scatter(x, p[o], s=12, alpha=0.7, color=ORANGE, linewidths=0, label="Lương đoán")
     ax.plot(x, y[o], color=INK, linewidth=1.8, label="Lương thật")
     ax.set_yscale("log")
     ticks = [2, 5, 10, 20, 50, 100, 200, 500]
