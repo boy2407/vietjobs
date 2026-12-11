@@ -25,9 +25,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from vietjobs import config as C, evaluate as E  # noqa: E402
 from plot_ext37k_1k import cm, short  # noqa: E402
 
-RUN = "dl-mtl-cafebert-rnn-sal17chunk-s42"
+# Mặc định là bản h100 của Tuần 9 – V3; T29 truyền run chốt và thư mục hình mới qua dòng lệnh.
+RUN = sys.argv[1] if len(sys.argv) > 1 else "dl-mtl-cafebert-rnn-sal17chunk-s42"
 SPLITS = C.ROOT / "data" / "processed" / "splits-sal17-11c"
-FIG = C.ROOT / "docs" / "figures" / "t26"
+FIG = C.ROOT / "docs" / "figures" / (sys.argv[2] if len(sys.argv) > 2 else "t26")
 OUT = C.ARTIFACT_DIR / RUN / "external_37k" / "sample1k"
 BANDS = [0, 10, 20, 30, np.inf]
 OTHER = "nhóm_nghề_khác"
