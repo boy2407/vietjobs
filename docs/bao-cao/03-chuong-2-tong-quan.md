@@ -8,13 +8,13 @@ Bài toán của đề tài gồm hai việc: đọc một tin tuyển dụng r�
 
 Đề tài biến chữ thành số bằng mô hình ngôn ngữ tiền huấn luyện. Mô hình này được cho đọc một kho văn bản rất lớn và tập đoán lại những từ bị che đi. Để đoán đúng, nó phải học được nghĩa của từ trong ngữ cảnh. Sau khi học xong, mỗi token (một từ hoặc một mảnh từ) được nó biến thành một vectơ, tức một dãy vài trăm con số. Hai đoạn văn có nghĩa gần nhau sẽ cho vectơ gần nhau. BERT [2], xây trên kiến trúc Transformer [1], là mô hình tiêu biểu của cách làm này; PhoBERT và XLM-R đều được huấn luyện theo biến thể RoBERTa [3] của BERT.
 
-Dùng lại hiểu biết đã học trên kho văn bản lớn cho một bài toán khác gọi là học chuyển giao (transfer learning). Đề tài dùng học chuyển giao theo cách đơn giản nhất: giữ nguyên bộ mã hóa, không huấn luyện lại. Mỗi tin được mã hóa một lần, vectơ được lưu vào đĩa, và chỉ phần đầu mạng phía sau được huấn luyện. Nhờ vậy đề tài so sánh được năm bộ mã hóa và nhiều đầu mạng mà không tốn nhiều máy. Mô hình chốt lấy vectơ là trung bình của bốn lớp cuối của CafeBERT.
+Dùng lại hiểu biết đã học trên kho văn bản lớn cho một bài toán khác gọi là học chuyển giao (transfer learning). Đề tài dùng học chuyển giao theo cách đơn giản nhất: giữ nguyên bộ mã hóa, không huấn luyện lại. Mỗi tin được mã hóa một lần, vectơ được lưu vào đĩa, và chỉ phần đầu mạng phía sau được huấn luyện. Nhờ vậy đề tài so sánh được năm bộ mã hóa và nhiều đầu mạng mà không tốn nhiều máy. Với mô hình chốt, vectơ của mỗi token là trung bình bốn lớp ẩn cuối của CafeBERT.
 
 ### 2.1.1. PhoBERT
 
-PhoBERT [4] là mô hình ngôn ngữ được huấn luyện riêng cho tiếng Việt. Đề tài dùng bản phobert-base-v2, cho vectơ 768 chiều. Có hai điều cần lưu ý khi đưa dữ liệu vào.
+PhoBERT [4] là mô hình ngôn ngữ được huấn luyện riêng cho tiếng Việt. Đề tài dùng bản phobert-base-v2, cho vectơ 768 chiều. PhoBERT khác các bộ mã hóa còn lại ở hai điểm.
 
-Thứ nhất, tiếng Việt viết cách nhau theo âm tiết chứ không theo từ: “nhân viên” là một từ nhưng gồm hai âm tiết. PhoBERT được học trên văn bản đã tách từ, trong đó “nhân viên” được viết liền thành nhân\_viên. Vì vậy văn bản phải được tách từ trước khi đưa vào; đề tài dùng thư viện underthesea [5]. Nếu quên bước này, chương trình vẫn chạy bình thường, không báo lỗi, nhưng vectơ sẽ kém đi. Thứ hai, PhoBERT chỉ đọc được tối đa 256 token mỗi lần.
+Thứ nhất, tiếng Việt viết cách nhau theo âm tiết chứ không theo từ: “nhân viên” là một từ nhưng gồm hai âm tiết. PhoBERT được học trên văn bản đã tách từ, trong đó “nhân viên” được viết liền thành nhân\_viên. Vì vậy văn bản phải được tách từ trước khi đưa vào; đề tài dùng thư viện underthesea [5]. Thứ hai, PhoBERT chỉ đọc được tối đa 256 token mỗi lần.
 
 ### 2.1.2. CafeBERT
 
@@ -40,7 +40,7 @@ Bộ mã hóa chỉ cho ra vectơ; nó chưa nói tin thuộc ngành nào hay l�
 
 ### 2.2.1. Mạng kết nối đầy đủ (Dense)
 
-Mạng kết nối đầy đủ là loại mạng nơ-ron cơ bản nhất: vectơ đầu vào được nhân với ma trận trọng số, qua một hàm phi tuyến, rồi lặp lại vài lớp như vậy. Mỗi lớp gồm nhiều nơ-ron; mỗi nơ-ron tính ra một con số, nên số nơ-ron của một lớp là độ dài vectơ mà lớp đó trả ra. Trong đề tài, vectơ của cả tin được lấy bằng cách tính trung bình vectơ các token. Vectơ này được chuẩn hóa (LayerNorm), rồi đi qua hai lớp ẩn 256 và 128 nơ-ron, mỗi lớp dùng hàm kích hoạt GELU và dropout 0,3. Lớp cuối có 16 nơ-ron cho bài phân loại, hoặc 1 nơ-ron cho bài lương.
+Mạng kết nối đầy đủ là loại mạng nơ-ron cơ bản nhất: vectơ đầu vào được nhân với ma trận trọng số, qua một hàm phi tuyến, rồi lặp lại vài lớp như vậy. Mỗi lớp gồm nhiều nơ-ron; mỗi nơ-ron tính ra một con số, nên số nơ-ron của một lớp là độ dài vectơ mà lớp đó trả ra. Trong đề tài, vectơ của cả tin được lấy bằng cách tính trung bình vectơ các token, rồi đi qua vài lớp kết nối đầy đủ tới lớp ra. Số lớp và tham số của đầu Dense được nêu ở mục 4.2.1.
 
 Đầu Dense nhỏ và chạy nhanh. Điểm yếu nằm ở bước lấy trung bình: trung bình thì không còn thứ tự từ, nên “không yêu cầu kinh nghiệm” và “yêu cầu kinh nghiệm” có thể cho vectơ khá giống nhau.
 
@@ -52,15 +52,15 @@ Mạng hồi quy (RNN) khắc phục điểm yếu trên bằng cách đọc chu
 
 ### 2.2.3. Học đa nhiệm
 
-Ngành nghề và mức lương đều được suy ra từ cùng một tin. Học đa nhiệm [7] tận dụng điều đó: thay vì huấn luyện hai mô hình riêng, đề tài huấn luyện một mô hình có phần thân dùng chung và hai đầu ra. Khi phần thân phải phục vụ cả hai việc, nó buộc phải học cách biểu diễn tổng quát hơn, và việc này giúp hạn chế việc học thuộc lòng của việc kia.
+Ngành nghề và mức lương đều được suy ra từ cùng một tin. Học đa nhiệm [7] tận dụng điều đó: thay vì huấn luyện hai mô hình riêng, đề tài huấn luyện một mô hình có phần thân dùng chung và hai đầu ra. Khi phần thân phải phục vụ cả hai bài toán, nó buộc phải học cách biểu diễn tổng quát hơn; nhờ vậy mỗi bài toán ít học thuộc tập huấn luyện hơn.
 
 Trong đề tài, phần thân (Dense hoặc RNN) tách thành một đầu phân loại 16 ngành và một đầu ước lượng lương. Với thân RNN, phần dùng chung dừng ở bước ghép hai nhánh; mỗi đầu ra có lớp chuẩn hóa và hai lớp kết nối đầy đủ riêng. Với thân Dense, phần dùng chung gồm lớp chuẩn hóa và lớp ẩn 256 nơ-ron; mỗi đầu ra có lớp 128 nơ-ron riêng. Mô hình chốt của đề tài là mô hình đa nhiệm có phần thân RNN, đọc vectơ của CafeBERT. Mô hình học bằng cách giảm tổng hai sai số:
 
 *L = CE(ngành) + α · SmoothL1(lương), α = 5        (2.1)*
 
-CE là sai số phân loại, SmoothL1 là sai số ước lượng lương (cả hai được giải thích ở mục 2.3). Hệ số α cân bằng độ lớn giữa hai phần. Trong sai số lương, mỗi tin được nhân với một trọng số theo khoảng lương của nó, để khoảng lương ít tin không bị bỏ quên. Lương được chia thành bảy khoảng: dưới 6, 6–10, 10–15, 15–20, 20–30, 30–50 và trên 50 triệu đồng. Trọng số của mỗi khoảng tính theo cùng công thức với trọng số lớp ở mục 2.3, rồi được chuẩn hóa để trung bình bằng 1.
+CE là sai số phân loại, SmoothL1 là sai số ước lượng lương (cả hai được giải thích ở mục 2.3). Hệ số α cân bằng độ lớn giữa hai phần. Trong sai số lương, mỗi tin được nhân với một trọng số theo khoảng lương của nó (mục 2.3.2).
 
-## 2.3. Hàm mất mát và cách làm mượt dữ liệu trước khi học
+## 2.3. Hàm mất mát và cách làm mịn dữ liệu trước khi học
 
 Hàm mất mát là con số đo mô hình đoán sai nhiều hay ít. Mô hình học bằng cách làm con số này nhỏ dần. Mô hình của đề tài có hai đầu ra, nên dùng hai hàm mất mát: Cross-Entropy cho ngành và SmoothL1 cho lương. Dữ liệu lại lệch ở cả hai phía, nên mỗi hàm đi kèm một bộ trọng số. Bảng 2.1 tóm tắt.
 
@@ -79,17 +79,17 @@ Vấn đề. Trong 21.801 tin huấn luyện, ngành kinh doanh có 3.606 tin, c
 
 Đề tài nhân mức phạt của mỗi tin với trọng số của ngành chứa tin đó. Ngành càng ít tin thì trọng số càng lớn. Trọng số không tính thẳng theo số tin mà theo số mẫu hiệu dụng: các tin cùng ngành lặp lại thông tin của nhau, giống hỏi 100 người cùng một nhóm thì nhiều câu trả lời trùng nhau, nên thêm tin thì thông tin mới tăng chậm dần. Khi hệ số bằng 0,999 thì 118 tin nông nghiệp có giá trị như 111,4 tin, còn 3.606 tin kinh doanh chỉ như 972,9 tin. Một tin nông nghiệp nhận trọng số 6,405. Một tin kinh doanh nhận 0,733. Chênh lệch ảnh hưởng giữa hai ngành giảm từ 30,6 lần xuống 3,5 lần. Các trọng số được chia cho mức trung bình để tổng mức phạt giữ nguyên độ lớn.
 
-Ngành nghề chồng lấn nhau: người mã hóa nghề chuyên nghiệp cũng chỉ đồng ý với nhau khoảng 51 % ở mức chi tiết [20], và nhãn gốc của VietJobs được gán không nhất quán [13]. Vì vậy đề tài không dạy mô hình chắc chắn 100 % vào ngành ghi trên tin. Ngành đó giữ 95,3125 % xác suất. Phần còn lại chia đều cho mọi ngành. Mô hình vẫn ưu tiên ngành ghi trên tin, nhưng không bị phạt nặng khi dành một ít xác suất cho ngành gần nghĩa. Đề tài còn thử nhãn mềm cho nhãn không chắc chắn; cách này không được dùng, kết quả ở mục 4.6. Riêng với nhãn mềm, Cross-Entropy là một quy tắc chấm điểm chuẩn [21]: lỗi trung bình nhỏ nhất khi mô hình đoán đúng tỷ lệ thật. Vì vậy, khi dữ liệu đã có các bản lặp của cùng một tin, nhãn một ngành cũng dẫn mô hình tới tỷ lệ ngành của nhóm; các nghiên cứu trước cũng thấy độ chính xác chỉ tăng ít [22], [23].
+Ngành nghề chồng lấn nhau: người mã hóa nghề chuyên nghiệp cũng chỉ đồng ý với nhau khoảng 51 % ở mức chi tiết [20], và nhãn gốc của VietJobs được gán không nhất quán [13]. Vì vậy đề tài dùng làm mịn nhãn (label smoothing) với hệ số 0,05: mô hình không được dạy chắc chắn 100 % vào ngành ghi trên tin. 5 % xác suất được chia đều cho cả 16 ngành, nên ngành ghi trên tin giữ 1 − 0,05 + 0,05/16 = 95,3125 %. Mô hình vẫn ưu tiên ngành ghi trên tin, nhưng không bị phạt nặng khi dành một ít xác suất cho ngành gần nghĩa. Đề tài còn thử nhãn mềm: các tin trong train trùng nhau ở ba cột chính học theo tỷ lệ các ngành của cả nhóm, thay vì một ngành duy nhất. Cách này không được dùng; kết quả ở mục 4.6.
 
 ### 2.3.2. Dự đoán lương: SmoothL1 và trọng số theo khoảng lương
 
-Phần lớn tin có mức lương vừa phải, còn số ít tin có lương rất cao kéo dài phân bố về bên phải. Trên dữ liệu đã làm sạch, độ lệch của lương là 12,15. Độ lệch bằng 0 nghĩa là phân bố cân đối hai bên.
+Phần lớn tin có mức lương vừa phải, còn số ít tin có lương rất cao kéo dài phân bố về bên phải. Mức lệch này đo bằng hệ số lệch (skewness); hệ số bằng 0 nghĩa là phân bố cân đối hai bên. Trên dữ liệu đã làm sạch, hệ số lệch của lương là 12,15 (mục 3.3.2).
 
-Trước khi học, lương được đổi sang thang logarit. Thang này so lương theo "gấp mấy lần" thay vì "hơn bao nhiêu tiền": từ 10 lên 20 triệu và từ 50 lên 100 triệu đều là gấp đôi, nên trên thang mới hai khoảng này gần bằng nhau (0,65 và 0,68). Độ lệch của lương giảm từ 12,15 xuống 0,04. Khi báo kết quả, dự đoán được đổi ngược về triệu đồng.
+Trước khi học, lương được đổi sang thang logarit. Thang này so lương theo "gấp mấy lần" thay vì "hơn bao nhiêu tiền": từ 10 lên 20 triệu và từ 50 lên 100 triệu đều là gấp đôi, nên trên thang mới hai khoảng này gần bằng nhau (0,65 và 0,68). Hệ số lệch của lương giảm từ 12,15 xuống 0,04. Khi báo kết quả, dự đoán được đổi ngược về triệu đồng.
 
 SmoothL1 đo khoảng cách giữa lương đoán và lương thật trên thang logarit. Đây là một dạng của hàm mất mát Huber [8]. Khi sai lệch nhỏ hơn ngưỡng 0,1 thì mức phạt tăng theo bình phương, nên mô hình được tinh chỉnh kỹ ở gần đáp án. Khi sai lệch vượt ngưỡng, mức phạt chỉ tăng đều theo độ lớn sai lệch, nên vài tin bị đoán lệch rất xa không chi phối việc học. Khi sai lệch tăng từ 0,5 lên 2 thì phạt bình phương tăng 16 lần, còn SmoothL1 chỉ tăng 4,3 lần.
 
-Trọng số theo khoảng lương. Số tin cũng chênh lệch giữa các mức lương. Đề tài chia lương thành bảy khoảng theo các mốc 6; 10; 15; 20; 30 và 50 triệu đồng, rồi tính trọng số mỗi khoảng theo cùng cách với trọng số ngành ở mục 2.3.1. Khoảng từ 50 triệu trở lên ít tin nhất (269 tin) nhận trọng số 3,810. Khoảng 10 đến dưới 15 triệu nhiều tin nhất (8.684 tin) nhận 0,899. Với cùng một sai lệch, tin lương cao được tính nặng gấp 4,24 lần.
+Trọng số theo khoảng lương. Số tin cũng chênh lệch giữa các mức lương. Đề tài chia lương thành bảy khoảng theo các mốc 6; 10; 15; 20; 30 và 50 triệu đồng, rồi tính trọng số mỗi khoảng theo cùng cách với trọng số ngành ở mục 2.3.1. Với cùng một sai lệch, một tin ở khoảng ít tin nhất (từ 50 triệu trở lên) được tính nặng gấp 4,24 lần một tin ở khoảng đông tin nhất (10 đến dưới 15 triệu). Trọng số của từng khoảng nằm ở Bảng 4.2.
 
 Phần mất mát ngành và phần mất mát lương được cộng lại theo công thức (2.1) ở mục 2.2.3.
 
@@ -97,7 +97,7 @@ Phần mất mát ngành và phần mất mát lương được cộng lại the
 
 ### 2.4.1. Mốc so sánh: mô hình đối chứng
 
-Mốc so sánh trả lời câu hỏi “mô hình có hơn cách đoán mò không?”. Đề tài dùng hai mức. Mức thứ nhất không cần mô hình: luôn đoán ngành đông nhất, hoặc luôn đoán mức lương trung vị của tập huấn luyện. Mức thứ hai là đầu Dense đơn giản trên cùng vectơ. Mô hình đề xuất phải vượt cả hai mới đáng kể.
+Mốc so sánh trả lời câu hỏi “mô hình có hơn cách đoán mò không?”. Đề tài dùng hai mức. Mức thứ nhất không cần mô hình: luôn đoán ngành đông nhất, hoặc luôn đoán mức lương trung vị của tập huấn luyện. Mức thứ hai là dò tuyến tính: một bộ phân loại hoặc hồi quy tuyến tính đặt trên cùng vectơ CafeBERT. Mô hình chốt phải vượt cả hai mới đáng kể.
 
 ### 2.4.2. Độ lệch và phương sai
 
@@ -105,13 +105,13 @@ Khi mô hình còn sai, cần biết nó sai vì học chưa đủ hay vì học
 
 Độ lệch (bias) là phần sai còn lại ngay trên tập huấn luyện, tức trên chính những tin mô hình đã được học. Độ lệch cao nghĩa là mô hình chưa học được bài: thiếu khớp. Phương sai (variance) là phần sai tăng thêm khi chuyển sang tin chưa thấy. Phương sai cao nghĩa là mô hình học thuộc cả những chi tiết vụn vặt của tập huấn luyện: quá khớp.
 
-Nếu độ lệch lớn, cần mô hình mạnh hơn hoặc học lâu hơn. Nếu phương sai lớn, cần các biện pháp chống học thuộc như dropout, weight decay, hoặc dừng sớm khi kết quả trên tập dev không còn tăng. Đề tài đo hai dấu hiệu của phương sai: kết quả dao động bao nhiêu khi chạy lại nhiều lần, và kết quả trên dev giảm bao nhiêu từ epoch tốt nhất tới epoch cuối.
+Nếu độ lệch lớn, cần mô hình mạnh hơn hoặc học lâu hơn. Nếu phương sai lớn, cần các biện pháp chống học thuộc như dropout, suy giảm trọng số (weight decay: phạt các trọng số lớn), hoặc dừng sớm khi kết quả trên tập dev không còn tăng. Đề tài đo độ lệch bằng khoảng từ mốc tham chiếu, tức điểm cao nhất mà nhãn hiện có cho phép (mục 4.6), tới điểm trên train. Phương sai được đo bằng khoảng từ điểm trên train tới điểm trên dev. Mức giảm trên dev từ epoch tốt nhất tới epoch cuối cho biết thêm mô hình quá khớp khi học lâu. Độ dao động khi chạy lại nhiều lần là một đại lượng riêng: nó đo độ ổn định khi đổi khởi tạo, không phải phương sai khi đổi tập huấn luyện.
 
 ### 2.4.3. Phân tích lỗi, nhãn sai và lệch dữ liệu
 
 Phân tích lỗi nghĩa là mở các tin mô hình đoán sai ra đọc, thay vì chỉ nhìn con số tổng. Công cụ chính là ma trận nhầm lẫn, cho biết ngành nào hay bị nhầm sang ngành nào, cùng F1 của từng ngành đặt cạnh số tin của ngành đó.
 
-Khi đọc lỗi, cần phân biệt mô hình sai với nhãn sai. Nếu một kiểu tin thường bị gán lúc vào ngành này, lúc vào ngành kia, thì mô hình sẽ “nhầm” đúng ở chỗ đó, và chính con số đánh giá cũng bị kéo xuống. Đề tài giữ nguyên nhãn và chỉ đo mức nhiễu, để mọi cải thiện đến từ mô hình chứ không từ việc sửa dữ liệu (mức nhiễu đo ở mục 3.2).
+Khi đọc lỗi, cần phân biệt mô hình sai với nhãn sai. Nếu một kiểu tin thường bị gán lúc vào ngành này, lúc vào ngành kia, thì mô hình sẽ “nhầm” đúng ở chỗ đó, và chính con số đánh giá cũng bị kéo xuống. Đề tài không sửa nhãn, để mọi cải thiện đến từ mô hình chứ không từ việc sửa dữ liệu. Các nhóm tin xung đột nhãn chỉ bị bỏ ở bước làm sạch (mục 3.2.1), và trần do nhãn được đo ở mục 4.6.
 
 Lệch dữ liệu xảy ra khi tập huấn luyện và tập đánh giá không giống nhau về phân phối. Khi đó, kết quả trên dev thấp hơn trên train chưa chắc do học thuộc, mà có thể do hai tập vốn khác nhau. Đề tài so tỷ lệ các ngành giữa các tập, và chấm thêm trên một bộ dữ liệu bên ngoài, VietJobs-37K, để xem mô hình có giữ được kết quả trên dữ liệu không dùng khi huấn luyện (mục 3.2.3 và 4.9).
 

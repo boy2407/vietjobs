@@ -70,3 +70,11 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   with a colon, the body headings have none; AGENTS.md Rule 7 still says papers go in "Table 2.1 in
   03-chuong-2".
 - 2026-12-11 — Colon added to headings 2.3.1 and 2.3.2 in the Doc body and the repo; they now match the MỤC LỤC.
+- 2026-12-11 — /kiem-tra-van chương 2: 14 findings, all applied (author approved) to repo and Doc:
+  token-level vectors of the chosen model; PhoBERT intro and tutorial sentence; Dense parameters moved to a
+  pointer to 4.2.1; multi-task sentence; salary-band weights in 2.2.3 replaced by a pointer to 2.3.2; 2.3 title
+  "làm mượt" → "làm mịn" (heading + MỤC LỤC); label smoothing named with its 0,05 and the 95,3125 % arithmetic;
+  soft labels defined in one sentence, the [21]–[23] reasoning moved to 4.6; "hệ số lệch" (as in 3.3.2) instead
+  of "độ lệch"; band numbers replaced by the 4,24 ratio + Bảng 4.2; second baseline = dò tuyến tính; weight decay
+  glossed; 2.4.2 now defines bias/variance as measured in 4.8.1 and separates seed stability; 2.4.3 points to
+  3.2.1 and 4.6. Re-export: no old text left, every new sentence present, 38 Ch.2 paragraphs match the repo.

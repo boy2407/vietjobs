@@ -436,7 +436,7 @@ Thử nghiệm dùng CafeBERT, đầu Dense, cắt đoạn, mỗi cách chạy 5
 | Gốc | 0,6296 ± 0,0023 | 0,6634 |
 | Nhãn mềm | 0,6300 ± 0,0029 | 0,6663 |
 
-Nhãn mềm chỉ tăng 0,0004 macro-F1, không qua ngưỡng, nên không được chạy lại trên mô hình chốt.
+Nhãn mềm chỉ tăng 0,0004 macro-F1, không qua ngưỡng, nên không được chạy lại trên mô hình chốt. Mức tăng nhỏ này phù hợp với lý thuyết: Cross-Entropy là một quy tắc chấm điểm chuẩn [21], tức lỗi trung bình nhỏ nhất khi mô hình đoán đúng tỷ lệ thật. Vì vậy, khi dữ liệu đã có các bản lặp của cùng một tin, nhãn một ngành cũng dẫn mô hình tới tỷ lệ ngành của nhóm; các nghiên cứu trước cũng thấy độ chính xác chỉ tăng ít [22], [23].
 
 Để biết mức trần do nhãn gây ra, đề tài đo trên train: với mỗi nội dung ba cột chính, luôn đoán nhãn chiếm đa số của nội dung đó. Cách đoán này cho macro-F1 0,8133.
 
