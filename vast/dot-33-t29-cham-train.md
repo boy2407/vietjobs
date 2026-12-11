@@ -1,6 +1,6 @@
 # Đợt 33 — T29: chấm mô hình chốt trên `train` (độ lệch và phương sai, mục 4.8.3)
 
-**Task:** 046 ([tasks/046-cham-train-bias-variance.md](../tasks/046-cham-train-bias-variance.md)).
+**Task:** 047 ([tasks/047-cham-train-bias-variance.md](../tasks/047-cham-train-bias-variance.md)).
 **Script:** `scripts/score_train_mtl.py` (chấm lại `dev` làm cổng, rồi chấm `train`; không đọc `test`).
 **Run:** `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (`best.pt` epoch 19, `best_sal.pt` epoch 78).
 **Trạng thái:** CHƯA THUÊ.

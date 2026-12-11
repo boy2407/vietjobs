@@ -1,4 +1,4 @@
-# 046 — Chấm mô hình chốt trên train cho mục 4.8.3 (độ lệch và phương sai)
+# 047 — Chấm mô hình chốt trên train cho mục 4.8.3 (độ lệch và phương sai)
 
 **Mục tiêu:** có macro-F1 và MAE trên `train` của `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` tại hai checkpoint
 đã chọn, để mục 4.8.3 tính được khoảng cách tham chiếu–train (độ lệch) và train–dev (phương sai) theo khung

@@ -53,4 +53,4 @@ ssh -p PORT root@IP "cd /workspace/vietjobs && tar czf - artifacts/<run_glob> lo
 | 30 | [dot-30-t28-cham-test.md](dot-30-t28-cham-test.md) | T28 — chấm `test` + ext37k cho 90 run v3 | `scripts/score_t28.py`, `scripts/score_t23_mtl_rnn.py` | XONG, kết quả ở Mac, chờ destroy |
 | 31 | [dot-31-t32-mtl-rnn-h256.md](dot-31-t32-mtl-rnn-h256.md) | T32 — MTL RNN h256 / conv 64, 4 encoder (phobert, xlmr, visobert, bamibert) | `scripts/vast_run_t32.sh` | MẤT MÁY (ssh đóng từ 03:47 UTC), không có kết quả |
 | 32 | [dot-32-t32-mtl-rnn-h256-2gpu.md](dot-32-t32-mtl-rnn-h256-2gpu.md) | T32 — PhoBERT (train lại), ViSoBERT, BamiBERT; 2 GPU song song | `scripts/vast_run_t32.sh` | XONG 2026-12-03 (4 run, gồm XLM-R), kết quả ở Mac, đã tắt |
-| 33 | [dot-33-t29-cham-train.md](dot-33-t29-cham-train.md) | 046 — chấm mô hình chốt trên `train` (độ lệch, phương sai) | `scripts/score_train_mtl.py` | CHƯA THUÊ |
+| 33 | [dot-33-t29-cham-train.md](dot-33-t29-cham-train.md) | 047 — chấm mô hình chốt trên `train` (độ lệch, phương sai) | `scripts/score_train_mtl.py` | CHƯA THUÊ |
