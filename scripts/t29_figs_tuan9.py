@@ -20,8 +20,8 @@ EXT = ART / FINAL / "external_37k/sample1k/predictions.parquet"
 def sal_line(y: np.ndarray, p: np.ndarray, name: str) -> None:
     o = np.argsort(y, kind="stable")
     x = np.arange(1, len(y) + 1)
-    fig, ax = plt.subplots(figsize=(10, 6))
-    ax.scatter(x, p[o], s=12, alpha=0.7, color=ORANGE, linewidths=0, label="Lương đoán")
+    fig, ax = plt.subplots(figsize=(6.5, 4))
+    ax.scatter(x, p[o], s=6, alpha=0.7, color=ORANGE, linewidths=0, label="Lương đoán")
     ax.plot(x, y[o], color=INK, linewidth=1.8, label="Lương thật")
     ax.set_yscale("log")
     ticks = [2, 5, 10, 20, 50, 100, 200, 500]

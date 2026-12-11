@@ -102,7 +102,7 @@ def history() -> pd.DataFrame:
 
 # ---------- Biểu đồ 1: đường học ----------
 def curve(h, col, best, ylabel, nd, name, ylim, train_pt=None, lower_better=False) -> None:
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=(6.5, 4))
     ax.plot(h["epoch"], h[col], color=INK, linewidth=2, label="dev" if train_pt else "train")
     ax.axvline(best, color=ACCENT, linewidth=1.2, linestyle="--", label=f"checkpoint chọn (epoch {best})")
     n = int(h["epoch"].iloc[-1])
@@ -125,7 +125,7 @@ def curve(h, col, best, ylabel, nd, name, ylim, train_pt=None, lower_better=Fals
     ax.set_ylim(*ylim)
     ax.yaxis.set_major_formatter(fmt(2))
     style(ax, "Epoch", ylabel)
-    ax.legend(frameon=False, fontsize=10, loc="lower right" if not lower_better else "upper right")
+    ax.legend(frameon=False, fontsize=10, loc="lower right" if not lower_better else "lower left")
     save(fig, name)
 
 
@@ -142,11 +142,11 @@ def fig1(h, m, tr) -> None:
 
 
 # ---------- Biểu đồ 2: train – dev – test ----------
-def split_bars(series, ylabel, nd, ylim, name) -> None:
+def split_bars(series, ylabel, nd, ylim, name, loc: str = "upper right") -> None:
     """series: [(tên, màu, {split: giá trị})]. Ô không có số để trống — không suy ra số không đo."""
     splits = ["Train", "Dev", "Test"]
     w = 0.22
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=(6.5, 4))
     seen = set()
     for j, s in enumerate(splits):
         here = [(lab, col, vals[s]) for lab, col, vals in series if s in vals]  # chỉ cột có số, căn giữa nhãn
@@ -160,7 +160,7 @@ def split_bars(series, ylabel, nd, ylim, name) -> None:
     ax.set_ylim(*ylim)
     ax.yaxis.set_major_formatter(fmt(1))
     style(ax, "", ylabel)
-    ax.legend(frameon=False, fontsize=10, loc="upper right")
+    ax.legend(frameon=False, fontsize=10, loc=loc)
     save(fig, name)
 
 
@@ -179,7 +179,7 @@ def fig2(m, tr, te) -> None:
                               "Test": te["metrics_sal"]["mae_trieu"]}),
         ("Dò tuyến tính (CafeBERT)", LIGHT, {"Dev": probe("probe-cafebert-sal-sal17chunk", "MAE")}),
         ("Luôn đoán trung vị lương", BASE, {"Dev": floors["salary_global_median"]["mae"]}),
-    ], "MAE (triệu đồng)", 3, (0, 6.5), "bv-12b-mae-train-dev-test")
+    ], "MAE (triệu đồng)", 3, (0, 6.5), "bv-12b-mae-train-dev-test", loc="upper left")
 
 
 # ---------- Biểu đồ 3: độ ổn định qua 5 lần chạy ----------
@@ -208,7 +208,7 @@ def fam_label(fam: str) -> str:
 def stability(runs: dict, xlabel: str, nd: int, name: str, tie: float | None) -> None:
     v = load(ART / "eda/variance-v3.json")["seed_spread"]
     rows = sorted(runs.items(), key=lambda kv: np.mean(kv[1]))
-    fig, ax = plt.subplots(figsize=(10, 6 if len(rows) > 6 else 4))
+    fig, ax = plt.subplots(figsize=(6.5, 4 if len(rows) > 6 else 2.6))
     for i, (fam, xs) in enumerate(rows):
         mu, sd = float(np.mean(xs)), float(np.std(xs, ddof=1))
         assert abs(sd - v[fam]["sd"]) < 1e-9, f"{fam}: sd lệch variance-v3.json"
@@ -252,17 +252,17 @@ def cm_fig(y_true, y_pred, labels: list, ylabel: str, name: str) -> None:
     cm = pd.crosstab(pd.Series(list(y_true), name="t"), pd.Series(list(y_pred), name="p")).reindex(
         index=labels, columns=labels, fill_value=0)
     norm = cm.div(cm.sum(axis=1).clip(lower=1), axis=0)
-    fig, ax = plt.subplots(figsize=(10, 9))
+    fig, ax = plt.subplots(figsize=(6.5, 6.5))
     ax.imshow(norm.values, cmap="Blues", vmin=0, vmax=1)
     for i in range(len(labels)):
         for j in range(len(labels)):
             if cm.iat[i, j]:
-                ax.text(j, i, vn(cm.iat[i, j], 0), ha="center", va="center", fontsize=9,
+                ax.text(j, i, vn(cm.iat[i, j], 0), ha="center", va="center", fontsize=7,
                         color="white" if norm.iat[i, j] > 0.5 else "black")
     ax.set_xticks(range(len(labels)))
-    ax.set_xticklabels([SHORT[c] for c in labels], rotation=60, ha="right", fontsize=10)
+    ax.set_xticklabels([SHORT[c] for c in labels], rotation=60, ha="right", fontsize=8)
     ax.set_yticks(range(len(labels)))
-    ax.set_yticklabels([f"{SHORT[c]} ({vn(cm.loc[c].sum(), 0)})" for c in labels], fontsize=10)
+    ax.set_yticklabels([f"{SHORT[c]} ({vn(cm.loc[c].sum(), 0)})" for c in labels], fontsize=8)
     ax.set_xlabel("Ngành dự đoán", fontsize=11, color=MUTED)
     ax.set_ylabel(ylabel, fontsize=11, color=MUTED)
     save(fig, name)
@@ -284,7 +284,7 @@ def fig4_6(labels: list) -> None:
     # 6a — 10 cặp ngành nhiều lỗi nhất (cộng hai chiều)
     pair = wrong.apply(lambda r: tuple(sorted((r.y_true_cat, r.y_pred_cat))), axis=1)
     top = pair.value_counts().head(10)[::-1]
-    fig, ax = plt.subplots(figsize=(10, 6))
+    fig, ax = plt.subplots(figsize=(6.5, 4))
     cols = [ACCENT if ab in pairs else BASE for ab in top.index]
     ax.barh(range(len(top)), top.values, color=cols)
     for i, v in enumerate(top.values):
@@ -300,7 +300,7 @@ def fig4_6(labels: list) -> None:
 
     # 6b — tỷ lệ lỗi rơi vào cặp có xung đột nhãn
     n_in, n_out = int(in_conf.sum()), int((~in_conf).sum())
-    fig, ax = plt.subplots(figsize=(10, 2.6))
+    fig, ax = plt.subplots(figsize=(6.5, 2.2))
     ax.barh(0, n_in, color=ACCENT, label="thuộc cặp có tin xung đột nhãn trong train")
     ax.barh(0, n_out, left=n_in, color=BASE, label="không thuộc cặp nào như vậy")
     ax.text(n_in / 2, 0, f"{n_in} lỗi ({vn(100 * n_in / len(wrong), 1)} %)", ha="center", va="center",
@@ -318,9 +318,9 @@ def fig4_6(labels: list) -> None:
 # ---------- Biểu đồ 5: mức giảm sau epoch tốt nhất, Dense và RNN ----------
 def fig5() -> None:
     drops = load(ART / "eda/variance-v3.json")["best_vs_last"]
-    groups = [("Thân Dense", [d["drop"] for k, d in drops.items() if "-dense-" in k]),
-              ("Thân RNN", [d["drop"] for k, d in drops.items() if "-rnn-" in k])]
-    fig, ax = plt.subplots(figsize=(10, 6))
+    groups = [("Đầu Dense", [d["drop"] for k, d in drops.items() if "-dense-" in k]),
+              ("Đầu RNN", [d["drop"] for k, d in drops.items() if "-rnn-" in k])]
+    fig, ax = plt.subplots(figsize=(6.5, 4))
     ax.boxplot([g for _, g in groups], positions=[0, 1], widths=0.45, showfliers=False,
                medianprops={"color": ACCENT, "linewidth": 2}, boxprops={"color": MUTED},
                whiskerprops={"color": MUTED}, capprops={"color": MUTED})
