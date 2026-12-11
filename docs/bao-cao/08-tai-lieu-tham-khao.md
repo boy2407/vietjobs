@@ -1,4 +1,4 @@
-[← Chương 5](06-chuong-5-he-thong.md) · [Bảng điều khiển](00-index.md) · [Phụ lục →](09-phu-luc.md)
+[← Chương 5](06-chuong-5-he-thong.md) · [Bảng điều khiển](00-index.md)
 
 # TÀI LIỆU THAM KHẢO
 
@@ -167,4 +167,4 @@ trên). Bài nào được đọc sau này thì thêm lại vào danh sách này
 
 ---
 
-[← Chương 5](06-chuong-5-he-thong.md) · [Phụ lục →](09-phu-luc.md)
+[← Chương 5](06-chuong-5-he-thong.md) · [Bảng điều khiển](00-index.md)

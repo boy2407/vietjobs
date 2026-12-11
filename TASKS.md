@@ -107,7 +107,7 @@ What an agent needs to know before doing anything:
 |---|---|---|---|---|---|
 | T6.1 | Literature survey for ch.2 — read the papers, then fill Table 2.1 and `08-tai-lieu-tham-khao.md`. **Human only** (Rule 7 item 2: never cite what was not read). Reading notes and candidate entries: [tasks/T6-lit-survey.md](tasks/T6-lit-survey.md) (first entry: arXiv 2603.05262, the paper that introduces this dataset) | todo | Nghĩa | — | no `✍️` left in ch.2 |
 | T6.2 | Sweep every `⛔` in ch.4 (the three left are owned by T2.1, T2.2/T2.3 and T7.1/T7.4) | todo | — | T1.7, T2.1–T2.3, T7.4 | `grep -c "⛔" docs/bao-cao/*.md` = 0 for ch.4 |
-| T6.3 | Final checklist — Phụ lục E in `09-phu-luc.md`; assemble Word per `bao-cao/00-index.md` §5 | todo | — | everything | markers = 0 across `docs/bao-cao/` |
+| T6.3 | Final checklist — `bao-cao/00-index.md` §5; assemble Word per `bao-cao/00-index.md` §5 | todo | — | everything | markers = 0 across `docs/bao-cao/` |
 
 ### T7 — external evaluation on VietJobs-37K (`category` only)
 

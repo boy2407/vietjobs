@@ -41,3 +41,4 @@ own rows, status and log; status is authoritative **in the sheet**.
 | 045 | Kiểm tra độ chính xác Chương 4, 5 so với mã và kết quả chạy ([sheet](045-kiem-tra-chinh-xac-chuong-4-5.md)) | done (sửa 4 điểm, giữ 92) | Claude (main session) | 2026-12-10 |
 | 046 | Skill `kiem-tra-trinh-bay` (lề, font, mục lục, ngắt trang bảng, hình mờ, thuật ngữ) ([sheet](046-skill-kiem-tra-trinh-bay.md)) | done (chạy 2026-12-11, chờ tác giả quyết các điểm sửa) | Claude (main session) | 2026-12-11 |
 | 047 | Chấm mô hình chốt trên train cho mục 4.8.3 ([sheet](047-cham-train-bias-variance.md)) | blocked (chờ tác giả thuê GPU, Đợt 33) | Claude (main session) | 2026-12-11 |
+| 048 | Bỏ phần PHỤ LỤC khỏi Doc và repo ([sheet](048-bo-phu-luc.md)) | done | Claude (main session) | 2026-12-11 |

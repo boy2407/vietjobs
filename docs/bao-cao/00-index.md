@@ -28,7 +28,6 @@ chuyển sang `xong` khi mọi con số trong chương đã có nguồn đo th�
 | 4 | [05-chuong-4-thuc-nghiem.md](05-chuong-4-thuc-nghiem.md) | Thực nghiệm và đánh giá | **bản thảo · phân tích lỗi §4.5 chờ T2.1** | [04-results.md](../04-results.md) — xem §3 |
 | 5 | [06-chuong-5-he-thong.md](06-chuong-5-he-thong.md) | Kết luận và hướng phát triển (gộp Ch5, Ch6 cũ 2026-12-10) | **bản nháp 2026-12-10 theo dàn ý T25; chưa kiểm tra văn, chưa ghi Doc** | ADR 0001 · `04-results.md` · Doc Chương 4 |
 | — | [08-tai-lieu-tham-khao.md](08-tai-lieu-tham-khao.md) | Tài liệu tham khảo (IEEE) | **đang bổ sung** | — |
-| — | [09-phu-luc.md](09-phu-luc.md) | Phụ lục | **bản thảo** | — |
 
 ---
 
@@ -83,7 +82,8 @@ mô tả đo trên **tệp gốc 47.707 dòng** (`AGENTS.md` Rule 8). Các lần
 | Xưng hô | **"tác giả"** (đề tài do một sinh viên thực hiện; mẫu hai người dùng "nhóm tác giả") |
 
 Bố cục chương cũng lấy từ mẫu: sáu chương, trước đó là phần đầu (lời cảm ơn, mục
-lục, ba danh mục, tóm tắt), sau đó là tài liệu tham khảo và phụ lục.
+lục, ba danh mục, tóm tắt), sau đó là tài liệu tham khảo. Báo cáo không có phụ lục (tác giả bỏ
+2026-12-11).
 
 **Giọng văn** rút từ quyển mẫu gần đề tài nhất (dự đoán giá điện thoại cũ — cũng là
 bài toán hồi quy trên dữ liệu rao vặt tiếng Việt). Mỗi kỹ thuật được trình bày theo
@@ -104,12 +104,15 @@ rồi mô tả — xem §8.
 1. Chạy `./scripts/render_figures.sh` để xuất mọi sơ đồ mermaid trong `docs/` ra
    `docs/figures/*.png` — Word không đọc được mermaid.
 2. Ghép các file theo đúng thứ tự: `01-phan-dau` → `02` → `03` → `04` → `05` →
-   `06` → `07` → `08-tai-lieu-tham-khao` → `09-phu-luc`.
+   `06` → `07` → `08-tai-lieu-tham-khao`.
 3. Xoá mọi khối `> **Nguồn số liệu:**`. Kiểm tra không còn `⛔` hay `✍️` nào.
 4. Áp quy cách ở §4, chèn mục lục tự động, chèn danh mục hình và danh mục bảng.
 5. Đối chiếu lần cuối: mỗi con số trong quyển phải tìm được trong `manifest.json`,
    `artifacts/eda/summary.json`, `artifacts/<run_id>/metrics.json` hoặc một dòng
    của [04-results.md](../04-results.md).
+6. Bảng kiểm cuối trước khi nộp: số thứ tự tài liệu tham khảo đã đánh lại theo thứ
+   tự xuất hiện; `pytest -q` xanh; `test` được chạm đúng **một lần**, ở bước cuối,
+   có cờ `--confirm-test`.
 
 ---
 

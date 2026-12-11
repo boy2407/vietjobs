@@ -74,7 +74,6 @@ CHƯƠNG 4. THỰC NGHIỆM VÀ ĐÁNH GIÁ
 CHƯƠNG 5. CÀI ĐẶT MÃ NGUỒN THỰC NGHIỆM
 CHƯƠNG 6. KẾT LUẬN VÀ HƯỚNG PHÁT TRIỂN
 TÀI LIỆU THAM KHẢO
-PHỤ LỤC
 ```
 
 ---

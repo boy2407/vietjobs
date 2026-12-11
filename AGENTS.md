@@ -278,7 +278,8 @@ Six absolutes:
    mermaid blocks, because `scripts/render_figures.sh` matches blocks by position
    and aborts when a file's count disagrees with its `SOURCES` entry.
 6. **Both marker types must be gone before submission.** `⛔` and `✍️` are the
-   to-do list; the final checklist is in `09-phu-luc.md` Phụ lục E.
+   to-do list; the final checklist is
+   `docs/bao-cao/00-index.md` §5.
 
 Adding a chapter file means editing **three** places: the status table in
 `docs/bao-cao/00-index.md`, the table above, and the table of contents in
