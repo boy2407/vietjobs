@@ -1,0 +1,70 @@
+# Đợt 33 — T29: chấm mô hình chốt trên `train` (độ lệch và phương sai, mục 4.8.3)
+
+**Task:** 046 ([tasks/046-cham-train-bias-variance.md](../tasks/046-cham-train-bias-variance.md)).
+**Script:** `scripts/score_train_mtl.py` (chấm lại `dev` làm cổng, rồi chấm `train`; không đọc `test`).
+**Run:** `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (`best.pt` epoch 19, `best_sal.pt` epoch 78).
+**Trạng thái:** CHƯA THUÊ.
+
+**Vì sao cần GPU:** script phải nhúng lại `train` (21.801 tin) và `dev` (2.422 tin) bằng CafeBERT, giữ vectơ
+của 4 tầng cuối, cắt đoạn 512 token. Trên Mac không còn cache này, và Mac chỉ có CPU Intel.
+
+**Máy cần (theo các đợt đã đo):**
+
+| Hạng mục | Mức cần | Căn cứ |
+|---|---|---|
+| GPU | 1 card, VRAM ≥ 12 GB; ưu tiên RTX 5080 / 4090 / 3080 Ti | 3080 Ti 12 GB nhúng CafeBERT 512 dùng 4,9 GB (`kinh-nghiem.md`, Đợt 26) |
+| Đĩa | ≥ 100 GB, NVMe; kiểm `df -h / /workspace` trước | cache token CafeBERT last4: ~40 GB train + ~4 GB dev (`kinh-nghiem.md`, Đợt 17–20) |
+| RAM | ≥ 64 GB | như Đợt 30 |
+| CPU | mạnh từng lõi, không chia sẻ | bước chuẩn hoá chạy một lõi (`kinh-nghiem.md`) |
+| Thư viện | torch 2.14.1+cu132, transformers 4.46.3, numpy 2.5.5, pandas 3.1.2, scikit-learn 1.9.1 | `env` trong `metrics.json` của run; Đợt 30 cùng bộ này chấm lại dev khớp 165/165 |
+| Vị trí | tránh máy Trung Quốc (pip treo) và đường lên chậm | `kinh-nghiem.md`, Đợt 27 và 32 |
+| Giá, trần | ~0,30 USD/giờ; trần **3 USD** | Đợt 30: RTX 5080 0,300 USD/giờ |
+
+**Thời gian ước tính (chưa đo):** nhúng 24.223 tin ở 30,8–45 tin/s (Đợt 3, Đợt 26) mất khoảng 9–13 phút, chưa
+tính số đoạn thêm do cắt đoạn; cộng tải lên, cài venv, tải CafeBERT: khoảng 1 giờ.
+
+**Máy thuê:** —
+
+## File tải lên
+
+- `src/`, `scripts/`, `requirements-dl.txt`
+- `data/processed/manifest.json`, `data/processed/splits-sal17-11c/` (`test.csv` không cần; không đọc)
+- `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/` (`best.pt`, `best_sal.pt`, `scaler.npz`, `config.json`, `metrics.json`)
+
+## Lệnh (thay PORT, IP)
+
+```bash
+# tải lên
+tar czf - src scripts requirements-dl.txt data/processed/manifest.json \
+  data/processed/splits-sal17-11c/train.csv data/processed/splits-sal17-11c/dev.csv \
+  data/processed/splits-sal17-11c/manifest.json \
+  artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42 \
+  | ssh -p PORT root@IP 'mkdir -p /workspace/vietjobs && cd /workspace/vietjobs && tar xzf -'
+
+# trên máy: venv như Đợt 29/30 (torch của image + pyarrow, protobuf, sentencepiece, scipy, underthesea)
+cd /workspace/vietjobs && export VIETJOBS_SPLITS=splits-sal17-11c PYTHONPATH=src
+mkdir -p logs && python scripts/score_train_mtl.py --device cuda | tee logs/t29-train.txt
+
+# kéo về
+scp -P PORT root@IP:/workspace/vietjobs/artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics_train.json \
+  artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/
+scp -P PORT root@IP:/workspace/vietjobs/logs/t29-train.txt logs/
+```
+
+## Bước
+
+| Bước | Việc | Trạng thái |
+|---|---|---|
+| 1 | Tác giả thuê máy; kiểm `nvidia-smi`, `df -h / /workspace`, `free -g` | chưa |
+| 2 | venv, ghi phiên bản thư viện vào đây | chưa |
+| 3 | Tải lên | chưa |
+| 4 | `score_train_mtl.py`: cổng dev khớp `metrics.json` (lệch ≤ 1e-4), rồi chấm train | chưa |
+| 5 | Kéo `metrics_train.json` và log về Mac | chưa |
+| 6 | Kiểm theo `vast/README.md`, tác giả destroy | chưa |
+
+## Kết quả
+
+| Tập | n | macro-F1 | MAE (triệu) |
+|---|---|---|---|
+| dev (cổng) | 2.422 | — | — |
+| train | 21.801 | — | — |
