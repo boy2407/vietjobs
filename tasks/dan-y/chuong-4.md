@@ -1,6 +1,7 @@
 # Dàn ý Chương 4. CÀI ĐẶT THỬ NGHIỆM VÀ KẾT QUẢ
 
 Nguồn: MỤC LỤC của Google Doc, revisionId AIABs5-66oc5vKO1rW8j_Dgts-NKANarFmITOVthcsL3e2HwSUs-w7YUlXBRqs-M626TcG9ZWopn0e94lcKwN0FKVwUYCGxiehZZ9BkfY58, đọc ngày 2026-12-09; ý tìm trong repo (chương chưa có chữ trên Doc). Bản gốc: chuong-4.goc.txt (chỉ có đề chương).
+Cập nhật 2026-12-11 (revisionId AHj4eMRHKbZ5XvNCoaKQ…): mục 4.8–4.10 tìm lại ý, phân bổ bộ hình độ lệch – phương sai và ba ý Tuần 9 – V3 đo lại trên mô hình chốt (h256). Cách sắp xếp dựa trên reports/Trình bày phân tích lỗi luận văn.md.
 
 Cách sửa:
 - Xóa một dòng ý để bỏ ý đó. Thêm một dòng "- " để thêm ý (không cần mã).
@@ -121,31 +122,56 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
   > Chọn tin: tin 1 và tin 3 trong số tin đoán đúng ngành; tin 2 trong số tin du lịch bị đoán là kinh doanh. Nếu muốn đổi tin khác, ghi chú ở đây.
 
 ## 4.8. Phân tích lỗi
-> Hướng:
+> Hướng: theo thứ tự của Machine Learning Yearning: tìm chỗ sai trước (4.8.1 ngành, 4.8.2 lương), rồi mới hỏi phần sai còn lại thuộc độ lệch hay phương sai (4.8.3). Mỗi hình trả lời một câu hỏi; mỗi số chỉ nằm ở một bảng hoặc một hình, chữ chỉ nhắc một hai số mang lập luận.
+- [4.8-0] Một câu mở mục nêu ba câu hỏi của 4.8.1, 4.8.2, 4.8.3 theo thứ tự trên
+
 ### 4.8.1. Lỗi phân loại
-> Hướng:
+> Hướng: câu hỏi của mục là "ngành nào sai, sai sang đâu, và có phải do nhãn không".
 - [4.8.1-1] Mô hình chốt đoán sai 781 trên 2.422 tin dev — nguồn: artifacts/eda/loi-xung-dot-dev.json
-- [4.8.1-2] [Bảng] Năm cặp ngành nhầm nhiều nhất (hai chiều): du lịch↔kinh doanh 52 + 53; du lịch↔sản xuất 29 + 9; marketing↔thiết kế 29 + 14; kinh doanh↔marketing 19 + 7; kinh doanh↔sản xuất 21 + 23 — nguồn: artifacts/eda/loi-xung-dot-dev.json
-- [4.8.1-3] 256 lỗi (32,8 %) nằm ở năm cặp này; 733 lỗi (93,9 %) nằm ở 62 trên 120 cặp có ít nhất một nhóm tin xung đột nhãn trong train — nguồn: artifacts/eda/loi-xung-dot-dev.json
-- [4.8.1-4] Trong train, trên chuỗi 11 cột mô hình đọc, còn 507 nhóm tin giống hệt nhưng khác nhãn (1.034 tin, 4,7 %); năm cặp trên có 60 / 47 / 32 / 31 / 26 nhóm — nguồn: artifacts/eda/xung-dot-11c.json
-  > Ý này bạn đã bỏ ở Chương 3 và nói để phần phân tích lỗi ở chương sau, nên tôi đưa vào đây.
-- [4.8.1-5] 280 tin dev gần trùng tin train (Jaccard ≥ 0,9): trên 2.142 tin còn lại macro-F1 0,6551, trên 280 tin này 0,4747 — nguồn: artifacts/eda/near_dup_dev_score-splits-sal17-11c.json
+- [4.8.1-2] [Bảng 4.13 cũ] F1 từng ngành: cỡ lớp không quyết định ngành nào kém; nhóm nghề khác thấp nhất 0,158 — nguồn: MC/metrics.json
+- [4.8.1-3] [Bảng 4.12 cũ] Năm cặp ngành nhầm nhiều nhất; năm cặp chiếm 256 lỗi (32,8 %) — nguồn: artifacts/eda/loi-xung-dot-dev.json
+  > Hình bv-16a (mười cặp) trùng mục đích với bảng này: giữ bảng, bỏ hình. Ma trận nhầm lẫn đầy đủ (bv-14) chỉ nên vào phụ lục nếu có.
+- [4.8.1-4] Trong train, trên chuỗi 11 cột mô hình đọc, có 507 nhóm tin giống hệt nhưng khác nhãn (1.034 tin, 4,7 %) — nguồn: artifacts/eda/xung-dot-11c.json
+- [4.8.1-5] [Hình bv-16b] 733 trên 781 lỗi (93,9 %) thuộc 62 trên 120 cặp ngành có ít nhất một nhóm như vậy. Vì hơn nửa số cặp được tính, đây là liên hệ, chưa phải nguyên nhân — nguồn: artifacts/eda/loi-xung-dot-dev.json, scripts/t29_figs_483.py
+- [4.8.1-6] 48 lỗi còn lại rải trên 30 cặp, nhiều nhất 6 lỗi một cặp. Đọc tiêu đề thấy ba kiểu: nhãn theo ngành của công ty còn mô hình đoán theo nghề (Data Engineer mang nhãn tài chính); tin kiểm thử phần mềm bị đoán sang sản xuất; tin bán hàng nằm trong ngành khác — nguồn: MC/predictions_dev.parquet, dev.csv (cột job_title)
+  > Mới đọc tiêu đề, chưa đếm theo kiểu. Muốn ghi số thì cần đọc đủ 48 tin trước.
+- [4.8.1-7] Nhóm nghề khác (14 tin dev): mô hình chốt đúng 3/14; phần lớn bị kéo sang ngành có tên việc gần nhất (thủ tục hải quan, thu mua, giao nhận, điều hành xe tải → logistics; sửa ô tô → sản xuất) — nguồn: docs/figures/t29-tuan9/2-nhom-khac-dev.csv, summary.json (Tuần 9 – V3 đo lại trên h256)
+  > Ý "14 dòng nhóm nghề khác trong dev" nằm trong danh sách bạn đã bỏ ở Chương 3. Giữ ý này ở 4.8.1 hay xóa?
+- [4.8.1-8] 280 tin dev gần trùng tin train (Jaccard ≥ 0,9): macro-F1 0,4747 trên 280 tin này, 0,6551 trên 2.142 tin còn lại — nguồn: artifacts/eda/near_dup_dev_score-splits-sal17-11c.json
+
 ### 4.8.2. Lỗi ước lượng lương theo khoảng lương
-> Hướng:
-- (chưa tìm thấy ý trong repo) — bảng sai số theo khoảng lương chỉ có cho bản h100 (docs/figures/t26/summary.json), chưa đo cho mô hình chốt
-- [4.8.2-1] 25 tin dev còn lộ mức lương sau khi che: MAE toàn dev 3,4804, bỏ 25 tin này 3,4878 — lỗ che không làm điểm đẹp lên — nguồn: artifacts/eda/mask-leak-impact-dev.json
+> Hướng: câu hỏi của mục là "lương nào bị đoán sai, sai lên hay sai xuống". Một bảng bảy khoảng theo đúng mốc của Bảng 4.2.
+- [4.8.2-1] [Bảng mới] MAE và sai lệch trung bình (đoán − thật) của mô hình chốt trên dev theo bảy khoảng lương: <6: 103 tin, 1,44 / +0,95; 6–10: 361, 2,40 / +1,99; 10–15: 946, 2,12 / +0,74; 15–20: 531, 2,90 / −0,70; 20–30: 361, 4,93 / −2,99; 30–50: 94, 11,27 / −9,57; ≥50: 26, 39,69 / −39,69 (triệu đồng) — nguồn: artifacts/eda/sal-band-final.json (scripts/t29_sal_band.py)
+- [4.8.2-2] Mô hình đoán cao ở lương thấp và đoán thấp ở lương cao; 26 tin từ 50 triệu đều bị đoán thấp. Sai lệch trung bình trên toàn dev −0,77 triệu — nguồn: như trên; docs/figures/t29-tuan9/summary.json
+- [4.8.2-3] [Hình, tùy chọn] Lương thật (đường) và lương đoán (điểm) của 2.422 tin dev xếp theo lương thật — nguồn: docs/figures/t29-tuan9/1-4-sal-line-dev.png
+  > Hình hiện có tiêu đề ghi "dev v3"; cần vẽ lại bỏ tên phiên bản dữ liệu trước khi đưa vào báo cáo.
+- [4.8.2-4] 25 tin dev còn lộ mức lương sau khi che: MAE toàn dev 3,480, bỏ 25 tin này 3,488 — nguồn: artifacts/eda/mask-leak-impact-dev.json
+
+### 4.8.3. Độ lệch và phương sai
+> Hướng: câu hỏi của mục là "phần sai còn lại có giảm được không, giảm bằng cách nào". Nói rõ đây là nghĩa theo khoảng cách (Machine Learning Yearning ch. 20–22), không phải nghĩa thống kê. Phần "vì sao còn sai" chỉ còn một câu trỏ về 4.8.1.
+- [4.8.3-1] Cách đo: chấm lại mô hình chốt trên 21.801 tin train tại hai checkpoint đã chọn; độ lệch = mốc tham chiếu − train, phương sai = train − dev — nguồn: MC/metrics_train.json (Đợt 33)
+- [4.8.3-2] [Hình bv-12a] Ngành: mốc 0,8133, train 0,6976, dev 0,6425; độ lệch 0,1157 gấp đôi phương sai 0,0550 → bị giới hạn chủ yếu bởi độ lệch — nguồn: MC/metrics_train.json, artifacts/eda/t24-ceiling.json
+- [4.8.3-3] Mốc 0,8133 là trần do nhãn không nhất quán, không phải sai số Bayes: tính trên train, chỉ trên tin trùng nội dung, coi mọi tin không trùng là đoán đúng được, nên trần thật có thể thấp hơn và độ lệch có thể bị đánh giá cao — nguồn: artifacts/eda/t24-ceiling.json; reports/Trình bày phân tích lỗi luận văn.md
+- [4.8.3-4] [Hình bv-12b] Lương: MAE train 1,051, dev 3,480 (gấp 3,3 lần) → bị giới hạn chủ yếu bởi phương sai; không có mốc tham chiếu nên không tính được độ lệch — nguồn: MC/metrics_train.json
+- [4.8.3-5] [Hình bv-11b, bv-11c] Đầu ngành quá khớp sau epoch 19 (0,6425 → 0,6161 ở epoch 80, mất mát train 1,277 → 0,891); đầu lương cải thiện tới epoch 78 — nguồn: MC/history.jsonl
+- [4.8.3-6] [Hình bv-15] Mức giảm sau epoch tốt nhất: trung vị 0,0157 (RNN, 15 lần chạy) so với 0,0093 (Dense, 65 lần chạy); không chứng minh số tham số là nguyên nhân — nguồn: artifacts/eda/variance-v3.json
+- [4.8.3-7] [Hình bv-13a] Độ lệch chuẩn macro-F1 qua 5 lần chạy của 13 cấu hình Dense: 0,0023–0,0068. Đây là độ ổn định khi chạy lại trên cùng tập train, không phải phương sai khi đổi tập train (nguồn ngoài cho thấy đổi mẫu dữ liệu thường gây dao động lớn hơn đổi khởi tạo). Mô hình chốt chạy một lần — nguồn: artifacts/eda/variance-v3.json; reports/Trình bày phân tích lỗi luận văn.md
+- [4.8.3-8] Dev → test: macro-F1 −0,016, MAE +0,37; một khoảng nhỏ chỉ cho thấy chọn mô hình trên dev không làm điểm dev bị đẩy lên rõ, không chứng minh phương sai thấp — nguồn: MC/metrics.json, MC/metrics_test.json
+- [4.8.3-9] Kết: ngành → độ lệch (cộng nhãn không nhất quán, 4.8.1); lương → phương sai; hướng cải thiện ở 5.3 — nguồn: tổng hợp các ý trên
 
 ## 4.9. Đánh giá trên tập dữ liệu ngoài (VietJobs-37K)
 > Hướng:
 - [4.9-1] 6.114 tin sau xóa trùng; nhãn ngành chấm trên 2.814 tin một nhãn qua bảng quy đổi 60 → 16 ngành (bản nháp, chưa duyệt); nhãn lương là nhãn bạc, độ chính xác 97,0 % — nguồn: docs/10-danh-gia-ngoai.md §4.1
 - [4.9-2] Mô hình chốt: macro-F1 0,6291; MAE 5,994; R² log 0,093 — nguồn: MC/external_37k/metrics.json
 - [4.9-3] Nguyên nhân đo được: VietJobs-37K chỉ có ba cột văn bản; trên dev bỏ tám trường phụ thì MAE 3,480 → 5,046, macro-F1 0,6425 → 0,6234 — nguồn: logs/t30-dev3cot-h256.txt, tasks/T30
+- [4.9-5] [Bảng hoặc hình] Sai lệch lương trên VietJobs-37K theo bảy khoảng: đoán thấp tăng dần theo lương (20–30: −7,17; 30–50: −16,28; ≥50: −40,99 triệu, 117 tin); ở dev cùng khoảng là −2,99 / −9,57 / −39,69 — nguồn: artifacts/eda/sal-band-final.json
+  > Tuần 9 – V3 dùng mẫu 1.000 tin; đo lại trên h256 được macro-F1 0,6216, MAE 6,56 (docs/figures/t29-tuan9/summary.json). Mẫu này là tập con của 2.814 / 6.114 tin mục 4.9 đã dùng, nên đề xuất dùng số trên toàn bộ thay cho mẫu 1.000.
 - [4.9-4] Bộ dữ liệu này chỉ dùng để nêu giới hạn, không dùng để chọn mô hình — nguồn: docs/bao-cao/quy-uoc-viet.md
 
 ## 4.10. Thảo luận
 > Hướng:
 - [4.10-1] Đầu RNN hơn Dense ở cả năm bộ mã hóa, phần tăng ở lương lớn hơn ở ngành — nguồn: docs/04-results.md
-- [4.10-2] Mô hình chốt còn cách trần do nhãn 0,17 macro-F1 (0,6425 so với 0,8133) — nguồn: MC/metrics.json, artifacts/eda/t24-ceiling.json
+- [4.10-2] Bài toán ngành bị giới hạn chủ yếu bởi độ lệch, bài toán lương bởi phương sai (mục 4.8.3); thay câu "cách trần 0,17" vì câu đó lấy dev trừ trần — nguồn: mục 4.8.3
 - [4.10-3] Đầu ngành đạt đỉnh sớm (epoch 19) rồi giảm còn 0,6161 ở epoch 80; đầu lương đến epoch 78 vẫn còn cải thiện — nguồn: logs/dl-mtl-cafebert-rnn-sal17chunk-h256-s42.txt
 - [4.10-4] Dense chạy 5 lần có độ lệch chuẩn 0,002–0,007; RNN và mô hình chốt chỉ chạy một lần nên chưa đo được độ dao động này — nguồn: docs/06-baseline-dl.md §5.10, docs/adr/0001-mo-hinh-chot.md
 - [4.10-5] Trên test, 710 tin (11,7 %) gần trùng tin train (Jaccard ≥ 0,9) — nguồn: artifacts/eda/near_dup_test-splits-sal17-11c.json

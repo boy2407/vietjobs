@@ -87,6 +87,7 @@ Cách sửa:
 - [3.3.2-2] [Bảng 3.5] Thống kê nhãn lương: trung bình 15,57, độ lệch chuẩn 11,86, nhỏ nhất 1, Q1 10,5, trung vị 13,5, Q3 17,5, p90 25, p99 50, lớn nhất 500 (nguồn: chưa ghi).
 - [3.3.2-3] Một nửa số tin trả 10,5–17,5 triệu.
 - [3.3.2-4] Trung bình cao hơn trung vị vì một số ít tin lương rất cao: 99 % không quá 50 triệu, cao nhất 500 triệu.
+- [3.3.2-T9] (Tuần 9 – V3) 71 trên 30.279 tin ghi lương từ 100 triệu: tứ phân vị dưới 105, trung vị 125, tứ phân vị trên 163,75, cao nhất 500; nhiều nhất ở kinh doanh – bán hàng (23 tin, trung vị 150) và xây dựng – bất động sản (12 tin, trung vị 176,25) — nguồn: docs/figures/t29-tuan9/summary.json (part3; chỉ đọc nhãn, không phụ thuộc mô hình)
 - [3.3.2-5] Theo quy tắc IQR, 1.948 tin trên 28 triệu là cao bất thường (nguồn: chưa ghi).
 - [3.3.2-6] Hai đầu có 13 tin trên 200 triệu và 115 tin dưới 2 triệu, có thể do nhập sai đơn vị (nguồn: chưa ghi).
 - [3.3.2-7] Đề tài giữ nguyên các tin này, giảm ảnh hưởng bằng hàm mất mát (mục 2.3.2).
