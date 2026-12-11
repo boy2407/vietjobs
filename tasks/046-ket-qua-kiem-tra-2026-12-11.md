@@ -17,7 +17,7 @@ Ngắt trang là của bản xuất từ Google Docs; xuất .docx thì phải k
 9. Trang 46 (số in 34) — đề mục 4.2 cùng một dòng nằm cuối trang, Bảng 4.1 sang trang 35 — bật "Giữ với dòng tiếp theo" cho đề mục 4.2 và đoạn "Mọi cấu trúc dùng chung…".
 10. Trang 48 (số in 36) — §4.2.1 — gần nửa dưới trang trống vì Hình 4.1 sang trang 37 — giảm chiều cao Hình 4.1, hoặc chấp nhận.
 11. Trang 52–53 (số in 40–41) — Bảng 4.4 — 2 dòng cuối (ViSoBERT, BamiBERT) sang trang 41; có lặp dòng tiêu đề nên đọc được — tùy chọn: chèn ngắt trang trước §4.4.2 để giữ trọn bảng.
-12. Trang 58 (số in 46) — §4.7.4 "Ba tin minh họa" — chỉ có đề mục, không có nội dung — viết nội dung hoặc bỏ mục (cùng việc đang chờ tác giả quyết ở task 044).
+12. Trang 58 (số in 46) — §4.7.4 "Ba tin minh họa" — chỉ có đề mục, không có nội dung — **đã xong 2026-12-11**: tác giả viết năm đoạn (ba tin dev: đúng cả hai, sai ngành, sai lương), kiểm tra trên Doc revision `AHj4eMTLw6Dk…`.
 13. Trang 62 (số in 50) — đề mục 5.1.2 nằm một mình ở cuối trang — bật "Giữ với dòng tiếp theo".
 14. Trang 71 (số in 59) — Phụ lục B — còn dòng "⛔ CHƯA CÓ SỐ LIỆU (T23.11): …" (icon và ghi chú việc chưa làm, trái quy ước viết) — xóa dòng hoặc thay bằng lệnh chấm test thật. Khối lệnh Courier New 10 pt xuống dòng lộn xộn, có dấu "\" đứng một mình một dòng — đặt mỗi lệnh trong bảng một ô, cỡ 9 pt, căn trái, bỏ dấu "\" ngắt dòng.
 
@@ -45,7 +45,6 @@ Ngắt trang là của bản xuất từ Google Docs; xuất .docx thì phải k
 
 - Bảng 3.4: giữ trọn một trang hay chỉ ghim dòng tiêu đề.
 - Hình 3.1, 3.4, 3.5: xuất lại với chữ lớn hơn, kèm thống nhất tên ngành.
-- §4.7.4: viết hay bỏ.
 - Phụ lục A: thêm vào hay bỏ khỏi MỤC LỤC.
 - MỤC LỤC: giữ bản gõ tay hay đổi sang mục lục tự động có số trang.
 - Ngoài phần trình bày: §1.5 ghi PhoBERT cắt 67,3 % số tin train và dev, Bảng 3.5 ghi 67,4 % trên train. Hai số đo trên hai phạm vi khác nhau, nên có thể đều đúng. Việc này để `/kiem-tra-chinh-xac` xác nhận.
