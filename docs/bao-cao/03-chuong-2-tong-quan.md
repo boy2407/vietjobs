@@ -68,7 +68,7 @@ Hàm mất mát là con số đo mô hình đoán sai nhiều hay ít. Mô hình
 
 | Đầu ra | Vấn đề của dữ liệu | Hàm mất mát | Trọng số và xử lý đi kèm |
 | :---- | :---- | :---- | :---- |
-| Ngành | Số tin giữa các ngành chênh lệch 30,6 lần | Cross-Entropy | Trọng số lớp theo số mẫu hiệu dụng; làm mịn nhãn 0,05 |
+| Ngành | Ngành lớn nhất nhiều tin gấp 28,9 lần ngành nhỏ nhất (mục 3.3.1) | Cross-Entropy | Trọng số lớp theo số mẫu hiệu dụng; làm mịn nhãn 0,05 |
 | Lương | Lương lệch phải, vài tin lương rất cao | SmoothL1, ngưỡng 0,1 | Đổi lương sang thang logarit; trọng số theo bảy khoảng lương |
 
 ### 2.3.1. Phân loại ngành: Cross-Entropy và trọng số lớp

@@ -268,7 +268,7 @@ Mọi cấu trúc dùng chung một bộ siêu tham số (Bảng 4.1).
 | Số epoch | tối đa 80, dừng sớm sau 12 epoch không cải thiện trên dev |
 | Vectơ của bộ mã hóa | trung bình bốn lớp ẩn cuối |
 | Đầu vào | chuỗi 11 cột đã che lương (mục 3.2.2) |
-| Độ dài tối đa | PhoBERT 256; CafeBERT, XLM-R, ViSoBERT 512; BamiBERT 1024 token |
+| Độ dài tối đa | PhoBERT 256; CafeBERT, XLM-R, ViSoBERT 512; BamiBERT 1.024 token |
 
 Hàm mất mát của bài toán ngành là cross-entropy có trọng số lớp hiệu dụng (β = 0,999) và làm mịn nhãn 0,05. Hàm mất mát của bài toán lương là SmoothL1 với β = 0,1 trên log1p của lương, có trọng số theo bảy khoảng lương (Bảng 4.2). Khoảng lương càng ít tin thì trọng số càng lớn.
 
@@ -286,7 +286,7 @@ Hàm mất mát của bài toán ngành là cross-entropy có trọng số lớp
 
 ### 4.2.1. Đầu Dense
 
-Đầu Dense nhận một vectơ duy nhất cho mỗi tin. Vectơ này là trung bình vectơ của mọi token trong mọi đoạn của tin (mục 2.1.4). Vectơ có 1024 chiều với CafeBERT và 768 chiều với bốn bộ mã hóa còn lại. Trước khi vào mạng, mỗi chiều được chuẩn hóa về trung bình 0 và độ lệch chuẩn 1; trung bình và độ lệch chuẩn tính trên train.
+Đầu Dense nhận một vectơ duy nhất cho mỗi tin. Vectơ này là trung bình vectơ của mọi token trong mọi đoạn của tin (mục 2.1.4). Vectơ có 1.024 chiều với CafeBERT và 768 chiều với bốn bộ mã hóa còn lại. Trước khi vào mạng, mỗi chiều được chuẩn hóa về trung bình 0 và độ lệch chuẩn 1; trung bình và độ lệch chuẩn tính trên train.
 
 Đầu Dense đơn nhiệm gồm bốn lớp, theo thứ tự (Hình 4.1a):
 
@@ -625,7 +625,7 @@ Mô hình đoán cao ở lương thấp và đoán thấp ở lương cao. Dư�
 
 **Hình 4.10: Lương thật và lương đoán của mô hình chốt trên 2.422 tin dev, xếp theo lương thật**
 
-Sau khi che, 25 tin dev vẫn còn thấy mức lương của mình (mục 3.2.2). MAE trên toàn dev là 3,480 triệu; bỏ 25 tin này, MAE là 3,488 triệu. Lỗ hổng của hàm che vì vậy không làm điểm lương đẹp lên.
+Sau khi che, mức lương vẫn còn lộ trong văn bản của 25 tin dev (mục 3.2.2). MAE trên toàn dev là 3,480 triệu; bỏ 25 tin này, MAE là 3,488 triệu. Lỗ hổng của hàm che vì vậy không làm điểm lương đẹp lên.
 
 > **Nguồn số liệu:** `artifacts/eda/sal-band-final.json` (`scripts/t29_sal_band.py`, khóa `dev.by_band`);
 > 25 tin lộ lương: `artifacts/eda/mask-leak-impact-dev.json`. Hình 4.10: `scripts/t29_figs_tuan9.py`

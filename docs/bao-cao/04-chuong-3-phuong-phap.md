@@ -31,7 +31,7 @@ Chương này trình bày bộ dữ liệu VietJobs và hệ thống phân loạ
 |---|---|---|
 | Văn bản | tiêu đề, mô tả, yêu cầu | Đầu vào (3 cột) |
 | Trường phụ | địa điểm, bằng cấp, kỹ năng kỹ thuật, ngôn ngữ, kinh nghiệm, giờ làm, hợp đồng, phúc lợi | Đầu vào (8 cột), nối sau yêu cầu |
-| Không dùng | soft_skills, country, salary | Bỏ |
+| Không dùng | kỹ năng mềm (soft_skills), quốc gia (country), chuỗi lương gốc (salary) | Bỏ |
 | Nhãn | category, salary_avg, tính lại thành salary_mid (trung điểm của salary_min và salary_max) | Đáp án |
 
 Cách ghép 11 cột đầu vào được trình bày ở mục 3.2.2.
@@ -72,15 +72,15 @@ Thứ tự này là bắt buộc. Che lương chạy sau mở rộng viết tắ
 
 Ba trường chính giữ nguyên chữ hoa, vì các bộ tách token phân biệt hoa thường; các trường dạng danh sách (bằng cấp, kỹ năng kỹ thuật, phúc lợi) được đưa về chữ thường khi trải phẳng.
 
-Chỉ PhoBERT được tách từ, vì PhoBERT học trên văn bản đã tách từ, còn bốn bộ mã hóa kia học trên văn bản chưa tách (mục 2.1). Tiêu đề đứng đầu chuỗi và phúc lợi đứng cuối, để phần nhận dạng nghề luôn nằm ở đoạn đầu. Bước 7 được mô tả ở mục 3.4.1.
+Tiêu đề đứng đầu chuỗi và phúc lợi đứng cuối, để phần nhận dạng nghề luôn nằm ở đoạn đầu. Bước 7 được mô tả ở mục 3.4.1.
 
 Bước 4 là cơ chế chống rò rỉ dữ liệu. Rò rỉ dữ liệu là khi mô hình nhìn thấy thông tin mà lúc dự đoán thật nó không có. Với bài toán lương, đường rò rỉ là chính con số lương được nhắc lại trong văn bản tin đăng. Rò rỉ không làm chương trình báo lỗi, nên chỉ phát hiện được bằng kiểm tra riêng. Điểm số đo khi có rò rỉ không phản ánh khả năng thật của mô hình.
 
-Mỗi cột văn bản vì vậy có thêm một bản đã che (masked), trong đó mọi con số lương được thay bằng ký hiệu `<SALARY>`. Hàm `features.resolve_column` là nơi duy nhất quyết định bài toán nào đọc bản nào. Cả hai bài toán đọc cùng chuỗi đã che, và tám trường phụ cũng được che trước khi nối vào chuỗi đầu vào. Cột phúc lợi thường nhắc lại con số lương.
+Mỗi cột văn bản vì vậy có thêm một bản đã che (masked), trong đó mọi con số lương được thay bằng ký hiệu `<SALARY>`. Hàm `features.resolve_column` là nơi duy nhất quyết định bài toán nào đọc bản nào. Cả hai bài toán đọc cùng chuỗi đã che, và tám trường phụ cũng được che trước khi nối vào chuỗi đầu vào, vì cột phúc lợi thường nhắc lại con số lương.
 
 Ràng buộc này được giữ bằng hai bộ kiểm thử tự động, `tests/test_no_leak.py` và `tests/test_dl_text.py`. Sau khi che, kiểm tra lại 11 cột bằng biểu thức chính quy cho 0 tin còn con số kèm đồng hoặc USD.
 
-Phép kiểm tra này chưa phủ hết các cách viết lương, và đây là một hạn chế của đề tài. Hàm che nhận ra con số đi kèm đơn vị đồng, triệu hoặc USD. Hàm bỏ sót hai dạng: số tách hàng nghìn không ghi đơn vị (ví dụ 8.000.000) và số viết tắt bằng m hoặc k (ví dụ 12m). Khi đối chiếu văn bản đã che với nhãn lương của chính tin đó, 188 trên 30.279 tin (0,62 %) vẫn còn thấy mức lương của mình: 127 tin ở train, 25 ở dev, 36 ở test.
+Phép kiểm tra này chưa phủ hết các cách viết lương, và đây là một hạn chế của đề tài. Hàm che nhận ra con số đi kèm đơn vị đồng, triệu hoặc USD. Hàm bỏ sót hai dạng: số tách hàng nghìn không ghi đơn vị (ví dụ 8.000.000) và số viết tắt bằng m hoặc k (ví dụ 12m). Khi đối chiếu văn bản đã che với nhãn lương của chính tin đó, mức lương vẫn còn lộ trong văn bản của 188 trên 30.279 tin (0,62 %): 127 tin ở train, 25 ở dev, 36 ở test.
 
 ### 3.2.3. Phân chia tập dữ liệu
 
@@ -94,7 +94,7 @@ Phép chia chạy hai tầng: train và test theo tỷ lệ 8:2, rồi phần tr
 | dev | 2.422 | 8,00 % | 16 |
 | test | 6.056 | 20,00 % | 16 |
 
-Tập dev dùng để chọn mô hình và siêu tham số. Tập test không dùng để chọn mô hình và không bao giờ bị biến đổi; các cấu hình trên bảng kết quả được chấm trên test nhiều nhất một lần, từ checkpoint đã lưu.
+Tập dev dùng để chọn mô hình và siêu tham số. Tập test không bị biến đổi và chỉ dùng để báo kết quả (mục 4.1).
 
 Mức lương không lệch giữa các tập: trung vị bằng 13,5 triệu ở cả ba tập.
 
@@ -168,13 +168,13 @@ Mỗi bộ mã hóa chỉ nhận một chuỗi có độ dài tối đa. Chuỗi
 
 **Bảng 3.5: Độ dài chuỗi đầu vào theo bộ mã hóa (train, 21.801 tin)**
 
-| Bộ mã hóa | Độ dài tối đa (token) | Trung vị | p95 | Lớn nhất | Tin dài hơn độ dài tối đa | Token còn giữ nếu cắt bỏ | Số đoạn trung bình mỗi tin |
+| Bộ mã hóa | Độ dài tối đa (token) | Trung vị | Phân vị 95 % | Lớn nhất | Tin dài hơn độ dài tối đa | Token còn giữ nếu cắt bỏ | Số đoạn trung bình mỗi tin |
 |---|---|---|---|---|---|---|---|
 | PhoBERT | 256 | 290 | 492 | 2.062 | 67,4 % | 78,4 % | 1,72 |
 | CafeBERT | 512 | 390 | 659 | 2.011 | 18,7 % | 94,8 % | 1,19 |
 | XLM-R | 512 | 390 | 659 | 2.011 | 18,7 % | 94,8 % | 1,19 |
 | ViSoBERT | 512 | 378 | 653 | 2.413 | 17,3 % | 94,9 % | 1,18 |
-| BamiBERT | 1024 | 370 | 641 | 2.238 | 0,24 % | 99,9 % | 1,00 |
+| BamiBERT | 1.024 | 370 | 641 | 2.238 | 0,24 % | 99,9 % | 1,00 |
 
 Nếu cắt bỏ, PhoBERT mất phần đuôi của 67,4 % số tin và chỉ giữ 78,4 % số token; CafeBERT mất phần đuôi của 18,7 % số tin. Phần đuôi gồm các trường phụ như kinh nghiệm, ngôn ngữ và phúc lợi (mục 3.2.2). Cắt bỏ cũng không công bằng giữa các bộ mã hóa, vì bộ có giới hạn ngắn mất nhiều văn bản hơn. Đề tài vì vậy chia tin dài thành nhiều đoạn thay cho cắt bỏ (mục 2.1.4), cho cả năm bộ mã hóa; số đoạn trung bình mỗi tin ở cột cuối của Bảng 3.5.
 
@@ -215,13 +215,13 @@ Hệ thống nhận một tin tuyển dụng thô và trả về hai kết quả
 
 1. Tiền xử lý. Tin đi qua các bước ở Bảng 3.2 và thành một chuỗi 11 cột đã che lương.
 
-2. Bộ mã hóa đóng băng. CafeBERT tách chuỗi thành token và chia thành các đoạn 512 token. Mỗi đoạn cho một vectơ 1024 chiều cho mỗi token, lấy trung bình bốn lớp ẩn cuối. Token của mọi đoạn được nối liền thành một dãy. Bộ mã hóa không được huấn luyện; các vectơ được tính một lần và lưu lại.
+2. Bộ mã hóa đóng băng. CafeBERT tách chuỗi thành token và chia thành các đoạn 512 token. Mỗi đoạn cho một vectơ 1.024 chiều cho mỗi token, lấy trung bình bốn lớp ẩn cuối. Token của mọi đoạn được nối liền thành một dãy. Bộ mã hóa không được huấn luyện; các vectơ được tính một lần và lưu lại.
 
-3. Thân RNN dùng chung. Dãy vectơ qua lớp SpatialDropout 0,2, rồi đi song song qua hai nhánh BiGRU và BiLSTM, mỗi nhánh có kích thước ẩn 256 mỗi chiều. Sau mỗi nhánh là một lớp tích chập một chiều, rồi gộp trung bình và gộp cực đại, bỏ qua phần đệm. Lớp tích chập có cửa sổ 3, 64 kênh và hàm kích hoạt GELU. Bốn vectơ gộp được ghép thành một vectơ 256 chiều.
+3. Thân RNN dùng chung. Dãy vectơ đi song song qua hai nhánh BiGRU và BiLSTM. Sau mỗi nhánh là một lớp tích chập một chiều, rồi gộp trung bình và gộp cực đại, bỏ qua phần đệm. Các vectơ gộp được ghép thành một vectơ.
 
-4. Hai đầu ra. Mỗi đầu có lớp chuẩn hóa LayerNorm, một lớp kết nối đầy đủ 256 nơ-ron với GELU và dropout 0,3, rồi lớp ra: 16 giá trị cho ngành, một giá trị cho log1p của lương. Lương dự đoán được quy đổi ngược về triệu đồng.
+4. Hai đầu ra. Mỗi đầu có lớp chuẩn hóa, một lớp kết nối đầy đủ, rồi lớp ra: 16 giá trị cho ngành, một giá trị cho log1p của lương. Lương dự đoán được quy đổi ngược về triệu đồng.
 
-Mô hình học bằng hàm mất mát (2.1), với trọng số lớp và trọng số theo khoảng lương như mô tả ở mục 2.3. Sai số lương chỉ tính trên tin có công bố lương. Các siêu tham số huấn luyện được liệt kê ở mục 4.2.
+Mô hình học bằng hàm mất mát (2.1), với trọng số lớp và trọng số theo khoảng lương như mô tả ở mục 2.3. Hình 4.2 vẽ mô hình này; kích thước từng lớp và các siêu tham số huấn luyện được nêu ở mục 4.2.
 
 ### 3.4.2. Phần kế thừa
 
@@ -229,7 +229,7 @@ Mô hình học bằng hàm mất mát (2.1), với trọng số lớp và trọ
 
 Bộ mã hóa tiền huấn luyện. Năm bộ mã hóa PhoBERT, CafeBERT, ViSoBERT, XLM-R và BamiBERT (mục 2.1) được dùng nguyên trọng số đã công bố, không huấn luyện lại.
 
-Đầu mạng BiGRU‖BiLSTM→CNN của Tran, Vo và Luu [14]. Bài báo dùng đầu mạng này để dự đoán chức danh từ mô tả công việc tiếng Việt. Đề tài giữ cách ghép hai nhánh BiGRU và BiLSTM song song, lớp tích chập sau mỗi nhánh, và hai phép gộp trung bình và cực đại (mục 2.2.2).
+Đầu mạng hai nhánh BiGRU và BiLSTM, mỗi nhánh có một lớp tích chập, của Tran, Vo và Luu [14]. Bài báo dùng đầu mạng này để dự đoán chức danh từ mô tả công việc tiếng Việt. Đề tài giữ cách ghép hai nhánh BiGRU và BiLSTM song song, lớp tích chập sau mỗi nhánh, và hai phép gộp trung bình và cực đại (mục 2.2.2).
 
 ### 3.4.3. Phần cải tiến
 
@@ -247,9 +247,9 @@ Trên phần kế thừa, đề tài thêm bốn thay đổi, mỗi thay đổi 
 
 | Thành phần | Kế thừa | Cải tiến của đề tài |
 |---|---|---|
-| Bộ mã hóa | Năm bộ mã hóa tiền huấn luyện, đóng băng | Trung bình bốn lớp ẩn cuối |
+| Bộ mã hóa | Năm bộ mã hóa tiền huấn luyện, đóng băng; vectơ token là trung bình bốn lớp ẩn cuối | — |
 | Đầu vào | Văn bản tin tuyển dụng | Ghép 11 cột, che số lương |
 | Tin dài | — | Chia đoạn thay vì cắt bỏ |
-| Đầu mạng | BiGRU‖BiLSTM→CNN, gộp trung bình và cực đại [14] | Thân dùng chung cho hai đầu ra |
+| Đầu mạng | BiGRU và BiLSTM song song, mỗi nhánh có lớp tích chập; gộp trung bình và cực đại [14] | Thân dùng chung cho hai đầu ra |
 | Bài toán | Phân loại | Phân loại ngành và ước lượng lương trong một mô hình |
 | Hàm mất mát | — | CE có trọng số lớp và làm mịn nhãn; SmoothL1 có trọng số khoảng lương; α = 5 (công thức 2.1) |

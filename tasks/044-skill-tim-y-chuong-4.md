@@ -78,3 +78,12 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   of "độ lệch"; band numbers replaced by the 4,24 ratio + Bảng 4.2; second baseline = dò tuyến tính; weight decay
   glossed; 2.4.2 now defines bias/variance as measured in 4.8.1 and separates seed stability; 2.4.3 points to
   3.2.1 and 4.6. Re-export: no old text left, every new sentence present, 38 Ch.2 paragraphs match the repo.
+- 2026-12-11 — /kiem-tra-van chương 3: 12 findings, all applied (author approved) to repo and Doc. 3.2.2: dropped the
+  fourth "only PhoBERT is segmented" sentence, phúc lợi reason joined to the masking sentence, "vẫn còn thấy mức
+  lương của mình" → "mức lương vẫn còn lộ trong văn bản" (also 4.8.3); 3.2.3 test sentence points to 4.1; Bảng 2.1
+  now uses 28,9 lần (mục 3.3.1) instead of the train-only 30,6; Bảng 3.5 "p95" → "Phân vị 95 %"; 3.4.1 blocks 3–4
+  without layer sizes (pointer to Hình 4.2 and mục 4.2), dropped "Sai số lương chỉ tính trên tin có công bố lương";
+  "BiGRU‖BiLSTM→CNN" written out in 3.4.2, Bảng 3.7 and the Doc's Ch.1 (repo Ch.1 has no such sentence);
+  Bảng 3.7 "trung bình bốn lớp ẩn cuối" moved to the Kế thừa column (no run measures it as a gain); "1024" →
+  "1.024" everywhere in the Doc (repo: prose and tables only, run ids untouched); Bảng 3.1 unused columns glossed.
+  Check: no old text left in the Doc, all new text present, 49 Ch.3 paragraphs match the repo.
