@@ -32,3 +32,9 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   Sync check: Doc export vs repo, 4.8 through 4.10 — 60/60 blocks equal (headings, paragraphs, captions, tables);
   4.7.4 and Chương 5 references present once each. Not checked: images (not in the Doc yet), DANH MỤC HÌNH/BẢNG
   (author refreshes).
+- 2026-12-11 — Images for Hình 4.3–4.12 inserted into the Doc (author approved the temporary Drive link): 10 PNGs
+  uploaded to the private Drive folder `bao-cao-hinh-chuong-4-tam` (id 1973_C1CRfqRyad5OBiQh6tNNhVz6jN6X), shared
+  "anyone with link" only for the insert, permissions removed right after (re-checked: none public). Width 430 pt,
+  confusion matrices 400 pt. Header rows pinned on Bảng 4.12–4.14. `/kiem-tra-trinh-bay` re-run: no figure without
+  an image in Ch.4; Bảng 4.14 still spans two pages (header repeats). Open: text inside the bv figures prints at
+  about 5–6 pt (drawn 10 in wide, placed at about 6 in) — needs a re-export at about 6.5 in wide.
