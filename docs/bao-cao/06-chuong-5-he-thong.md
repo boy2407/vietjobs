@@ -12,6 +12,7 @@
 > - Đặc điểm dữ liệu: mục 3.2, 3.3 (`artifacts/eda/ch1-v3.json`, `ch3-v3.json`). Cặp ngành nhầm nhiều nhất: Bảng 4.13.
 > - Gần trùng: mục 4.8.2, 4.10; `tasks/T21-trung-gan-test-train.md` (`near_dup_{dev,test}-splits-sal17-11c.json`; các tệp này không có trên máy này).
 > - Tin thiếu trường phụ: nhật ký `tasks/T30-mtl-rnn-h256.md` (2026-12-02).
+> - Điểm trên train của mô hình chốt: `metrics_train.json` (21.801 tin). Trần do nhãn: `artifacts/eda/t24-ceiling.json`. Độ lệch chuẩn giữa 5 lần chạy Dense: `artifacts/eda/variance-v3.json`.
 > - Các số còn lại trỏ về bảng của Chương 4.
 
 Chương này tóm tắt những gì đề tài đã làm được, đối chiếu với năm mục tiêu đặt ra ở
@@ -46,6 +47,12 @@ Dense ở cả năm bộ mã hóa: tăng 0,011–0,040 macro-F1 và giảm MAE 0
 (Bảng 4.7). Thứ hai, chia tin dài thành đoạn thay vì cắt bỏ giúp CafeBERT tăng 0,0064
 macro-F1, và cả 5 lần chạy đều tăng (Bảng 4.6).
 
+Phần phân tích lỗi cho thấy hai bài toán bị giới hạn theo hai cách khác nhau (mục
+4.8.1). Bài toán ngành bị giới hạn chủ yếu bởi độ lệch: ngay trên train, mô hình chốt
+còn thiếu 0,1157 macro-F1 so với trần do nhãn 0,8133, gấp đôi khoảng train–dev 0,0550.
+Bài toán lương bị giới hạn chủ yếu bởi phương sai: MAE là 1,051 triệu trên train và
+3,480 triệu trên dev.
+
 ### 5.1.2. Đối chiếu với mục tiêu
 
 Bảng 5.1 đối chiếu năm mục tiêu cụ thể ở mục 1.6 với kết quả.
@@ -65,8 +72,9 @@ của mô hình hơn là xác nhận nó (mục 5.2).
 
 ## 5.2. Hạn chế
 
-Các hạn chế dưới đây đi từ những đặc điểm của dữ liệu đã phân tích ở mục 3.2 và 3.3.
-Mỗi hạn chế nêu đặc điểm đó và ảnh hưởng đã đo được lên mô hình.
+Phần lớn các hạn chế dưới đây đi từ những đặc điểm của dữ liệu đã phân tích ở mục 3.2
+và 3.3; hai hạn chế về số lần chạy và về quá khớp thuộc về mô hình. Mỗi hạn chế nêu
+nguyên nhân và ảnh hưởng đã đo được lên mô hình.
 
 **Nhóm nghề khác gần như không học được.** Lớp lớn nhất gấp 28,9 lần lớp nhỏ nhất (mục
 3.3.1), nhưng cỡ lớp không quyết định lớp nào học kém. Trên dev, hai lớp nhỏ nhất sau nhóm
@@ -109,6 +117,21 @@ gần trùng (mục 3.2.1). 280 tin dev (11,6 %) và 710 tin test (11,7 %) vẫn
 train, với độ tương đồng Jaccard từ 0,9. Trên 280 tin dev này, macro-F1 chỉ 0,4747, so với
 0,6551 trên phần còn lại (mục 4.8.2).
 
+**Mô hình chốt chỉ chạy một lần.** Các đầu RNN, kể cả mô hình chốt, mỗi cấu hình chỉ
+chạy một lần. Chỉ đầu Dense được chạy 5 lần; độ lệch chuẩn macro-F1 giữa các lần chạy
+là 0,0023–0,0068 (mục 4.8.1). Vì vậy chưa biết điểm của mô hình chốt dao động bao nhiêu
+khi chạy lại.
+
+**Đầu lương quá khớp.** MAE trên dev gấp 3,3 lần trên train (mục 5.1.1). R² trên log1p
+là 0,970 trên train nhưng chỉ 0,667 trên dev. Đầu lương học thuộc nhiều chi
+tiết của tin train mà không dùng được cho tin mới.
+
+**Bài toán ngành có trần do nhãn.** Trong train, các tin cùng nội dung ba cột chính
+không phải lúc nào cũng cùng nhãn. Luôn đoán nhãn đa số của mỗi nội dung chỉ đạt
+macro-F1 0,8133 (mục 4.6). Đây là mức trần do nhãn không nhất quán gây ra.
+Trần thật có thể còn thấp hơn, vì mốc coi mọi tin không trùng nội dung là đoán đúng được
+(mục 4.8.1). Ngay trên train, mô hình chốt còn cách mốc này 0,1157 (mục 5.1.1).
+
 ## 5.3. Hướng phát triển
 
 Mỗi hướng dưới đây nhắm vào một hạn chế ở mục 5.2.
@@ -125,6 +148,12 @@ Mỗi hướng dưới đây nhắm vào một hạn chế ở mục 5.2.
 5. **Mở rộng hàm che lương** cho số không ghi đơn vị và số viết tắt bằng m hoặc k.
 6. **Chia dữ liệu theo nhóm tin gần trùng** thay vì chỉ theo tin trùng khớp, để không còn
    cặp tin gần trùng nằm ở hai tập.
+7. **Chạy lại mô hình chốt và các đầu RNN nhiều lần**, như đã làm với đầu Dense, để đo
+   độ dao động của điểm.
+8. **Thêm điều chuẩn cho đầu lương** để thu hẹp khoảng train–dev của MAE (1,051 so với
+   3,480 triệu).
+9. **Tinh chỉnh bộ mã hóa** thay vì giữ đóng băng, nhắm vào phần độ lệch của bài toán
+   ngành.
 
 ---
 

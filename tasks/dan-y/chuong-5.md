@@ -34,7 +34,7 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
 - [5.1.1-8] Mô hình chốt hơn dò tuyến tính 0,0482 macro-F1 và giảm MAE 0,72 triệu, nên đầu mạng phi tuyến đọc thêm được thông tin mô hình tuyến tính không lấy được — nguồn: Bảng 4.11
 - [5.1.1-9] Thiết kế thứ nhất được ủng hộ: đầu RNN hơn đầu Dense ở cả năm bộ mã hóa, +0,011–0,040 macro-F1, giảm MAE 0,49–0,81 triệu (Bảng 4.7) — nguồn: sal17 rows trong docs/04-results.md
 - [5.1.1-10] Thiết kế thứ hai: chia tin dài thành đoạn thay vì cắt giúp CafeBERT tăng 0,0064 macro-F1, cả 5 lần chạy đều tăng (Bảng 4.6) — nguồn: sal17 rows trong docs/04-results.md
-> Gợi ý (tim-y): Chẩn đoán lỗi cho thấy bài toán ngành bị giới hạn chủ yếu bởi độ lệch (thiếu 0,1157 so với trần 0,8133 ngay trên train, gấp đôi khoảng train–dev 0,0550), còn bài toán lương bị giới hạn chủ yếu bởi phương sai (MAE train 1,051, dev 3,480 triệu) (mục 4.8.1) — nguồn: MC/metrics_train.json, artifacts/eda/t24-ceiling.json
+- Chẩn đoán lỗi cho thấy bài toán ngành bị giới hạn chủ yếu bởi độ lệch (thiếu 0,1157 so với trần 0,8133 ngay trên train, gấp đôi khoảng train–dev 0,0550), còn bài toán lương bị giới hạn chủ yếu bởi phương sai (MAE train 1,051, dev 3,480 triệu) (mục 4.8.1) — nguồn: MC/metrics_train.json, artifacts/eda/t24-ceiling.json
 ### 5.1.2. Đối chiếu với mục tiêu
 > Hướng:
 - [5.1.2-1] [Bảng 5.1] Đối chiếu năm mục tiêu ở mục 1.6 với mức đạt, kết quả chính và mục: (1) vectơ ngữ cảnh — năm bộ mã hóa đóng băng (3.4); (2) so sánh năm bộ mã hóa — CafeBERT cao nhất với cả Dense và RNN (4.4, 4.5); (3) thử Dense, RNN, đa nhiệm, chọn trên dev — đa nhiệm CafeBERT thân RNN (4.5.2); (4) đối chiếu mốc không mô hình và đầu Dense — hơn cả hai, hơn Dense CafeBERT 0,0129 macro-F1 (4.5.1, 4.7.3); (5) đánh giá trên test và VietJobs-37K — 0,6262 và 0,6291 (4.7.2, 4.9). Cả năm "Đạt".
@@ -58,9 +58,9 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
 - [5.2-14] Ảnh hưởng nhỏ: bỏ 25 tin như vậy khỏi dev, MAE 3,480 → 3,488 triệu (4.8.3) — nguồn: artifacts/eda/mask-leak-impact-dev.json
 - [5.2-15] Tin gần trùng giữa các tập: làm sạch chỉ bỏ tin trùng khớp (3.2.1); 280 tin dev (11,6 %) và 710 tin test (11,7 %) gần trùng một tin train (Jaccard ≥ 0,9) — nguồn: tasks/T21-trung-gan-test-train.md
 - [5.2-16] Trên 280 tin dev này macro-F1 chỉ 0,4747, so với 0,6551 trên phần còn lại (4.8.2) — nguồn: tasks/T21-trung-gan-test-train.md
-> Gợi ý (tim-y): Mô hình chốt và các đầu RNN chỉ chạy một lần, nên độ dao động của chúng chưa đo được; chỉ đầu Dense có 5 lần chạy, độ lệch chuẩn macro-F1 0,0023–0,0068 (mục 4.8.1, 4.10) — nguồn: sal17 rows trong docs/04-results.md
-> Gợi ý (tim-y): Đầu lương quá khớp: MAE train 1,051 triệu, dev 3,480 triệu (gấp 3,3 lần), R² log1p train 0,970 so với dev 0,667 (mục 4.8.1) — nguồn: MC/metrics_train.json
-> Gợi ý (tim-y): Trần do nhãn không nhất quán trên train là macro-F1 0,8133; mô hình chốt trên train còn thiếu 0,1157 so với trần (mục 4.6, 4.8.1) — nguồn: artifacts/eda/t24-ceiling.json, MC/metrics_train.json
+- Mô hình chốt và các đầu RNN chỉ chạy một lần, nên độ dao động của chúng chưa đo được; chỉ đầu Dense có 5 lần chạy, độ lệch chuẩn macro-F1 0,0023–0,0068 (mục 4.8.1, 4.10) — nguồn: sal17 rows trong docs/04-results.md
+- Đầu lương quá khớp: MAE train 1,051 triệu, dev 3,480 triệu (gấp 3,3 lần), R² log1p train 0,970 so với dev 0,667 (mục 4.8.1) — nguồn: MC/metrics_train.json
+- Trần do nhãn không nhất quán trên train là macro-F1 0,8133; mô hình chốt trên train còn thiếu 0,1157 so với trần (mục 4.6, 4.8.1) — nguồn: artifacts/eda/t24-ceiling.json, MC/metrics_train.json
 
 ## 5.3. Hướng phát triển
 > Hướng:
@@ -71,6 +71,6 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
 - [5.3-5] Làm mô hình chịu được tin thiếu trường phụ (huấn luyện thêm trên bản chỉ giữ ba cột), duyệt bảng quy đổi 60 → 16 nhóm và chấm lại VietJobs-37K.
 - [5.3-6] Mở rộng hàm che lương cho số không đơn vị và số viết tắt m/k.
 - [5.3-7] Chia dữ liệu theo nhóm tin gần trùng thay vì chỉ theo tin trùng khớp.
-> Gợi ý (tim-y): Chạy lại mô hình chốt và các đầu RNN nhiều lần để đo độ dao động, như đã làm với đầu Dense — nguồn: sal17 rows trong docs/04-results.md (RNN chỉ có một run mỗi cấu hình)
-> Gợi ý (tim-y): Thêm điều chuẩn cho đầu lương để thu hẹp khoảng train–dev (1,051 → 3,480 triệu) — nguồn: MC/metrics_train.json
-> Gợi ý (tim-y): Tinh chỉnh bộ mã hóa thay vì giữ đóng băng, nhắm vào phần độ lệch của bài toán ngành (thiếu 0,1157 so với trần ngay trên train) — nguồn: MC/metrics_train.json, artifacts/eda/t24-ceiling.json; bộ mã hóa đóng băng: src/vietjobs/dl/encode.py
+- Chạy lại mô hình chốt và các đầu RNN nhiều lần để đo độ dao động, như đã làm với đầu Dense — nguồn: sal17 rows trong docs/04-results.md (RNN chỉ có một run mỗi cấu hình)
+- Thêm điều chuẩn cho đầu lương để thu hẹp khoảng train–dev (1,051 → 3,480 triệu) — nguồn: MC/metrics_train.json
+- Tinh chỉnh bộ mã hóa thay vì giữ đóng băng, nhắm vào phần độ lệch của bài toán ngành (thiếu 0,1157 so với trần ngay trên train) — nguồn: MC/metrics_train.json, artifacts/eda/t24-ceiling.json; bộ mã hóa đóng băng: src/vietjobs/dl/encode.py

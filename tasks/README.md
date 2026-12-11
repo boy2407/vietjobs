@@ -42,3 +42,4 @@ own rows, status and log; status is authoritative **in the sheet**.
 | 046 | Skill `kiem-tra-trinh-bay` (lề, font, mục lục, ngắt trang bảng, hình mờ, thuật ngữ) ([sheet](046-skill-kiem-tra-trinh-bay.md)) | done (chạy 2026-12-11, chờ tác giả quyết các điểm sửa) | Claude (main session) | 2026-12-11 |
 | 047 | Chấm mô hình chốt trên train cho mục 4.8.3 ([sheet](047-cham-train-bias-variance.md)) | doing (đã có số train; còn viết lại 4.8.3) | Claude (main session) | 2026-12-11 |
 | 048 | Bỏ phần PHỤ LỤC khỏi Doc và repo ([sheet](048-bo-phu-luc.md)) | done | Claude (main session) | 2026-12-11 |
+| 049 | Dàn ý và viết lại Chương 5 theo gợi ý tim-y, đồng bộ Doc ([sheet](049-viet-lai-chuong-5.md)) | done | Claude (main session) | 2026-12-11 |
