@@ -49,3 +49,11 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   share, removed). Re-export: 4.2 with Bảng 4.1 on one page, Bảng 4.13 on one page, Hình 4.8 on the page after
   Bảng 4.12. Bảng 4.4 and 4.14 still span two pages with the header repeated; side effect: Bảng 4.2 now spans
   pages 47–48 with its header repeated.
+- 2026-12-11 — /kiem-tra-van chương 4 on the Doc: 14 findings. Author decisions applied to repo and Doc:
+  Bảng 4.8 keeps only the five multi-task RNN models used for the choice (hidden-100 multi-task columns
+  dropped, no size in headers; 4.2.2 says the small size is for single-task RNN); SCE/GCE rows and sentence
+  dropped from 4.6, Bảng 4.9 renamed "Nhãn mềm so với cách gốc"; 4.7 renamed "Kết quả của mô hình chốt"
+  (heading, MỤC LỤC, §1.10 in the Doc). Repo 4.1–4.7 first synced to the author's Doc wording (nơ-ron,
+  kích thước ẩn). Sync check: 113 Doc paragraphs of Ch.4, all match the repo except equation subscripts.
+  Open: Doc Ch.2 still says four label-noise methods (nhãn mềm, GCE, SCE, điều chỉnh logit) with results
+  in 4.6; repo Ch.2 still defines GCE/SCE (2.11, 2.12) while the Doc does not.

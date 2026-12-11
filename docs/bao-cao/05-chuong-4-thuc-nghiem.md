@@ -291,8 +291,8 @@ Hàm mất mát của bài toán ngành là cross-entropy có trọng số lớp
 Đầu Dense đơn nhiệm gồm bốn lớp, theo thứ tự (Hình 4.1a):
 
 1. LayerNorm trên vectơ đầu vào;
-2. lớp kết nối đầy đủ 256 nút, hàm kích hoạt GELU, dropout 0,3;
-3. lớp kết nối đầy đủ 128 nút, GELU, dropout 0,3;
+2. lớp kết nối đầy đủ 256 nơ-ron, hàm kích hoạt GELU, dropout 0,3;
+3. lớp kết nối đầy đủ 128 nơ-ron, GELU, dropout 0,3;
 4. lớp ra: 16 giá trị cho ngành, hoặc một giá trị là log1p của lương.
 
 Bộ mã hóa không được huấn luyện, nên chỉ các lớp này được cập nhật. Với CafeBERT, đầu phân loại có 299.408 tham số và đầu lương có 297.473 tham số. Mỗi cấu hình chạy 5 lần, huấn luyện trên CPU.
@@ -309,13 +309,13 @@ Bộ mã hóa không được huấn luyện, nên chỉ các lớp này đượ
 2. hai nhánh song song, BiGRU và BiLSTM, mỗi nhánh đọc dãy theo cả hai chiều; phần đệm bị bỏ qua, nên chiều ngược bắt đầu từ token thật cuối cùng;
 3. sau mỗi nhánh, một lớp tích chập một chiều cửa sổ 3 với GELU;
 4. gộp trung bình và gộp cực đại trên các token thật của mỗi nhánh, rồi ghép bốn vectơ gộp thành một vectơ;
-5. LayerNorm, một lớp kết nối đầy đủ có số nút bằng số nút ẩn, GELU, dropout 0,3, rồi lớp ra.
+5. LayerNorm, một lớp kết nối đầy đủ có số nơ-ron bằng kích thước ẩn, GELU, dropout 0,3, rồi lớp ra.
 
-Đề tài dùng hai cỡ đầu RNN. Cỡ nhỏ có 100 nút ẩn mỗi chiều và 50 kênh tích chập, nên vectơ ghép ở bước 4 có 4 × 50 = 200 chiều. Cỡ này dùng cho các mô hình RNN đơn nhiệm và bản đa nhiệm đầu tiên; với CafeBERT, đầu phân loại cỡ nhỏ có 1.658.616 tham số. Cỡ lớn có 256 nút ẩn mỗi chiều và 64 kênh, nên vectơ ghép có 256 chiều. Cỡ lớn chỉ dùng cho mô hình chốt.
+Đề tài dùng hai cỡ đầu RNN. Cỡ nhỏ có kích thước ẩn 100 mỗi chiều và 50 kênh tích chập, nên vectơ ghép ở bước 4 có 4 × 50 = 200 chiều. Cỡ này dùng cho các mô hình RNN đơn nhiệm; với CafeBERT, đầu phân loại cỡ nhỏ có 1.658.616 tham số. Cỡ lớn có kích thước ẩn 256 mỗi chiều và 64 kênh, nên vectơ ghép có 256 chiều. Cỡ lớn dùng cho năm mô hình đa nhiệm ở Bảng 4.8.
 
 ### 4.2.3. Mô hình đa nhiệm
 
-Mô hình đa nhiệm dùng một thân chung cho hai đầu ra. Với thân Dense, phần chung là LayerNorm và lớp 256 nút; mỗi đầu ra có lớp 128 nút và lớp ra riêng (Hình 4.1b). Với thân RNN, phần chung là bước 1 đến bước 4 ở mục 4.2.2; mỗi đầu ra có bước 5 riêng. Hình 4.2 vẽ mô hình chốt theo cách này.
+Mô hình đa nhiệm dùng một thân chung cho hai đầu ra. Với thân Dense, phần chung là LayerNorm và lớp 256 nơ-ron; mỗi đầu ra có lớp 128 nơ-ron và lớp ra riêng (Hình 4.1b). Với thân RNN, phần chung là bước 1 đến bước 4 ở mục 4.2.2; mỗi đầu ra có bước 5 riêng. Hình 4.2 vẽ mô hình chốt theo cách này.
 
 Với CafeBERT, mô hình đa nhiệm thân Dense có 332.433 tham số, và mô hình chốt có 4.928.401 tham số. Phần mất mát lương được nhân hệ số α = 5 (công thức 2.1). Mỗi đầu ra giữ checkpoint ở epoch tốt nhất của riêng nó trên dev. Với mô hình chốt, đầu ngành tốt nhất ở epoch 19 theo macro-F1, đầu lương ở epoch 78 theo MAE; mô hình chạy đủ 80 epoch.
 
@@ -415,34 +415,32 @@ Giai đoạn 2 thay đầu Dense bằng đầu RNN. Mọi số trong mục này 
 
 **Bảng 4.8: Đa nhiệm với thân RNN (dev)**
 
-| Bộ mã hóa | macro-F1, 100 nút | MAE, 100 nút | macro-F1, 256 nút | MAE, 256 nút |
-|---|---|---|---|---|
-| PhoBERT | 0,6399 | 3,716 | 0,6380 | 3,510 |
-| CafeBERT | 0,6320 | 3,508 | 0,6425 | 3,480 |
-| XLM-R | 0,6284 | 3,683 | 0,6381 | 3,598 |
-| ViSoBERT | 0,6167 | 3,737 | 0,6117 | 3,667 |
-| BamiBERT | 0,6298 | 3,700 | 0,6420 | 3,510 |
+| Bộ mã hóa | macro-F1 | MAE (triệu đồng) |
+|---|---|---|
+| PhoBERT | 0,6380 | 3,510 |
+| CafeBERT | 0,6425 | 3,480 |
+| XLM-R | 0,6381 | 3,598 |
+| ViSoBERT | 0,6117 | 3,667 |
+| BamiBERT | 0,6420 | 3,510 |
 
-Đề tài chọn mô hình đa nhiệm CafeBERT với thân RNN 256 nút làm mô hình chốt. Mô hình này cao nhất trên dev ở cả hai bài toán: macro-F1 0,6425, MAE 3,480 triệu. Các mô hình RNN đơn nhiệm tốt nhất hòa với nó (macro-F1 0,6406 của CafeBERT; MAE 3,540 triệu của PhoBERT), nên một mô hình đa nhiệm được chọn vì đơn giản hơn hai mô hình riêng. BamiBERT với 256 nút (0,6420; 3,510) là phương án tương đương.
+Đề tài chọn mô hình đa nhiệm CafeBERT với thân RNN làm mô hình chốt. Trong năm mô hình đa nhiệm ở Bảng 4.8, mô hình này có điểm cao nhất trên dev ở cả hai bài toán: macro-F1 0,6425, MAE 3,480 triệu. Các mô hình RNN đơn nhiệm tốt nhất đạt điểm gần bằng (macro-F1 0,6406 của CafeBERT; MAE 3,540 triệu của PhoBERT), nhưng phải dùng hai mô hình mới làm được hai bài toán. Vì chênh lệch dưới 0,008 macro-F1 được coi là ngang nhau (mục 4.1), đề tài chọn một mô hình đa nhiệm cho gọn. BamiBERT có điểm sát nhất với mô hình chốt (0,6420; 3,510 triệu), nên được ghi là phương án thay thế.
 
 ## 4.6. Thử nghiệm xử lý nhãn nhiễu
 
 Thử nghiệm dùng CafeBERT, đầu Dense, cắt đoạn, mỗi cách chạy 5 lần trên CPU. Trước khi chạy, đề tài đặt ngưỡng: một cách chỉ được giữ nếu tăng ít nhất 0,01 macro-F1 trung bình so với cách gốc.
 
-**Bảng 4.9: Các cách xử lý nhãn nhiễu (CafeBERT, đầu Dense, dev)**
+**Bảng 4.9: Nhãn mềm so với cách gốc (CafeBERT, đầu Dense, dev)**
 
 | Cách | macro-F1 | accuracy |
 |---|---|---|
 | Gốc | 0,6296 ± 0,0023 | 0,6634 |
 | Nhãn mềm | 0,6300 ± 0,0029 | 0,6663 |
-| SCE | 0,6233 ± 0,0044 | 0,6703 |
-| GCE | 0,6226 ± 0,0059 | 0,6709 |
 
-SCE và GCE tăng accuracy nhưng giảm macro-F1. Nhãn mềm chỉ tăng 0,0004. Không cách nào qua ngưỡng, nên các cách này không được chạy lại trên mô hình chốt.
+Nhãn mềm chỉ tăng 0,0004 macro-F1, không qua ngưỡng, nên không được chạy lại trên mô hình chốt.
 
 Để biết mức trần do nhãn gây ra, đề tài đo trên train: với mỗi nội dung ba cột chính, luôn đoán nhãn chiếm đa số của nội dung đó. Cách đoán này cho macro-F1 0,8133.
 
-## 4.7. Kết quả end to end của mô hình chốt
+## 4.7. Kết quả của mô hình chốt
 
 **Bảng 4.10: Kết quả của mô hình chốt trên dev và test**
 
