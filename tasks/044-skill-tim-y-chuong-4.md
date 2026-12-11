@@ -38,3 +38,8 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   confusion matrices 400 pt. Header rows pinned on Bảng 4.12–4.14. `/kiem-tra-trinh-bay` re-run: no figure without
   an image in Ch.4; Bảng 4.14 still spans two pages (header repeats). Open: text inside the bv figures prints at
   about 5–6 pt (drawn 10 in wide, placed at about 6 in) — needs a re-export at about 6.5 in wide.
+- 2026-12-11 — Figures redrawn at 6.5 in wide (`t29_figs_483.py`, `t29_figs_tuan9.py`; confusion-matrix text 7–8 pt,
+  legends of Hình 4.4 and 4.6 moved off the data labels, Hình 4.7 labels "Đầu Dense/RNN"). Same Drive files updated,
+  shared only during the replace, unshared after (re-checked: none public). Images in the Doc replaced: width 430 pt,
+  confusion matrices 451 pt. PDF re-checked: figure text prints at about 9 pt (matrix numbers about 7 pt); Bảng
+  4.13 and 4.14 span two pages with the header row repeated.
