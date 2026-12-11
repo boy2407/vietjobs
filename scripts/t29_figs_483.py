@@ -247,18 +247,10 @@ def conflict_pairs() -> set:
     return {ab for s in labs[labs.map(len) > 1] for ab in combinations(sorted(s), 2)}
 
 
-def fig4_6(labels: list) -> None:
-    p = pd.read_parquet(ART / FINAL / "predictions_dev.parquet", columns=["y_true_cat", "y_pred_cat"])
-    assert not p.isna().any().any() and set(p.y_true_cat) <= set(labels) and set(p.y_pred_cat) <= set(labels)
-    ref = load(ART / "eda/loi-xung-dot-dev.json")
-    pairs = conflict_pairs()
-    wrong = p[p.y_true_cat != p.y_pred_cat]
-    in_conf = wrong.apply(lambda r: tuple(sorted((r.y_true_cat, r.y_pred_cat))) in pairs, axis=1)
-    # cổng: phải khớp số đã ghi ở mục 4.8.1
-    assert len(wrong) == ref["dev_errors"] and int(in_conf.sum()) == ref["errors_in_any_conflict_pair"]
-
-    # 4 — ma trận nhầm lẫn chuẩn hóa theo hàng (lớp thật), lớp xếp theo nhãn
-    cm = pd.crosstab(p.y_true_cat, p.y_pred_cat).reindex(index=labels, columns=labels, fill_value=0)
+def cm_fig(y_true, y_pred, labels: list, pairs: set, ylabel: str, name: str) -> None:
+    """Ma trận nhầm lẫn chuẩn hóa theo hàng; viền nâu đánh dấu cặp ngành có tin xung đột nhãn trong train."""
+    cm = pd.crosstab(pd.Series(list(y_true), name="t"), pd.Series(list(y_pred), name="p")).reindex(
+        index=labels, columns=labels, fill_value=0)
     pct = cm.div(cm.sum(axis=1), axis=0) * 100
     fig, ax = plt.subplots(figsize=(12, 10))
     im = ax.imshow(pct.values, cmap="Greens", vmin=0, vmax=100)
@@ -276,13 +268,27 @@ def fig4_6(labels: list) -> None:
     ax.set_yticks(range(len(labels)))
     ax.set_yticklabels(names, fontsize=9)
     ax.set_xlabel("Ngành dự đoán", fontsize=11, color=MUTED)
-    ax.set_ylabel("Ngành thật (số tin trên dev)", fontsize=11, color=MUTED)
+    ax.set_ylabel(ylabel, fontsize=11, color=MUTED)
     cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02)
     cb.set_label("% tin của ngành thật", fontsize=10, color=MUTED)
     fig.tight_layout(rect=(0, 0.04, 1, 1))
     fig.text(0.02, 0.01, "Viền nâu: cặp ngành có nhóm tin xung đột nhãn trong train. Ô dưới 0,5 % để trống.",
              fontsize=10, color=ACCENT)
-    save(fig, "bv-14-ma-tran-nham-lan")
+    save(fig, name)
+
+
+def fig4_6(labels: list) -> None:
+    p = pd.read_parquet(ART / FINAL / "predictions_dev.parquet", columns=["y_true_cat", "y_pred_cat"])
+    assert not p.isna().any().any() and set(p.y_true_cat) <= set(labels) and set(p.y_pred_cat) <= set(labels)
+    ref = load(ART / "eda/loi-xung-dot-dev.json")
+    pairs = conflict_pairs()
+    wrong = p[p.y_true_cat != p.y_pred_cat]
+    in_conf = wrong.apply(lambda r: tuple(sorted((r.y_true_cat, r.y_pred_cat))) in pairs, axis=1)
+    # cổng: phải khớp số đã ghi ở mục 4.8.1
+    assert len(wrong) == ref["dev_errors"] and int(in_conf.sum()) == ref["errors_in_any_conflict_pair"]
+
+    # 4 — ma trận nhầm lẫn chuẩn hóa theo hàng (lớp thật), lớp xếp theo nhãn
+    cm_fig(p.y_true_cat, p.y_pred_cat, labels, pairs, "Ngành thật (số tin trên dev)", "bv-14-ma-tran-nham-lan")
 
     # 6a — 10 cặp ngành nhiều lỗi nhất (cộng hai chiều)
     pair = wrong.apply(lambda r: tuple(sorted((r.y_true_cat, r.y_pred_cat))), axis=1)
