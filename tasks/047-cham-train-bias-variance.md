@@ -9,7 +9,7 @@
 - [x] Kiểm kê số đã có cho 7 khía cạnh; thiếu đúng điểm train (log chỉ có mất mát train)
 - [x] `scripts/score_train_mtl.py`: đường dữ liệu như `train_mtl.py`, cổng dev so `metrics.json`
 - [x] Tệp đợt thuê `vast/dot-33-t29-cham-train.md` (CHƯA THUÊ)
-- [ ] Tác giả thuê máy; chạy script; kéo `metrics_train.json` về
+- [x] Tác giả thuê máy (Đợt 33); chạy script; kéo `metrics_train.json` về
 - [ ] Viết lại mục 4.8.3 theo khung 7 khía cạnh, kèm bảng tham chiếu / train / dev / test
 - [ ] `/kiem-tra-van`, `/kiem-tra-chinh-xac`, tác giả duyệt, ghi Doc và repo
 
@@ -21,3 +21,7 @@
 
 - 2026-12-11 — Viết script và tệp Đợt 33. Script mới chỉ kiểm cú pháp: `.venv-dl` trên Mac không nạp được torch
   (thiếu `libtorch_cpu.dylib`), và Mac không có cache vectơ train. Script dừng nếu dev tính lại lệch quá 1e-4.
+- 2026-12-11 — Đợt 33 (RTX 5080, Japan): script mở rộng sang 5 run Dense CafeBERT đa nhiệm. 6/6 run qua cổng dev.
+  Mô hình chốt: train macro-F1 0.6976, MAE 1.051 (dev 0.6425 / 3.480). Dense 5 lần chạy: train macro-F1
+  0.6579 ± 0.0138, khoảng train–dev 0.0321 ± 0.0120; MAE train 2.677 ± 0.528, khoảng dev–train 1.386 ± 0.517.
+  MAE train của Dense dao động mạnh vì epoch tốt nhất của đầu lương khác nhau (14–48). Máy chưa destroy.

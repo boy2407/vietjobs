@@ -4,7 +4,7 @@
 **Script:** `scripts/score_train_mtl.py` (chấm lại `dev` làm cổng, rồi chấm `train`; không đọc `test`).
 **Run:** `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (`best.pt` epoch 19, `best_sal.pt` epoch 78) và 5 run
 `dl-mtl-cafebert-dense-sal17chunk-s42`…`s46` (thân Dense, train trên `cpu`, chấm trên `cpu`).
-**Trạng thái:** ĐANG CHẠY (2026-12-11).
+**Trạng thái:** XONG, kết quả đã ở Mac, chờ tác giả destroy (2026-12-11).
 
 **Vì sao cần GPU:** script phải nhúng lại `train` (21.801 tin) và `dev` (2.422 tin) bằng CafeBERT, giữ vectơ
 của 4 tầng cuối, cắt đoạn 512 token. Trên Mac không còn cache này, và Mac chỉ có CPU Intel.
@@ -61,13 +61,20 @@ scp -P PORT root@IP:/workspace/vietjobs/logs/t29-train.txt logs/
 | 1 | Tác giả thuê máy; kiểm `nvidia-smi`, `df -h / /workspace`, `free -g` | xong |
 | 2 | venv, ghi phiên bản thư viện vào đây | xong (torch của image, cài thêm phần còn lại) |
 | 3 | Tải lên | xong, 248 MB trong 17 s |
-| 4 | `score_train_mtl.py` trong tmux `t29`: cổng dev khớp `metrics.json` (lệch ≤ 1e-4), rồi chấm train | đang chạy; mô hình chốt qua cổng dev (0,6425 / 3,480); nhúng 47,6 tin/s |
-| 5 | Kéo `metrics_train.json` và log về Mac | chưa |
+| 4 | `score_train_mtl.py` trong tmux `t29`: cổng dev khớp `metrics.json` (lệch ≤ 1e-4), rồi chấm train | xong, EXIT=0; 6/6 run qua cổng dev; nhúng 47,6–59,3 tin/s; đĩa dùng 23 GB |
+| 5 | Kéo `metrics_train.json` và log về Mac | xong: 6 tệp `metrics_train.json`, `logs/t29-train.txt` |
 | 6 | Kiểm theo `vast/README.md`, tác giả destroy | chưa |
 
 ## Kết quả
 
-| Tập | n | macro-F1 | MAE (triệu) |
-|---|---|---|---|
-| dev (cổng) | 2.422 | — | — |
-| train | 21.801 | — | — |
+Nguồn: `artifacts/<run_id>/metrics_train.json`. Cổng dev: điểm tính lại trùng `metrics.json` ở cả 6 run.
+train 21.801 tin (cả 21.801 tin có lương), dev 2.422 tin.
+
+| Run | Thiết bị | macro-F1 train | macro-F1 dev | MAE train | MAE dev |
+|---|---|---|---|---|---|
+| `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` | cuda | 0.6976 | 0.6425 | 1.051 | 3.480 |
+| `dl-mtl-cafebert-dense-sal17chunk-s42` | cpu | 0.6677 | 0.6233 | 3.210 | 4.088 |
+| `dl-mtl-cafebert-dense-sal17chunk-s43` | cpu | 0.6756 | 0.6312 | 2.138 | 4.053 |
+| `dl-mtl-cafebert-dense-sal17chunk-s44` | cpu | 0.6520 | 0.6256 | 2.229 | 4.054 |
+| `dl-mtl-cafebert-dense-sal17chunk-s45` | cpu | 0.6538 | 0.6256 | 2.561 | 4.057 |
+| `dl-mtl-cafebert-dense-sal17chunk-s46` | cpu | 0.6406 | 0.6235 | 3.247 | 4.063 |
