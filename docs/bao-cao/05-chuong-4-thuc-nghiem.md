@@ -482,6 +482,20 @@ Luôn đoán lớp lớn nhất cho accuracy 0,1941 nhưng macro-F1 chỉ 0,0203
 
 ### 4.7.4. Ba tin minh họa
 
+Mục này lấy ba tin của dev để xem mô hình chốt làm việc trên từng tin. Ba tin ứng với ba tình huống: đoán đúng cả ngành và lương, đoán sai ngành, và đoán sai lương nhiều.
+
+Tin thứ nhất là “Nhân Viên Điều Hành Tour” ở Hà Nội, yêu cầu 1 năm kinh nghiệm. Công việc là đặt vé máy bay, khách sạn, xe và hướng dẫn viên cho tour. Mô hình đoán đúng nhóm du lịch – nhà hàng với xác suất 0,82; nhóm đứng thứ hai là kinh doanh – bán hàng với 0,12. Lương thật là 11,0 triệu đồng, lương đoán là 11,1 triệu đồng.
+
+Tin thứ hai là “Nhân Viên Tư Vấn Du Lịch” ở TP. Hồ Chí Minh. Nhãn thật là du lịch – nhà hàng, nhưng công việc chủ yếu là tư vấn sản phẩm, chốt đơn hàng tại sự kiện du lịch và chăm sóc khách hàng. Mô hình đoán kinh doanh – bán hàng với xác suất 0,41, còn du lịch – nhà hàng chỉ 0,28. Đây là cặp ngành bị nhầm nhiều nhất trên dev (Bảng 4.12, mục 4.8.1). Lương vẫn đoán sát: thật 17,0 triệu đồng, đoán 17,1 triệu đồng.
+
+Tin thứ ba là “Lập Trình Viên Từ N3 (Visa Nhanh)”. Tin yêu cầu tiếng Nhật N3, ghi rõ tuyển thẳng sang Nhật làm việc, và tính các khoản phụ cấp bằng yên. Mô hình đoán đúng nhóm công nghệ thông tin với xác suất 0,87. Lương thật là 80,0 triệu đồng, nhưng lương đoán chỉ 23,5 triệu đồng. Trường quốc gia và địa điểm của tin ghi Việt Nam, Hà Nội, nên dấu hiệu làm việc ở Nhật chỉ nằm trong phần chữ của tin.
+
+Tin thứ hai và tin thứ ba ứng với hai kiểu lỗi được phân tích ở mục 4.8.
+
+> **Nguồn số liệu:** `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/predictions_dev.parquet`
+> (`y_true_cat`, `y_pred_cat`, `proba_cat`, `y_true_sal`, `y_pred_sal`) và
+> `data/processed/splits-sal17-11c/dev.csv`, dòng 42, 114, 990 (đếm từ 0).
+
 ## 4.8. Phân tích lỗi
 
 ### 4.8.1. Lỗi phân loại
