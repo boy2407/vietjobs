@@ -534,11 +534,7 @@ Bài toán lương bị giới hạn chủ yếu bởi phương sai (Hình 4.4).
 
 Đầu RNN quá khớp theo epoch rõ hơn đầu Dense (Hình 4.7). Trên 80 lần chạy có đầu phân loại, mức giảm có trung vị 0,0157 với đầu RNN và 0,0093 với đầu Dense. Hai nhóm khác nhau cả về cấu hình lẫn số lần chạy, nên hình này không cho biết số tham số có phải nguyên nhân hay không.
 
-![Hình 4.8](../figures/bv/bv-13a-on-dinh-macro-f1.png)
-
-**Hình 4.8: Macro-F1 trên dev của 13 cấu hình đầu Dense, mỗi cấu hình 5 lần chạy; vạch đứng là trung bình, thanh ngang là ± độ lệch chuẩn**
-
-Kết quả lặp lại được khi chạy lại trên cùng tập train (Hình 4.8). Độ lệch chuẩn macro-F1 trên dev của 13 cấu hình nằm trong khoảng 0,0023 đến 0,0068, đều nhỏ hơn ngưỡng hòa 0,008 (mục 4.1). Đây là độ ổn định khi khởi tạo khác nhau, không phải phương sai khi đổi tập train. Mô hình chốt chỉ chạy một lần.
+Kết quả lặp lại được khi chạy lại trên cùng tập train. Độ lệch chuẩn macro-F1 trên dev của 13 cấu hình nằm trong khoảng 0,0023 đến 0,0068, đều nhỏ hơn ngưỡng hòa 0,008 (mục 4.1). Đây là độ ổn định khi khởi tạo khác nhau, không phải phương sai khi đổi tập train. Mô hình chốt chỉ chạy một lần.
 
 Từ dev sang test, macro-F1 giảm 0,016 và MAE tăng 0,37 triệu đồng (mục 4.7.2). Khoảng nhỏ này cho thấy việc chọn mô hình trên dev không đẩy điểm dev lên rõ rệt, nhưng không chứng minh phương sai thấp.
 
@@ -548,7 +544,7 @@ Như vậy, bài toán ngành bị giới hạn chủ yếu bởi độ lệch, 
 > (`scripts/score_train_mtl.py`, 2026-12-11); dev, test: `metrics.json`, `metrics_test.json` cùng thư mục; độ lệch,
 > phương sai: `artifacts/eda/bias-variance-v3.json`; mốc 0,8133: `artifacts/eda/t24-ceiling.json`; đường học:
 > `history.jsonl`, epoch 19 / 78 / 80; mức giảm và độ lệch chuẩn: `artifacts/eda/variance-v3.json` (khóa
-> `best_vs_last`, `seed_spread`). Hình 4.3–4.8: `scripts/t29_figs_483.py`.
+> `best_vs_last`, `seed_spread`). Hình 4.3–4.7: `scripts/t29_figs_483.py`.
 
 ### 4.8.2. Lỗi phân loại
 
@@ -589,11 +585,11 @@ Cỡ lớp không quyết định ngành nào bị đoán kém. Hai ngành nhỏ
 
 Năm cặp này chiếm 256 lỗi, tức 32,8 %. Nhóm tin xung đột là các tin giống hệt nhau trên chuỗi 11 cột mà mô hình đọc nhưng mang nhãn khác nhau. Train có 507 nhóm như vậy, gồm 1.034 tin, tức 4,7 % số tin train.
 
-![Hình 4.9](../figures/bv/bv-16b-ty-le-loi-xung-dot.png)
+![Hình 4.8](../figures/bv/bv-16b-ty-le-loi-xung-dot.png)
 
-**Hình 4.9: Số lỗi phân loại trên dev thuộc và không thuộc các cặp ngành có tin xung đột nhãn trong train**
+**Hình 4.8: Số lỗi phân loại trên dev thuộc và không thuộc các cặp ngành có tin xung đột nhãn trong train**
 
-62 trong 120 cặp ngành có ít nhất một nhóm tin xung đột, và 733 trên 781 lỗi (93,9 %) nằm ở các cặp này (Hình 4.9). Vì hơn một nửa số cặp ngành được tính, con số này cho thấy lỗi đi cùng nhãn không nhất quán, chưa chứng minh nhãn là nguyên nhân của từng lỗi.
+62 trong 120 cặp ngành có ít nhất một nhóm tin xung đột, và 733 trên 781 lỗi (93,9 %) nằm ở các cặp này (Hình 4.8). Vì hơn một nửa số cặp ngành được tính, con số này cho thấy lỗi đi cùng nhãn không nhất quán, chưa chứng minh nhãn là nguyên nhân của từng lỗi.
 
 48 lỗi còn lại rải trên 30 cặp ngành, nhiều nhất 6 lỗi một cặp. Đọc tiêu đề của 48 tin này thấy ba kiểu lỗi; ba kiểu này chưa được đếm. Kiểu thứ nhất là nhãn đi theo ngành của doanh nghiệp, còn mô hình đoán theo công việc: tin "Data Engineer" mang nhãn tài chính – kế toán và được đoán là công nghệ thông tin. Kiểu thứ hai là tin kiểm thử phần mềm bị đoán sang sản xuất – cơ khí. Kiểu thứ ba là tin bán hàng thuộc một ngành cụ thể bị đoán sang ngành khác.
 
@@ -605,7 +601,7 @@ Nhóm nghề khác có 14 tin dev, và mô hình chốt đoán đúng 3 tin. Cá
 > `artifacts/eda/loi-xung-dot-dev.json` (781, năm cặp, 256, 733, 62 cặp); `artifacts/eda/xung-dot-11c.json` (507 nhóm,
 > 1.034 tin); 48 lỗi còn lại: `predictions_dev.parquet` và cột `job_title` của `dev.csv`; nhóm nghề khác:
 > `docs/figures/t29-tuan9/2-nhom-khac-dev.csv` (`scripts/t26_tuan9_v3.py` chạy trên mô hình chốt);
-> tin gần trùng: `artifacts/eda/near_dup_dev_score-splits-sal17-11c.json`. Hình 4.9: `scripts/t29_figs_483.py`.
+> tin gần trùng: `artifacts/eda/near_dup_dev_score-splits-sal17-11c.json`. Hình 4.8: `scripts/t29_figs_483.py`.
 
 ### 4.8.3. Lỗi ước lượng lương theo khoảng lương
 
