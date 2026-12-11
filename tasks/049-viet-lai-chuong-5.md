@@ -20,4 +20,5 @@ Chương 5 trên Doc và trong repo khớp nội dung.
 - 2026-12-11 — Dàn ý, viết lại, kiểm số mới với `metrics_train.json`, `t24-ceiling.json`, `variance-v3.json`.
   Ghi lên Doc bằng một batchUpdate có `requiredRevisionId`. Đồng bộ: đã so Chương 5 (34 đoạn) giữa repo và Doc
   xuất lại sau khi ghi, khớp hết (hai đề mục chỉ khác dấu tab). Mục lục không đổi.
-  Còn để tác giả quyết: R² train 0,970 mới chỉ có ở Chương 5, chưa có ở 4.8.1.
+  R² train 0,970 mới chỉ có ở Chương 5.
+- 2026-12-11 — Tác giả chọn bỏ câu R² ở hạn chế "Đầu lương quá khớp"; đã bỏ ở repo và Doc, đối chiếu lại khớp.

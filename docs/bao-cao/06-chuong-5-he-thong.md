@@ -122,9 +122,8 @@ chạy một lần. Chỉ đầu Dense được chạy 5 lần; độ lệch chu
 là 0,0023–0,0068 (mục 4.8.1). Vì vậy chưa biết điểm của mô hình chốt dao động bao nhiêu
 khi chạy lại.
 
-**Đầu lương quá khớp.** MAE trên dev gấp 3,3 lần trên train (mục 5.1.1). R² trên log1p
-là 0,970 trên train nhưng chỉ 0,667 trên dev. Đầu lương học thuộc nhiều chi
-tiết của tin train mà không dùng được cho tin mới.
+**Đầu lương quá khớp.** MAE trên dev gấp 3,3 lần trên train (mục 5.1.1). Đầu lương học
+thuộc nhiều chi tiết của tin train mà không dùng được cho tin mới.
 
 **Bài toán ngành có trần do nhãn.** Trong train, các tin cùng nội dung ba cột chính
 không phải lúc nào cũng cùng nhãn. Luôn đoán nhãn đa số của mỗi nội dung chỉ đạt
