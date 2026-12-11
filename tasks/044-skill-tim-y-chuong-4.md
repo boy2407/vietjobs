@@ -87,3 +87,10 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   Bảng 3.7 "trung bình bốn lớp ẩn cuối" moved to the Kế thừa column (no run measures it as a gain); "1024" →
   "1.024" everywhere in the Doc (repo: prose and tables only, run ids untouched); Bảng 3.1 unused columns glossed.
   Check: no old text left in the Doc, all new text present, 49 Ch.3 paragraphs match the repo.
+- 2026-12-11 — /kiem-tra-van chương 1: 12 findings, all applied on the Doc (author approved): display names instead
+  of column labels in 1.2; pointers to 3.3.2–3.3.4 for data numbers; "hệ số lệch"; field names as in Bảng 3.1;
+  "Bi-GRU‖Bi-LSTM→CNN" written out; 1.5 confusion now the chosen model (105 errors between du lịch and kinh doanh,
+  mục 4.8.2) instead of 74/36/42 from an older RNN; accuracy sentence matches Bảng 4.11; 67,4 % (Bảng 3.5);
+  second baseline = dò tuyến tính in 1.6 and 1.8; typo "Giai đo2ạn"; only nhãn mềm in 1.8; "5 lần chạy";
+  third contribution states 3,2 % and the 0,8133 ceiling. Repo Ch.1 (old 9-section layout) rebuilt from the Doc:
+  10 sections, 34 paragraphs match. Note: AGENTS.md Rule 11 still points objectives to "§1.2" (now §1.6).
