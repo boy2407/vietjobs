@@ -61,3 +61,11 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   replaced by "Đề tài còn thử nhãn mềm cho nhãn không chắc chắn; cách này không được dùng, kết quả ở mục 4.6."
   Re-export: no GCE/SCE/"điều chỉnh logit" left in the Doc. The repo Ch.2 file has no such sentence (it is
   behind the Doc in this paragraph and still defines GCE/SCE as 2.11, 2.12): Ch.2 repo↔Doc sync is still open.
+- 2026-12-11 — Ch.2 repo synced to the Doc (author's version). The repo file had an older five-section layout
+  (2.1 bài toán, 2.2 công trình liên quan, 2.5 GCE/SCE...); it now holds the Doc text: 2.1–2.4 with 14
+  subsections, Bảng 2.1, formula (2.1). Check: all 41 body paragraphs of Doc Ch.2 match the repo.
+  Dropped with the old layout: four `Nguồn số liệu` blocks (they described sections that no longer exist).
+  `08-tai-lieu-tham-khao.md` links to the removed §2.2 repointed to Ch.1 §1.4 (where related work now is).
+  Open: Doc MỤC LỤC shows "2.3.1. Phân loại ngành: Cross-Entropy…" and "2.3.2. Dự đoán lương: SmoothL1…"
+  with a colon, the body headings have none; AGENTS.md Rule 7 still says papers go in "Table 2.1 in
+  03-chuong-2".
