@@ -486,11 +486,11 @@ Mục này lấy ba tin của dev để xem mô hình chốt làm việc trên t
 
 Tin thứ nhất là “Nhân Viên Điều Hành Tour” ở Hà Nội, yêu cầu 1 năm kinh nghiệm. Công việc là đặt vé máy bay, khách sạn, xe và hướng dẫn viên cho tour. Mô hình đoán đúng nhóm du lịch – nhà hàng với xác suất 0,82; nhóm đứng thứ hai là kinh doanh – bán hàng với 0,12. Lương thật là 11,0 triệu đồng, lương đoán là 11,1 triệu đồng.
 
-Tin thứ hai là “Nhân Viên Tư Vấn Du Lịch” ở TP. Hồ Chí Minh. Nhãn thật là du lịch – nhà hàng, nhưng công việc chủ yếu là tư vấn sản phẩm, chốt đơn hàng tại sự kiện du lịch và chăm sóc khách hàng. Mô hình đoán kinh doanh – bán hàng với xác suất 0,41, còn du lịch – nhà hàng chỉ 0,28. Đây là cặp ngành bị nhầm nhiều nhất trên dev (Bảng 4.12, mục 4.8.1). Lương vẫn đoán sát: thật 17,0 triệu đồng, đoán 17,1 triệu đồng.
+Tin thứ hai là “Nhân Viên Tư Vấn Du Lịch” ở TP. Hồ Chí Minh. Nhãn thật là du lịch – nhà hàng, nhưng công việc chủ yếu là tư vấn sản phẩm, chốt đơn hàng tại sự kiện du lịch và chăm sóc khách hàng. Mô hình đoán kinh doanh – bán hàng với xác suất 0,41, còn du lịch – nhà hàng chỉ 0,28. Đây là cặp ngành bị nhầm nhiều nhất trên dev (Bảng 4.13, mục 4.8.2). Lương vẫn đoán sát: thật 17,0 triệu đồng, đoán 17,1 triệu đồng.
 
 Tin thứ ba là “Lập Trình Viên Từ N3 (Visa Nhanh)”. Tin yêu cầu tiếng Nhật N3, ghi rõ tuyển thẳng sang Nhật làm việc, và tính các khoản phụ cấp bằng yên. Mô hình đoán đúng nhóm công nghệ thông tin với xác suất 0,87. Lương thật là 80,0 triệu đồng, nhưng lương đoán chỉ 23,5 triệu đồng. Trường quốc gia và địa điểm của tin ghi Việt Nam, Hà Nội, nên dấu hiệu làm việc ở Nhật chỉ nằm trong phần chữ của tin.
 
-Tin thứ hai thuộc kiểu lỗi nhầm cặp ngành được phân tích ở mục 4.8.1.
+Tin thứ hai thuộc kiểu lỗi nhầm cặp ngành được phân tích ở mục 4.8.2.
 
 > **Nguồn số liệu:** `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/predictions_dev.parquet`
 > (`y_true_cat`, `y_pred_cat`, `proba_cat`, `y_true_sal`, `y_pred_sal`) và
@@ -498,11 +498,86 @@ Tin thứ hai thuộc kiểu lỗi nhầm cặp ngành được phân tích ở 
 
 ## 4.8. Phân tích lỗi
 
-### 4.8.1. Lỗi phân loại
+Mục này trả lời ba câu hỏi theo thứ tự: phần sai còn lại của mô hình chốt thuộc độ lệch hay phương sai (mục 4.8.1), bài toán ngành sai ở đâu (mục 4.8.2), và bài toán lương sai ở khoảng lương nào (mục 4.8.3).
 
-Trên dev, mô hình chốt đoán sai 781 trên 2.422 tin. Lỗi dồn vào một số cặp ngành gần nhau (Bảng 4.12).
+### 4.8.1. Độ lệch và phương sai
 
-**Bảng 4.12: Năm cặp ngành bị nhầm nhiều nhất (dev) và số nhóm tin xung đột nhãn của cặp đó trong train**
+Mục 2.4.2 chia phần sai của mô hình thành độ lệch và phương sai. Ở đây hai đại lượng được đo bằng khoảng cách: độ lệch là khoảng từ mốc tham chiếu tới điểm trên train, phương sai là khoảng từ điểm trên train tới điểm trên dev. Để có điểm trên train, đề tài chấm lại mô hình chốt trên 21.801 tin train, tại đúng hai checkpoint đã chọn theo dev.
+
+![Hình 4.3](../figures/bv/bv-12a-macro-f1-train-dev-test.png)
+
+**Hình 4.3: Macro-F1 của mô hình chốt trên train, dev, test so với mốc tham chiếu (train) và hai mốc cơ sở (dev)**
+
+Bài toán ngành bị giới hạn chủ yếu bởi độ lệch (Hình 4.3). Mốc tham chiếu 0,8133 là trần do nhãn đo ở mục 4.6. Ngay trên train, mô hình chốt còn thiếu 0,1157 so với mốc, gấp đôi khoảng train–dev 0,0550.
+
+Mốc này là trần do nhãn không nhất quán, không phải mức sai tối thiểu thật của bài toán. Mốc được tính trên train và coi mọi tin không trùng nội dung là đoán đúng được. Trần thật vì vậy có thể thấp hơn 0,8133, và khoảng 0,1157 có thể lớn hơn phần độ lệch thật.
+
+![Hình 4.4](../figures/bv/bv-12b-mae-train-dev-test.png)
+
+**Hình 4.4: MAE của mô hình chốt trên train, dev, test so với hai mốc cơ sở (dev)**
+
+Bài toán lương bị giới hạn chủ yếu bởi phương sai (Hình 4.4). MAE trên dev là 3,480 triệu đồng, gấp 3,3 lần trên train (1,051 triệu đồng). Bài toán lương không có mốc tham chiếu như bài toán ngành, nên độ lệch của lương không tính được.
+
+![Hình 4.5](../figures/bv/bv-11b-macro-f1-theo-epoch.png)
+
+**Hình 4.5: Macro-F1 trên dev của mô hình chốt theo epoch; điểm train chấm tại checkpoint chọn**
+
+![Hình 4.6](../figures/bv/bv-11c-mae-theo-epoch.png)
+
+**Hình 4.6: MAE trên dev của mô hình chốt theo epoch; điểm train chấm tại checkpoint chọn**
+
+Đầu ngành bắt đầu quá khớp sau epoch 19 (Hình 4.5). Từ đó tới epoch 80, macro-F1 trên dev giảm từ 0,6425 xuống 0,6161, trong khi mất mát phân loại trên train vẫn giảm từ 1,277 xuống 0,891. Đầu lương vẫn cải thiện trên dev tới epoch 78 (Hình 4.6). Vì hai đầu tốt nhất ở hai thời điểm khác nhau, đề tài giữ checkpoint riêng cho từng đầu (mục 4.2.3). Khoảng train–dev của lương vì vậy không do học quá lâu.
+
+![Hình 4.7](../figures/bv/bv-15-giam-sau-epoch-tot-nhat.png)
+
+**Hình 4.7: Mức giảm macro-F1 trên dev từ epoch tốt nhất tới epoch cuối, 65 lần chạy đầu Dense và 15 lần chạy đầu RNN**
+
+Đầu RNN quá khớp theo epoch rõ hơn đầu Dense (Hình 4.7). Trên 80 lần chạy có đầu phân loại, mức giảm có trung vị 0,0157 với đầu RNN và 0,0093 với đầu Dense. Hai nhóm khác nhau cả về cấu hình lẫn số lần chạy, nên hình này không cho biết số tham số có phải nguyên nhân hay không.
+
+![Hình 4.8](../figures/bv/bv-13a-on-dinh-macro-f1.png)
+
+**Hình 4.8: Macro-F1 trên dev của 13 cấu hình đầu Dense, mỗi cấu hình 5 lần chạy; vạch đứng là trung bình, thanh ngang là ± độ lệch chuẩn**
+
+Kết quả lặp lại được khi chạy lại trên cùng tập train (Hình 4.8). Độ lệch chuẩn macro-F1 trên dev của 13 cấu hình nằm trong khoảng 0,0023 đến 0,0068, đều nhỏ hơn ngưỡng hòa 0,008 (mục 4.1). Đây là độ ổn định khi khởi tạo khác nhau, không phải phương sai khi đổi tập train. Mô hình chốt chỉ chạy một lần.
+
+Từ dev sang test, macro-F1 giảm 0,016 và MAE tăng 0,37 triệu đồng (mục 4.7.2). Khoảng nhỏ này cho thấy việc chọn mô hình trên dev không đẩy điểm dev lên rõ rệt, nhưng không chứng minh phương sai thấp.
+
+Như vậy, bài toán ngành bị giới hạn chủ yếu bởi độ lệch, còn bài toán lương bị giới hạn chủ yếu bởi phương sai. Mục 4.8.2 xét vì sao ngành còn sai; mục 4.8.3 xét lương sai ở khoảng nào.
+
+> **Nguồn số liệu:** train: `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics_train.json`
+> (`scripts/score_train_mtl.py`, 2026-12-11); dev, test: `metrics.json`, `metrics_test.json` cùng thư mục; độ lệch,
+> phương sai: `artifacts/eda/bias-variance-v3.json`; mốc 0,8133: `artifacts/eda/t24-ceiling.json`; đường học:
+> `history.jsonl`, epoch 19 / 78 / 80; mức giảm và độ lệch chuẩn: `artifacts/eda/variance-v3.json` (khóa
+> `best_vs_last`, `seed_spread`). Hình 4.3–4.8: `scripts/t29_figs_483.py`.
+
+### 4.8.2. Lỗi phân loại
+
+Trên dev, mô hình chốt đoán sai 781 trên 2.422 tin. Bảng 4.12 cho F1 của từng ngành trên dev, xếp theo số tin của ngành trong dev.
+
+**Bảng 4.12: F1 của từng ngành của mô hình chốt (dev, 2.422 tin)**
+
+| Ngành | Số tin dev | F1 |
+|---|---|---|
+| Nhóm nghề khác | 14 | 0,158 |
+| Nông nghiệp – năng lượng – môi trường | 19 | 0,698 |
+| Ngôn ngữ – dịch thuật | 19 | 0,732 |
+| Y tế – dược – chăm sóc sức khỏe | 33 | 0,533 |
+| Kỹ thuật điện – điện tử – viễn thông | 67 | 0,509 |
+| Giáo dục – đào tạo – nghiên cứu | 81 | 0,717 |
+| Xây dựng – kiến trúc – bất động sản | 100 | 0,605 |
+| Logistics – vận tải – chuỗi cung ứng | 100 | 0,806 |
+| Công nghệ thông tin – kỹ thuật số | 111 | 0,685 |
+| Nhân sự – hành chính – pháp chế | 145 | 0,733 |
+| Thiết kế – nghệ thuật – giải trí | 162 | 0,538 |
+| Sản xuất – lao động phổ thông – cơ khí | 257 | 0,652 |
+| Tài chính – kế toán – ngân hàng | 261 | 0,903 |
+| Marketing – truyền thông – quảng cáo | 284 | 0,806 |
+| Du lịch – nhà hàng – khách sạn | 299 | 0,636 |
+| Kinh doanh – bán hàng – chăm sóc khách hàng | 470 | 0,570 |
+
+Cỡ lớp không quyết định ngành nào bị đoán kém. Hai ngành nhỏ nhất sau nhóm nghề khác, nông nghiệp – năng lượng – môi trường và ngôn ngữ – dịch thuật, đạt F1 0,698 và 0,732. Ngành lớn nhất, kinh doanh – bán hàng, chỉ đạt 0,570, vì bị nhầm với các ngành gần nó (Bảng 4.13). Ngành yếu nhất là nhóm nghề khác, F1 0,158; bỏ ngành này, macro-F1 tăng từ 0,6425 lên 0,6764 (Bảng 4.10).
+
+**Bảng 4.13: Năm cặp ngành có nhiều nhóm tin xung đột nhãn nhất trong train và số lỗi của cặp đó trên dev**
 
 | Cặp ngành | Lỗi trên dev (hai chiều) | Nhóm tin xung đột trong train |
 |---|---|---|
@@ -512,45 +587,48 @@ Trên dev, mô hình chốt đoán sai 781 trên 2.422 tin. Lỗi dồn vào m�
 | Kinh doanh – bán hàng ↔ marketing – truyền thông | 19 + 7 | 31 |
 | Kinh doanh – bán hàng ↔ sản xuất – lao động phổ thông | 21 + 23 | 26 |
 
-Năm cặp này chiếm 256 lỗi, tức 32,8 %. Nhóm tin xung đột là các tin giống hệt nhau trên chuỗi 11 cột mà mô hình đọc nhưng mang nhãn khác nhau. Train có 507 nhóm như vậy, gồm 1.034 tin, tức 4,7 % số tin train. 62 trong 120 cặp ngành có ít nhất một nhóm xung đột, và 733 lỗi (93,9 %) nằm ở các cặp này.
+Năm cặp này chiếm 256 lỗi, tức 32,8 %. Nhóm tin xung đột là các tin giống hệt nhau trên chuỗi 11 cột mà mô hình đọc nhưng mang nhãn khác nhau. Train có 507 nhóm như vậy, gồm 1.034 tin, tức 4,7 % số tin train.
+
+![Hình 4.9](../figures/bv/bv-16b-ty-le-loi-xung-dot.png)
+
+**Hình 4.9: Số lỗi phân loại trên dev thuộc và không thuộc các cặp ngành có tin xung đột nhãn trong train**
+
+62 trong 120 cặp ngành có ít nhất một nhóm tin xung đột, và 733 trên 781 lỗi (93,9 %) nằm ở các cặp này (Hình 4.9). Vì hơn một nửa số cặp ngành được tính, con số này cho thấy lỗi đi cùng nhãn không nhất quán, chưa chứng minh nhãn là nguyên nhân của từng lỗi.
+
+48 lỗi còn lại rải trên 30 cặp ngành, nhiều nhất 6 lỗi một cặp. Đọc tiêu đề của 48 tin này thấy ba kiểu lỗi; ba kiểu này chưa được đếm. Kiểu thứ nhất là nhãn đi theo ngành của doanh nghiệp, còn mô hình đoán theo công việc: tin "Data Engineer" mang nhãn tài chính – kế toán và được đoán là công nghệ thông tin. Kiểu thứ hai là tin kiểm thử phần mềm bị đoán sang sản xuất – cơ khí. Kiểu thứ ba là tin bán hàng thuộc một ngành cụ thể bị đoán sang ngành khác.
+
+Nhóm nghề khác có 14 tin dev, và mô hình chốt đoán đúng 3 tin. Các tin còn lại bị kéo về ngành có tên việc gần nhất: bốn tin về thủ tục hải quan, thu mua, thống kê giao nhận và điều hành xe tải bị đoán là logistics – vận tải, tin sửa chữa ô tô bị đoán là sản xuất – cơ khí.
 
 280 tin dev gần trùng một tin train (độ tương đồng Jaccard từ 0,9). Trên 280 tin này, macro-F1 chỉ 0,4747; trên 2.142 tin còn lại, macro-F1 là 0,6551.
 
-### 4.8.2. Lỗi ước lượng lương theo khoảng lương
+> **Nguồn số liệu:** `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics.json` (F1 từng ngành);
+> `artifacts/eda/loi-xung-dot-dev.json` (781, năm cặp, 256, 733, 62 cặp); `artifacts/eda/xung-dot-11c.json` (507 nhóm,
+> 1.034 tin); 48 lỗi còn lại: `predictions_dev.parquet` và cột `job_title` của `dev.csv`; nhóm nghề khác:
+> `docs/figures/t29-tuan9/2-nhom-khac-dev.csv` (`scripts/t26_tuan9_v3.py` chạy trên mô hình chốt);
+> tin gần trùng: `artifacts/eda/near_dup_dev_score-splits-sal17-11c.json`. Hình 4.9: `scripts/t29_figs_483.py`.
+
+### 4.8.3. Lỗi ước lượng lương theo khoảng lương
+
+Bảng 4.14 chia tin dev theo bảy khoảng lương, đúng các mốc của Bảng 4.2. Sai lệch là lương đoán trừ lương thật; số âm là đoán thấp.
+
+**Bảng 4.14: Sai số lương của mô hình chốt theo khoảng lương (dev, triệu đồng)**
+
+| Khoảng lương | Số tin | MAE | Sai lệch trung bình |
+|---|---|---|---|
+| Dưới 6 | 103 | 1,44 | +0,95 |
+| 6 – 10 | 361 | 2,40 | +1,99 |
+| 10 – 15 | 946 | 2,12 | +0,74 |
+| 15 – 20 | 531 | 2,90 | −0,70 |
+| 20 – 30 | 361 | 4,93 | −2,99 |
+| 30 – 50 | 94 | 11,27 | −9,57 |
+| Từ 50 | 26 | 39,69 | −39,69 |
+
+Mô hình đoán cao ở lương thấp và đoán thấp ở lương cao. Dưới 15 triệu đồng, sai lệch trung bình dương; từ 15 triệu đồng trở lên, sai lệch âm và lớn dần theo lương. Cả 26 tin từ 50 triệu đồng đều bị đoán thấp. MAE lớn nhất ở hai khoảng trên cùng, cũng là hai khoảng có ít tin nhất.
 
 Sau khi che, 25 tin dev vẫn còn thấy mức lương của mình (mục 3.2.2). MAE trên toàn dev là 3,480 triệu; bỏ 25 tin này, MAE là 3,488 triệu. Lỗ hổng của hàm che vì vậy không làm điểm lương đẹp lên.
 
-### 4.8.3. Độ lệch và phương sai
-
-Mục 2.4.2 chia phần sai của mô hình thành độ lệch và phương sai. Mục này đo hai dấu hiệu
-của phương sai trên dev: kết quả dao động bao nhiêu khi chạy lại cùng một cấu hình, và kết quả giảm bao
-nhiêu từ epoch tốt nhất tới epoch cuối.
-
-Mỗi cấu hình đầu Dense cắt đoạn được chạy 5 lần. Trên 13 cấu hình phân loại và đa
-nhiệm, độ lệch chuẩn của macro-F1 giữa 5 lần chạy nằm trong khoảng 0,0023 đến 0,0068. Trên 5
-cấu hình ước lượng lương, độ lệch chuẩn của MAE nằm trong khoảng 0,024 đến 0,035 triệu đồng.
-Mọi độ lệch chuẩn của macro-F1 đều nhỏ hơn ngưỡng hòa 0,008 ở mục 4.1. Một chênh lệch dưới ngưỡng này có thể chỉ do chạy lại.
-
-Trong một lần chạy, macro-F1 trên dev tăng tới một epoch tốt nhất rồi giảm. Nếu lúc đó mất mát trên train vẫn giảm thì mô hình đang bắt đầu học thuộc train. Trên 80 lần chạy có đầu phân
-loại, đề tài đo mức giảm macro-F1 từ epoch tốt nhất tới epoch cuối. Mức giảm có trung vị
-0,0093 với đầu Dense (65 lần chạy) và 0,0157 với đầu RNN (15 lần chạy). Đầu RNN có nhiều tham số hơn (mục 4.2.3) và cũng giảm nhiều hơn.
-
-Mô hình chốt cho thấy rõ dấu hiệu này. Macro-F1 trên dev cao nhất ở epoch 19 (0,6425), rồi
-giảm còn 0,6161 ở epoch 80. Cùng khoảng đó, mất mát phân loại trên train giảm từ 1,277 xuống
-0,891. Đầu lương thì vẫn cải thiện tới epoch 78, với MAE trên dev 3,480 triệu. Vì hai đầu ra
-tốt nhất ở hai thời điểm khác nhau, đề tài giữ checkpoint riêng cho từng đầu (mục 4.2.3).
-Checkpoint chọn theo dev giữ lại macro-F1 0,6425 thay vì 0,6161 của epoch cuối.
-
-Như vậy độ dao động giữa các lần chạy của đầu Dense nhỏ hơn ngưỡng hòa, và phần học thuộc được chặn bằng
-checkpoint chọn theo dev. Phần sai còn lại dồn vào các cặp ngành có tin xung đột nhãn
-(mục 4.8.1).
-
-> **Nguồn số liệu:** `artifacts/eda/variance-v3.json` từ `scripts/t29_variance_v3.py` (chạy lại
-> 2026-12-10, bỏ họ `-t24base` vì trùng lần chạy `dl-cat-cafebert-dense-sal17chunk`):
-> khóa `seed_spread` (13 họ `f1_macro`, 5 họ `mae_trieu`), khóa `best_vs_last` (80 lần chạy;
-> trung vị tính riêng cho tên có `dense` và `rnn`). Mô hình chốt:
-> `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/history.jsonl`, epoch 19 / 78 / 80
-> (`val_macro_f1`, `train_loss_cat`, `val_mae_trieu`).
+> **Nguồn số liệu:** `artifacts/eda/sal-band-final.json` (`scripts/t29_sal_band.py`, khóa `dev.by_band`);
+> 25 tin lộ lương: `artifacts/eda/mask-leak-impact-dev.json`.
 
 ## 4.9. Đánh giá trên tập dữ liệu ngoài (VietJobs-37K)
 
@@ -558,17 +636,19 @@ VietJobs-37K còn 6.114 tin sau khi xóa trùng. Nhãn ngành được chấm tr
 
 Trên bộ này, mô hình chốt đạt macro-F1 0,6291 nhưng MAE tăng lên 5,994 triệu, và R² trên log1p chỉ còn 0,093. Nguyên nhân đo được là VietJobs-37K chỉ có ba cột văn bản: tiêu đề, mô tả, yêu cầu. Khi bỏ tám trường phụ khỏi dev, MAE của mô hình chốt tăng từ 3,480 lên 5,046 triệu, và macro-F1 giảm từ 0,6425 xuống 0,6234.
 
+Mức đoán thấp ở lương cao trên bộ này lớn hơn trên dev. Với tin từ 30 đến 50 triệu đồng, lương đoán thấp hơn lương thật trung bình 16,28 triệu (dev: 9,57). Với 117 tin từ 50 triệu đồng, mức đoán thấp trung bình là 40,99 triệu.
+
 Bộ dữ liệu này chỉ dùng để nêu giới hạn của mô hình, không dùng để chọn mô hình.
 
 ## 4.10. Thảo luận
 
 Đầu RNN hơn đầu Dense ở cả năm bộ mã hóa: so với đầu Dense, macro-F1 tăng 1,7–6,9 % và MAE giảm 12,0–18,0 % (mục 4.5.1).
 
-Mô hình chốt còn cách trần do nhãn khoảng 0,17 macro-F1: 0,6425 so với 0,8133 (mục 4.6).
+Bài toán ngành bị giới hạn chủ yếu bởi độ lệch, còn bài toán lương bị giới hạn chủ yếu bởi phương sai (mục 4.8.1).
 
-Hai đầu ra học với tốc độ khác nhau: đầu ngành đạt đỉnh sớm rồi giảm, còn đầu lương cải thiện tới gần epoch cuối (mục 4.8.3).
+Hai đầu ra học với tốc độ khác nhau: đầu ngành đạt đỉnh sớm rồi giảm, còn đầu lương cải thiện tới gần epoch cuối (mục 4.8.1).
 
-Độ dao động giữa 5 lần chạy của đầu Dense nhỏ hơn ngưỡng hòa (mục 4.8.3). Đầu RNN và mô hình chốt chỉ chạy một lần, nên độ dao động của chúng chưa đo được.
+Độ dao động giữa 5 lần chạy của đầu Dense nhỏ hơn ngưỡng hòa (mục 4.8.1). Đầu RNN và mô hình chốt chỉ chạy một lần, nên độ dao động của chúng chưa đo được.
 
 Trên test, 710 tin (11,7 %) gần trùng một tin train (độ tương đồng Jaccard từ 0,9).
 
