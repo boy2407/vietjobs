@@ -2,8 +2,9 @@
 
 **Task:** 047 ([tasks/047-cham-train-bias-variance.md](../tasks/047-cham-train-bias-variance.md)).
 **Script:** `scripts/score_train_mtl.py` (chấm lại `dev` làm cổng, rồi chấm `train`; không đọc `test`).
-**Run:** `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (`best.pt` epoch 19, `best_sal.pt` epoch 78).
-**Trạng thái:** CHƯA THUÊ.
+**Run:** `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (`best.pt` epoch 19, `best_sal.pt` epoch 78) và 5 run
+`dl-mtl-cafebert-dense-sal17chunk-s42`…`s46` (thân Dense, train trên `cpu`, chấm trên `cpu`).
+**Trạng thái:** ĐANG CHẠY (2026-12-11).
 
 **Vì sao cần GPU:** script phải nhúng lại `train` (21.801 tin) và `dev` (2.422 tin) bằng CafeBERT, giữ vectơ
 của 4 tầng cuối, cắt đoạn 512 token. Trên Mac không còn cache này, và Mac chỉ có CPU Intel.
@@ -23,7 +24,9 @@ của 4 tầng cuối, cắt đoạn 512 token. Trên Mac không còn cache này
 **Thời gian ước tính (chưa đo):** nhúng 24.223 tin ở 30,8–45 tin/s (Đợt 3, Đợt 26) mất khoảng 9–13 phút, chưa
 tính số đoạn thêm do cắt đoạn; cộng tải lên, cài venv, tải CafeBERT: khoảng 1 giờ.
 
-**Máy thuê:** —
+**Máy thuê:** m:155123 (Japan), 1× RTX 5080 16 GB (driver 595.99.02), AMD Ryzen 7 9700X (16 luồng), RAM 60 GB,
+ổ 100 GB, $0,268/giờ. `ssh -p 50135 root@114.17.50.67`. Thư viện: Python 3.12.16, torch 2.14.1+cu132,
+transformers 4.46.3, numpy 2.5.5, pandas 3.1.2, scikit-learn 1.9.1, pyarrow 26.0.1, underthesea 9.5.0 — trùng `env` của run.
 
 ## File tải lên
 
@@ -55,10 +58,10 @@ scp -P PORT root@IP:/workspace/vietjobs/logs/t29-train.txt logs/
 
 | Bước | Việc | Trạng thái |
 |---|---|---|
-| 1 | Tác giả thuê máy; kiểm `nvidia-smi`, `df -h / /workspace`, `free -g` | chưa |
-| 2 | venv, ghi phiên bản thư viện vào đây | chưa |
-| 3 | Tải lên | chưa |
-| 4 | `score_train_mtl.py`: cổng dev khớp `metrics.json` (lệch ≤ 1e-4), rồi chấm train | chưa |
+| 1 | Tác giả thuê máy; kiểm `nvidia-smi`, `df -h / /workspace`, `free -g` | xong |
+| 2 | venv, ghi phiên bản thư viện vào đây | xong (torch của image, cài thêm phần còn lại) |
+| 3 | Tải lên | xong, 248 MB trong 17 s |
+| 4 | `score_train_mtl.py` trong tmux `t29`: cổng dev khớp `metrics.json` (lệch ≤ 1e-4), rồi chấm train | đang chạy; mô hình chốt qua cổng dev (0,6425 / 3,480); nhúng 47,6 tin/s |
 | 5 | Kéo `metrics_train.json` và log về Mac | chưa |
 | 6 | Kiểm theo `vast/README.md`, tác giả destroy | chưa |
 
