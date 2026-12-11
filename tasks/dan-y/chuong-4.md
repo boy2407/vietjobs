@@ -149,7 +149,7 @@ Quy ước trong file này: "mô hình chốt" là `dl-mtl-cafebert-rnn-sal17chu
 - [4.8.2-6] 48 lỗi còn lại rải trên 30 cặp, nhiều nhất 6 lỗi một cặp. Đọc tiêu đề thấy ba kiểu: nhãn theo ngành của công ty còn mô hình đoán theo nghề (Data Engineer mang nhãn tài chính); tin kiểm thử phần mềm bị đoán sang sản xuất; tin bán hàng nằm trong ngành khác — nguồn: MC/predictions_dev.parquet, dev.csv (cột job_title)
   > Mới đọc tiêu đề, chưa đếm theo kiểu. Muốn ghi số thì cần đọc đủ 48 tin trước.
 - [4.8.2-7] Nhóm nghề khác (14 tin dev): mô hình chốt đúng 3/14; phần lớn bị kéo sang ngành có tên việc gần nhất (thủ tục hải quan, thu mua, giao nhận, điều hành xe tải → logistics; sửa ô tô → sản xuất) — nguồn: docs/figures/t29-tuan9/2-nhom-khac-dev.csv, summary.json (Tuần 9 – V3 đo lại trên h256)
-  > Ý "14 dòng nhóm nghề khác trong dev" nằm trong danh sách bạn đã bỏ ở Chương 3. Giữ ý này ở 4.8.2 hay xóa?
+  > Tác giả giữ ý này ở 4.8.2 (2026-12-11); danh sách bỏ của Chương 3 chỉ áp cho Chương 3.
 - [4.8.2-8] 280 tin dev gần trùng tin train (Jaccard ≥ 0,9): macro-F1 0,4747 trên 280 tin này, 0,6551 trên 2.142 tin còn lại — nguồn: artifacts/eda/near_dup_dev_score-splits-sal17-11c.json
 
 ### 4.8.3. Lỗi ước lượng lương theo khoảng lương
