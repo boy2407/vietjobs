@@ -52,6 +52,15 @@ at the top of `check_layout.py` copy those values; when §4 changes, change them
    Drop every script finding the image contradicts, and add what the image shows that
    the script missed. Done when every flagged page and every figure/table page was viewed.
 
+   The Docs editor paginates differently from the PDF export (measured 2026-12-11:
+   Bảng 3.3, 3.6, 3.7 and 4.13 had the header row alone at a page bottom on screen,
+   but sat whole on one page in the export). The export is what *Tải xuống → PDF* and
+   printing give, so it is the page this skill judges. When the author sends a
+   screenshot from the editor, render the same table from the export, and report both.
+   Docs cannot keep a whole table together. The only fix for a short table that starts
+   at a page bottom is a page break before its caption, so do it last, once the text
+   above stops changing, and check it on the renderer that will be submitted.
+
 3. **Judge the terms.** Section 8 of the report lists Latin-script words (English
    terms, model names, acronyms, code) with their spellings and first use. For each:
    - one spelling everywhere (`CafeBERT`, not also `cafebert`; `macro-F1` vs `Macro-F1`

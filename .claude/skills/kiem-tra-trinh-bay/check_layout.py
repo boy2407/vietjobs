@@ -392,9 +392,16 @@ def check_pdf(doc: Doc, pdf: Pdf, hs: list[dict], caps: list[dict], out: list):
             rows = t["table"]["tableRows"]
             pages = []
             for r in rows:
-                cells = sorted((cell_text(doc, x) for x in r["tableCells"]), key=len, reverse=True)
-                needle = cells[0][:16].rsplit(" ", 1)[0] if len(cells[0]) > 16 else cells[0]
-                hit = pdf.find(needle, cur, span=2) if cells and cells[0] else None
+                # a cell can wrap, so search the first word or two of every cell and keep the
+                # earliest hit; one long cell searched alone can match a later table instead
+                hits = []
+                for x in r["tableCells"]:
+                    words = cell_text(doc, x).split()
+                    needle = " ".join(words[:2]) if len(" ".join(words[:2])) <= 14 else (words[0] if words else "")
+                    h = pdf.find(needle, cur, span=1) if needle else None
+                    if h:
+                        hits.append(h)
+                hit = min(hits) if hits else None
                 pages.append(hit[0] if hit else None)
                 if hit:
                     cur = (hit[0], hit[1] + 1)
