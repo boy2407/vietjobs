@@ -569,11 +569,11 @@ Trên dev, mô hình chốt đoán sai 781 trên 2.422 tin. Bảng 4.12 cho F1 c
 
 Cỡ lớp không quyết định ngành nào bị đoán kém. Hai ngành nhỏ nhất sau nhóm nghề khác, nông nghiệp – năng lượng – môi trường và ngôn ngữ – dịch thuật, đạt F1 0,698 và 0,732. Ngành lớn nhất, kinh doanh – bán hàng, chỉ đạt 0,570, vì bị nhầm với các ngành gần nó (Bảng 4.13). Ngành yếu nhất là nhóm nghề khác, F1 0,158; bỏ ngành này, macro-F1 tăng từ 0,6425 lên 0,6764 (Bảng 4.10).
 
-Hình 4.8 cho ma trận nhầm lẫn đầy đủ trên dev; mỗi hàng tính theo phần trăm số tin của ngành thật.
+Hình 4.8 cho ma trận nhầm lẫn đầy đủ trên dev. Mỗi ô ghi số tin; màu càng đậm khi tỷ lệ của ô trong hàng ngành thật càng lớn.
 
 ![Hình 4.8](../figures/bv/bv-14-ma-tran-nham-lan.png)
 
-**Hình 4.8: Ma trận nhầm lẫn của mô hình chốt trên dev (2.422 tin), chuẩn hóa theo hàng**
+**Hình 4.8: Ma trận nhầm lẫn của mô hình chốt trên dev (2.422 tin)**
 
 **Bảng 4.13: Năm cặp ngành có nhiều nhóm tin xung đột nhãn nhất trong train và số lỗi của cặp đó trên dev**
 
@@ -649,7 +649,7 @@ Mức đoán thấp ở lương cao trên bộ này lớn hơn trên dev. Với 
 
 ![Hình 4.12](../figures/bv/bv-18-ma-tran-nham-lan-ngoai-1k.png)
 
-**Hình 4.12: Ma trận nhầm lẫn của mô hình chốt trên mẫu 1.000 tin VietJobs-37K, chuẩn hóa theo hàng**
+**Hình 4.12: Ma trận nhầm lẫn của mô hình chốt trên mẫu 1.000 tin VietJobs-37K**
 
 Bộ dữ liệu này chỉ dùng để nêu giới hạn của mô hình, không dùng để chọn mô hình.
 
