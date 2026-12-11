@@ -24,3 +24,11 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   head, "(mục 4.2)" → "(mục 4.2.3)", 4.10 now points to 4.8.3 instead of repeating epochs and the sd range, 4.7.4's
   last sentence points only tin 2 at 4.8.1. Re-read: 0 old strings left, 9/9 new present. Same edits in
   `05-chuong-4-thuc-nghiem.md` and `T29-nhap-4.8.3.md`. Open for the author: bias not measured in 4.8.3; 4.8.2 scope.
+- 2026-12-11 — `/viet-lai 4` written to the Doc (revisionId AHj4eMSRdFNb0wguWqcm… after the write). Rebuilt 4.8–4.10
+  from `05-chuong-4-thuc-nghiem.md`: 4.8.1 is now bias/variance, 4.8.2 classification errors, 4.8.3 salary bands;
+  Bảng 4.12 (F1 per class), 4.13 (five pairs), 4.14 (salary bands) recreated with the old table style; figure
+  captions Hình 4.3–4.12 placed with an empty centred line above each for the author to paste the image
+  (`docs/figures/bv/`). MỤC LỤC 4.8.1–4.8.3 renamed, 4.7.4 and Chương 5 references updated (5 strings, each 1 match).
+  Sync check: Doc export vs repo, 4.8 through 4.10 — 60/60 blocks equal (headings, paragraphs, captions, tables);
+  4.7.4 and Chương 5 references present once each. Not checked: images (not in the Doc yet), DANH MỤC HÌNH/BẢNG
+  (author refreshes).
