@@ -190,6 +190,13 @@ def headings(doc: Doc) -> list[dict]:
 
 
 def check_headings(doc: Doc, hs: list[dict], out: list):
+    content = [el for el in doc.items if kind(el) == "table" or (kind(el) == "paragraph"
+               and (norm(doc.text(el["paragraph"])) or doc.has_image(el["paragraph"])))]
+    for a, b in zip(content, content[1:]):
+        sa = a.get("paragraph", {}).get("paragraphStyle", {}).get("namedStyleType", "")
+        sb = b.get("paragraph", {}).get("paragraphStyle", {}).get("namedStyleType", "")
+        if sa.startswith("HEADING") and sb.startswith("HEADING") and sb <= sa:
+            out.append(f"Đề mục [{a.get('startIndex', 0)}] {norm(doc.text(a['paragraph']))[:50]!r} không có nội dung")
     typed = [h for h in hs if MANUAL_NUM.match(h["text"])]
     double = [h for h in typed if h["listed"]]
     for h in double:
@@ -447,9 +454,15 @@ def check_terms(doc: Doc, hs: list[dict], out: list):
     acronyms. Grouped case-insensitively so spelling variants show side by side."""
     started, refs = False, False
     first, variants, count = {}, collections.defaultdict(collections.Counter), collections.Counter()
-    for el in doc.items:
-        if kind(el) != "paragraph":
-            continue
+    def flat(items):  # body paragraphs and the paragraphs inside table cells, in order
+        for el in items:
+            if kind(el) == "paragraph":
+                yield el
+            elif kind(el) == "table":
+                for row in el["table"]["tableRows"]:
+                    for cell in row["tableCells"]:
+                        yield from flat(cell["content"])
+    for el in flat(doc.items):
         p = el["paragraph"]
         t = norm(doc.text(p))
         st = p["paragraphStyle"].get("namedStyleType", "")
