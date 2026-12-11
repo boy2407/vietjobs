@@ -57,3 +57,7 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   kích thước ẩn). Sync check: 113 Doc paragraphs of Ch.4, all match the repo except equation subscripts.
   Open: Doc Ch.2 still says four label-noise methods (nhãn mềm, GCE, SCE, điều chỉnh logit) with results
   in 4.6; repo Ch.2 still defines GCE/SCE (2.11, 2.12) while the Doc does not.
+- 2026-12-11 — Doc Ch.2 (label smoothing paragraph): "bốn cách khác … (nhãn mềm, GCE, SCE, điều chỉnh logit)"
+  replaced by "Đề tài còn thử nhãn mềm cho nhãn không chắc chắn; cách này không được dùng, kết quả ở mục 4.6."
+  Re-export: no GCE/SCE/"điều chỉnh logit" left in the Doc. The repo Ch.2 file has no such sentence (it is
+  behind the Doc in this paragraph and still defines GCE/SCE as 2.11, 2.12): Ch.2 repo↔Doc sync is still open.
