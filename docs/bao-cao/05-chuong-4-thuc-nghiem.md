@@ -490,7 +490,7 @@ Tin thứ hai là “Nhân Viên Tư Vấn Du Lịch” ở TP. Hồ Chí Minh. 
 
 Tin thứ ba là “Lập Trình Viên Từ N3 (Visa Nhanh)”. Tin yêu cầu tiếng Nhật N3, ghi rõ tuyển thẳng sang Nhật làm việc, và tính các khoản phụ cấp bằng yên. Mô hình đoán đúng nhóm công nghệ thông tin với xác suất 0,87. Lương thật là 80,0 triệu đồng, nhưng lương đoán chỉ 23,5 triệu đồng. Trường quốc gia và địa điểm của tin ghi Việt Nam, Hà Nội, nên dấu hiệu làm việc ở Nhật chỉ nằm trong phần chữ của tin.
 
-Tin thứ hai và tin thứ ba ứng với hai kiểu lỗi được phân tích ở mục 4.8.
+Tin thứ hai thuộc kiểu lỗi nhầm cặp ngành được phân tích ở mục 4.8.1.
 
 > **Nguồn số liệu:** `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/predictions_dev.parquet`
 > (`y_true_cat`, `y_pred_cat`, `proba_cat`, `y_true_sal`, `y_pred_sal`) và
@@ -523,20 +523,17 @@ Sau khi che, 25 tin dev vẫn còn thấy mức lương của mình (mục 3.2.2
 ### 4.8.3. Độ lệch và phương sai
 
 Mục 2.4.2 chia phần sai của mô hình thành độ lệch và phương sai. Mục này đo hai dấu hiệu
-của phương sai trên dev: kết quả dao động bao nhiêu khi đổi hạt giống, và kết quả giảm bao
+của phương sai trên dev: kết quả dao động bao nhiêu khi chạy lại cùng một cấu hình, và kết quả giảm bao
 nhiêu từ epoch tốt nhất tới epoch cuối.
 
-Mỗi cấu hình đầu Dense cắt đoạn được chạy với 5 hạt giống. Trên 13 cấu hình phân loại và đa
+Mỗi cấu hình đầu Dense cắt đoạn được chạy 5 lần. Trên 13 cấu hình phân loại và đa
 nhiệm, độ lệch chuẩn của macro-F1 giữa 5 lần chạy nằm trong khoảng 0,0023 đến 0,0068. Trên 5
 cấu hình ước lượng lương, độ lệch chuẩn của MAE nằm trong khoảng 0,024 đến 0,035 triệu đồng.
-Mọi độ lệch chuẩn của macro-F1 đều nhỏ hơn ngưỡng hòa 0,008 ở mục 4.1. Một chênh lệch dưới
-ngưỡng này có thể chỉ do đổi hạt giống.
+Mọi độ lệch chuẩn của macro-F1 đều nhỏ hơn ngưỡng hòa 0,008 ở mục 4.1. Một chênh lệch dưới ngưỡng này có thể chỉ do chạy lại.
 
-Trong một lần chạy, macro-F1 trên dev tăng tới một epoch tốt nhất rồi giảm, dù mất mát trên
-train vẫn giảm. Đó là dấu hiệu mô hình bắt đầu học thuộc train. Trên 80 lần chạy có đầu phân
+Trong một lần chạy, macro-F1 trên dev tăng tới một epoch tốt nhất rồi giảm. Nếu lúc đó mất mát trên train vẫn giảm thì mô hình đang bắt đầu học thuộc train. Trên 80 lần chạy có đầu phân
 loại, đề tài đo mức giảm macro-F1 từ epoch tốt nhất tới epoch cuối. Mức giảm có trung vị
-0,0093 với đầu Dense (65 lần chạy) và 0,0157 với đầu RNN (15 lần chạy). Đầu RNN có nhiều tham
-số hơn (mục 4.2) và cũng giảm nhiều hơn.
+0,0093 với đầu Dense (65 lần chạy) và 0,0157 với đầu RNN (15 lần chạy). Đầu RNN có nhiều tham số hơn (mục 4.2.3) và cũng giảm nhiều hơn.
 
 Mô hình chốt cho thấy rõ dấu hiệu này. Macro-F1 trên dev cao nhất ở epoch 19 (0,6425), rồi
 giảm còn 0,6161 ở epoch 80. Cùng khoảng đó, mất mát phân loại trên train giảm từ 1,277 xuống
@@ -544,7 +541,7 @@ giảm còn 0,6161 ở epoch 80. Cùng khoảng đó, mất mát phân loại tr
 tốt nhất ở hai thời điểm khác nhau, đề tài giữ checkpoint riêng cho từng đầu (mục 4.2.3).
 Checkpoint chọn theo dev giữ lại macro-F1 0,6425 thay vì 0,6161 của epoch cuối.
 
-Như vậy phương sai của các mô hình nhỏ so với ngưỡng hòa, và phần học thuộc được chặn bằng
+Như vậy độ dao động giữa các lần chạy của đầu Dense nhỏ hơn ngưỡng hòa, và phần học thuộc được chặn bằng
 checkpoint chọn theo dev. Phần sai còn lại dồn vào các cặp ngành có tin xung đột nhãn
 (mục 4.8.1).
 
@@ -569,9 +566,9 @@ Bộ dữ liệu này chỉ dùng để nêu giới hạn của mô hình, khôn
 
 Mô hình chốt còn cách trần do nhãn khoảng 0,17 macro-F1: 0,6425 so với 0,8133 (mục 4.6).
 
-Hai đầu ra học với tốc độ khác nhau. Đầu ngành đạt đỉnh sớm, ở epoch 19, rồi giảm còn 0,6161 ở epoch 80. Đầu lương đến epoch 78 vẫn còn cải thiện.
+Hai đầu ra học với tốc độ khác nhau: đầu ngành đạt đỉnh sớm rồi giảm, còn đầu lương cải thiện tới gần epoch cuối (mục 4.8.3).
 
-Đầu Dense chạy 5 lần có độ lệch chuẩn 0,002–0,007 macro-F1. Đầu RNN và mô hình chốt chỉ chạy một lần, nên độ dao động của chúng chưa đo được.
+Độ dao động giữa 5 lần chạy của đầu Dense nhỏ hơn ngưỡng hòa (mục 4.8.3). Đầu RNN và mô hình chốt chỉ chạy một lần, nên độ dao động của chúng chưa đo được.
 
 Trên test, 710 tin (11,7 %) gần trùng một tin train (độ tương đồng Jaccard từ 0,9).
 

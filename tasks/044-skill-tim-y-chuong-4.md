@@ -18,3 +18,9 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   every number re-read from `predictions_dev.parquet` (pyarrow 26.0.1 installed in `.venv`) and `dev.csv` rows
   42/114/990. Written under the Doc's 4.7.4 heading with `requiredRevisionId`, NORMAL_TEXT justified; re-read
   matches. Same text plus source block in `05-chuong-4-thuc-nghiem.md`. 4.7.4 is no longer empty; 4.8.2 still open.
+- 2026-12-11 — `/kiem-tra-van` on 4.7.4 and 4.8.3 found 8 issues; author approved fixes 1–7. Applied as 9
+  `replaceAllText` edits on the Doc (each string checked unique first, `requiredRevisionId`): "hạt giống" removed
+  (banned in the Ch.4 outline), train-loss claim limited to the final model, "phương sai nhỏ" limited to the Dense
+  head, "(mục 4.2)" → "(mục 4.2.3)", 4.10 now points to 4.8.3 instead of repeating epochs and the sd range, 4.7.4's
+  last sentence points only tin 2 at 4.8.1. Re-read: 0 old strings left, 9/9 new present. Same edits in
+  `05-chuong-4-thuc-nghiem.md` and `T29-nhap-4.8.3.md`. Open for the author: bias not measured in 4.8.3; 4.8.2 scope.
