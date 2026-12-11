@@ -11,7 +11,7 @@ from __future__ import annotations
 import numpy as np
 import pandas as pd
 
-from t29_figs_483 import ART, FINAL, INK, cm_fig, conflict_pairs, fmt, load, plt, save, style, vn
+from t29_figs_483 import ART, FINAL, INK, cm_fig, fmt, load, plt, save, style, vn
 
 ORANGE = "#E07B24"  # cam đậm, tách rõ khỏi đường xanh của lương thật
 EXT = ART / FINAL / "external_37k/sample1k/predictions.parquet"
@@ -46,7 +46,7 @@ def main() -> None:
     assert abs(np.abs(d.y_pred_sal - d.y_true_sal).mean() - m["metrics_sal"]["mae_trieu"]) < 1e-6
     sal_line(d["y_true_sal"].to_numpy(), d["y_pred_sal"].to_numpy(), "bv-17a-luong-that-du-doan-dev")
     sal_line(ext["y_true_sal"].to_numpy(), ext["y_pred_sal"].to_numpy(), "bv-17b-luong-that-du-doan-ngoai-1k")
-    cm_fig(ext["strict_target"], ext["y_pred_cat"], m["labels"], conflict_pairs(),
+    cm_fig(ext["strict_target"], ext["y_pred_cat"], m["labels"],
            "Ngành thật (số tin trong mẫu 1.000 tin)", "bv-18-ma-tran-nham-lan-ngoai-1k")
 
 

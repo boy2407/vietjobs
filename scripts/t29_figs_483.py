@@ -247,33 +247,24 @@ def conflict_pairs() -> set:
     return {ab for s in labs[labs.map(len) > 1] for ab in combinations(sorted(s), 2)}
 
 
-def cm_fig(y_true, y_pred, labels: list, pairs: set, ylabel: str, name: str) -> None:
-    """Ma trận nhầm lẫn chuẩn hóa theo hàng; viền nâu đánh dấu cặp ngành có tin xung đột nhãn trong train."""
+def cm_fig(y_true, y_pred, labels: list, ylabel: str, name: str) -> None:
+    """Ma trận nhầm lẫn theo kiểu hình Tuần 9: ô ghi số tin, màu theo tỷ lệ trong hàng (ngành thật)."""
     cm = pd.crosstab(pd.Series(list(y_true), name="t"), pd.Series(list(y_pred), name="p")).reindex(
         index=labels, columns=labels, fill_value=0)
-    pct = cm.div(cm.sum(axis=1), axis=0) * 100
-    fig, ax = plt.subplots(figsize=(12, 10))
-    im = ax.imshow(pct.values, cmap="Greens", vmin=0, vmax=100)
-    for i, a in enumerate(labels):
-        for j, b in enumerate(labels):
-            v = pct.iat[i, j]
-            if v >= 0.5:
-                ax.text(j, i, f"{v:.0f}", ha="center", va="center", fontsize=8,
-                        color="white" if v > 55 else "#1F2A27")
-            if i != j and tuple(sorted((a, b))) in pairs:
-                ax.add_patch(plt.Rectangle((j - 0.5, i - 0.5), 1, 1, fill=False, edgecolor=ACCENT, linewidth=0.8))
-    names = [f"{SHORT[c]} ({cm.loc[c].sum()})" for c in labels]
+    norm = cm.div(cm.sum(axis=1).clip(lower=1), axis=0)
+    fig, ax = plt.subplots(figsize=(10, 9))
+    ax.imshow(norm.values, cmap="Blues", vmin=0, vmax=1)
+    for i in range(len(labels)):
+        for j in range(len(labels)):
+            if cm.iat[i, j]:
+                ax.text(j, i, vn(cm.iat[i, j], 0), ha="center", va="center", fontsize=9,
+                        color="white" if norm.iat[i, j] > 0.5 else "black")
     ax.set_xticks(range(len(labels)))
-    ax.set_xticklabels([SHORT[c] for c in labels], rotation=60, ha="right", fontsize=9)
+    ax.set_xticklabels([SHORT[c] for c in labels], rotation=60, ha="right", fontsize=10)
     ax.set_yticks(range(len(labels)))
-    ax.set_yticklabels(names, fontsize=9)
+    ax.set_yticklabels([f"{SHORT[c]} ({vn(cm.loc[c].sum(), 0)})" for c in labels], fontsize=10)
     ax.set_xlabel("Ngành dự đoán", fontsize=11, color=MUTED)
     ax.set_ylabel(ylabel, fontsize=11, color=MUTED)
-    cb = fig.colorbar(im, ax=ax, fraction=0.04, pad=0.02)
-    cb.set_label("% tin của ngành thật", fontsize=10, color=MUTED)
-    fig.tight_layout(rect=(0, 0.04, 1, 1))
-    fig.text(0.02, 0.01, "Viền nâu: cặp ngành có nhóm tin xung đột nhãn trong train. Ô dưới 0,5 % để trống.",
-             fontsize=10, color=ACCENT)
     save(fig, name)
 
 
@@ -288,7 +279,7 @@ def fig4_6(labels: list) -> None:
     assert len(wrong) == ref["dev_errors"] and int(in_conf.sum()) == ref["errors_in_any_conflict_pair"]
 
     # 4 — ma trận nhầm lẫn chuẩn hóa theo hàng (lớp thật), lớp xếp theo nhãn
-    cm_fig(p.y_true_cat, p.y_pred_cat, labels, pairs, "Ngành thật (số tin trên dev)", "bv-14-ma-tran-nham-lan")
+    cm_fig(p.y_true_cat, p.y_pred_cat, labels, "Ngành thật (số tin trên dev)", "bv-14-ma-tran-nham-lan")
 
     # 6a — 10 cặp ngành nhiều lỗi nhất (cộng hai chiều)
     pair = wrong.apply(lambda r: tuple(sorted((r.y_true_cat, r.y_pred_cat))), axis=1)
