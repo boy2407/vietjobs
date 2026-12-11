@@ -569,6 +569,12 @@ Trên dev, mô hình chốt đoán sai 781 trên 2.422 tin. Bảng 4.12 cho F1 c
 
 Cỡ lớp không quyết định ngành nào bị đoán kém. Hai ngành nhỏ nhất sau nhóm nghề khác, nông nghiệp – năng lượng – môi trường và ngôn ngữ – dịch thuật, đạt F1 0,698 và 0,732. Ngành lớn nhất, kinh doanh – bán hàng, chỉ đạt 0,570, vì bị nhầm với các ngành gần nó (Bảng 4.13). Ngành yếu nhất là nhóm nghề khác, F1 0,158; bỏ ngành này, macro-F1 tăng từ 0,6425 lên 0,6764 (Bảng 4.10).
 
+Hình 4.8 cho ma trận nhầm lẫn đầy đủ trên dev; mỗi hàng tính theo phần trăm số tin của ngành thật.
+
+![Hình 4.8](../figures/bv/bv-14-ma-tran-nham-lan.png)
+
+**Hình 4.8: Ma trận nhầm lẫn của mô hình chốt trên dev (2.422 tin), chuẩn hóa theo hàng**
+
 **Bảng 4.13: Năm cặp ngành có nhiều nhóm tin xung đột nhãn nhất trong train và số lỗi của cặp đó trên dev**
 
 | Cặp ngành | Lỗi trên dev (hai chiều) | Nhóm tin xung đột trong train |
@@ -581,11 +587,11 @@ Cỡ lớp không quyết định ngành nào bị đoán kém. Hai ngành nhỏ
 
 Năm cặp này chiếm 256 lỗi, tức 32,8 %. Nhóm tin xung đột là các tin giống hệt nhau trên chuỗi 11 cột mà mô hình đọc nhưng mang nhãn khác nhau. Train có 507 nhóm như vậy, gồm 1.034 tin, tức 4,7 % số tin train.
 
-![Hình 4.8](../figures/bv/bv-16b-ty-le-loi-xung-dot.png)
+![Hình 4.9](../figures/bv/bv-16b-ty-le-loi-xung-dot.png)
 
-**Hình 4.8: Số lỗi phân loại trên dev thuộc và không thuộc các cặp ngành có tin xung đột nhãn trong train**
+**Hình 4.9: Số lỗi phân loại trên dev thuộc và không thuộc các cặp ngành có tin xung đột nhãn trong train**
 
-62 trong 120 cặp ngành có ít nhất một nhóm tin xung đột, và 733 trên 781 lỗi (93,9 %) nằm ở các cặp này (Hình 4.8). Vì hơn một nửa số cặp ngành được tính, con số này cho thấy lỗi đi cùng nhãn không nhất quán, chưa chứng minh nhãn là nguyên nhân của từng lỗi.
+62 trong 120 cặp ngành có ít nhất một nhóm tin xung đột, và 733 trên 781 lỗi (93,9 %) nằm ở các cặp này (Hình 4.9). Vì hơn một nửa số cặp ngành được tính, con số này cho thấy lỗi đi cùng nhãn không nhất quán, chưa chứng minh nhãn là nguyên nhân của từng lỗi.
 
 48 lỗi còn lại rải trên 30 cặp ngành, nhiều nhất 6 lỗi một cặp. Đọc tiêu đề của 48 tin này thấy ba kiểu lỗi; ba kiểu này chưa được đếm. Kiểu thứ nhất là nhãn đi theo ngành của doanh nghiệp, còn mô hình đoán theo công việc: tin "Data Engineer" mang nhãn tài chính – kế toán và được đoán là công nghệ thông tin. Kiểu thứ hai là tin kiểm thử phần mềm bị đoán sang sản xuất – cơ khí. Kiểu thứ ba là tin bán hàng thuộc một ngành cụ thể bị đoán sang ngành khác.
 
@@ -597,7 +603,7 @@ Nhóm nghề khác có 14 tin dev, và mô hình chốt đoán đúng 3 tin. Cá
 > `artifacts/eda/loi-xung-dot-dev.json` (781, năm cặp, 256, 733, 62 cặp); `artifacts/eda/xung-dot-11c.json` (507 nhóm,
 > 1.034 tin); 48 lỗi còn lại: `predictions_dev.parquet` và cột `job_title` của `dev.csv`; nhóm nghề khác:
 > `docs/figures/t29-tuan9/2-nhom-khac-dev.csv` (`scripts/t26_tuan9_v3.py` chạy trên mô hình chốt);
-> tin gần trùng: `artifacts/eda/near_dup_dev_score-splits-sal17-11c.json`. Hình 4.8: `scripts/t29_figs_483.py`.
+> tin gần trùng: `artifacts/eda/near_dup_dev_score-splits-sal17-11c.json`. Hình 4.8, 4.9: `scripts/t29_figs_483.py`.
 
 ### 4.8.3. Lỗi ước lượng lương theo khoảng lương
 
@@ -615,12 +621,17 @@ Bảng 4.14 chia tin dev theo bảy khoảng lương, đúng các mốc của B�
 | 30 – 50 | 94 | 11,27 | −9,57 |
 | Từ 50 | 26 | 39,69 | −39,69 |
 
-Mô hình đoán cao ở lương thấp và đoán thấp ở lương cao. Dưới 15 triệu đồng, sai lệch trung bình dương; từ 15 triệu đồng trở lên, sai lệch âm và lớn dần theo lương. Cả 26 tin từ 50 triệu đồng đều bị đoán thấp. MAE lớn nhất ở hai khoảng trên cùng, cũng là hai khoảng có ít tin nhất.
+Mô hình đoán cao ở lương thấp và đoán thấp ở lương cao. Dưới 15 triệu đồng, sai lệch trung bình dương; từ 15 triệu đồng trở lên, sai lệch âm và lớn dần theo lương. Cả 26 tin từ 50 triệu đồng đều bị đoán thấp. MAE lớn nhất ở hai khoảng trên cùng, cũng là hai khoảng có ít tin nhất. Hình 4.10 cho thấy cùng xu hướng trên từng tin: 120 tin dev có lương trên 30 triệu đồng, nhưng mô hình chỉ đoán lương trên 30 triệu đồng ở 76 tin.
+
+![Hình 4.10](../figures/bv/bv-17a-luong-that-du-doan-dev.png)
+
+**Hình 4.10: Lương thật và lương đoán của mô hình chốt trên 2.422 tin dev, xếp theo lương thật**
 
 Sau khi che, 25 tin dev vẫn còn thấy mức lương của mình (mục 3.2.2). MAE trên toàn dev là 3,480 triệu; bỏ 25 tin này, MAE là 3,488 triệu. Lỗ hổng của hàm che vì vậy không làm điểm lương đẹp lên.
 
 > **Nguồn số liệu:** `artifacts/eda/sal-band-final.json` (`scripts/t29_sal_band.py`, khóa `dev.by_band`);
-> 25 tin lộ lương: `artifacts/eda/mask-leak-impact-dev.json`.
+> 25 tin lộ lương: `artifacts/eda/mask-leak-impact-dev.json`. Hình 4.10: `scripts/t29_figs_tuan9.py`
+> (`predictions_dev.parquet`).
 
 ## 4.9. Đánh giá trên tập dữ liệu ngoài (VietJobs-37K)
 
@@ -630,7 +641,22 @@ Trên bộ này, mô hình chốt đạt macro-F1 0,6291 nhưng MAE tăng lên 5
 
 Mức đoán thấp ở lương cao trên bộ này lớn hơn trên dev. Với tin từ 30 đến 50 triệu đồng, lương đoán thấp hơn lương thật trung bình 16,28 triệu (dev: 9,57). Với 117 tin từ 50 triệu đồng, mức đoán thấp trung bình là 40,99 triệu.
 
+Để xem từng tin, đề tài rút ngẫu nhiên 1.000 trong 2.814 tin có nhãn ngành. Trong mẫu này, 75 tin có lương trên 30 triệu đồng, nhưng mô hình chỉ đoán lương trên 30 triệu đồng ở 13 tin (Hình 4.11). Với ngành, nhân sự – hành chính là ngành đông nhất của mẫu (185 tin); mô hình đoán đúng 64 tin và đoán sang giáo dục – đào tạo 69 tin (Hình 4.12).
+
+![Hình 4.11](../figures/bv/bv-17b-luong-that-du-doan-ngoai-1k.png)
+
+**Hình 4.11: Lương thật và lương đoán của mô hình chốt trên mẫu 1.000 tin VietJobs-37K, xếp theo lương thật**
+
+![Hình 4.12](../figures/bv/bv-18-ma-tran-nham-lan-ngoai-1k.png)
+
+**Hình 4.12: Ma trận nhầm lẫn của mô hình chốt trên mẫu 1.000 tin VietJobs-37K, chuẩn hóa theo hàng**
+
 Bộ dữ liệu này chỉ dùng để nêu giới hạn của mô hình, không dùng để chọn mô hình.
+
+> **Nguồn số liệu:** `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/external_37k/metrics.json`;
+> theo khoảng lương: `artifacts/eda/sal-band-final.json` (khóa `vietjobs_37k`); mẫu 1.000 tin:
+> `external_37k/sample1k/predictions.parquet` (`scripts/t29_sample1k_h256.py`, `random_state` 20260826).
+> Hình 4.11, 4.12: `scripts/t29_figs_tuan9.py`.
 
 ## 4.10. Thảo luận
 
