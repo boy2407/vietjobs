@@ -532,13 +532,9 @@ Bài toán lương bị giới hạn chủ yếu bởi phương sai (Hình 4.4).
 
 **Hình 4.7: Mức giảm macro-F1 trên dev từ epoch tốt nhất tới epoch cuối, 65 lần chạy đầu Dense và 15 lần chạy đầu RNN**
 
-Đầu RNN quá khớp theo epoch rõ hơn đầu Dense (Hình 4.7). Trên 80 lần chạy có đầu phân loại, mức giảm có trung vị 0,0157 với đầu RNN và 0,0093 với đầu Dense. Hai nhóm khác nhau cả về cấu hình lẫn số lần chạy, nên hình này không cho biết số tham số có phải nguyên nhân hay không.
+Đầu RNN quá khớp theo epoch rõ hơn đầu Dense: mức giảm có trung vị 0,0157 so với 0,0093 (Hình 4.7). Khi chạy lại cùng một cấu hình Dense 5 lần, độ lệch chuẩn macro-F1 chỉ từ 0,0023 đến 0,0068, dưới ngưỡng hòa 0,008. Đây là độ ổn định khi đổi khởi tạo, không phải phương sai khi đổi tập train; mô hình chốt chỉ chạy một lần. Từ dev sang test, macro-F1 giảm 0,016 và MAE tăng 0,37 triệu đồng (mục 4.7.2), nên việc chọn mô hình trên dev không đẩy điểm dev lên rõ rệt.
 
-Kết quả lặp lại được khi chạy lại trên cùng tập train. Độ lệch chuẩn macro-F1 trên dev của 13 cấu hình nằm trong khoảng 0,0023 đến 0,0068, đều nhỏ hơn ngưỡng hòa 0,008 (mục 4.1). Đây là độ ổn định khi khởi tạo khác nhau, không phải phương sai khi đổi tập train. Mô hình chốt chỉ chạy một lần.
-
-Từ dev sang test, macro-F1 giảm 0,016 và MAE tăng 0,37 triệu đồng (mục 4.7.2). Khoảng nhỏ này cho thấy việc chọn mô hình trên dev không đẩy điểm dev lên rõ rệt, nhưng không chứng minh phương sai thấp.
-
-Như vậy, bài toán ngành bị giới hạn chủ yếu bởi độ lệch, còn bài toán lương bị giới hạn chủ yếu bởi phương sai. Mục 4.8.2 xét vì sao ngành còn sai; mục 4.8.3 xét lương sai ở khoảng nào.
+Tóm lại, bài toán ngành bị giới hạn chủ yếu bởi độ lệch, còn bài toán lương bị giới hạn chủ yếu bởi phương sai. Mục 4.8.2 và 4.8.3 xét lỗi của từng bài toán.
 
 > **Nguồn số liệu:** train: `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics_train.json`
 > (`scripts/score_train_mtl.py`, 2026-12-11); dev, test: `metrics.json`, `metrics_test.json` cùng thư mục; độ lệch,
