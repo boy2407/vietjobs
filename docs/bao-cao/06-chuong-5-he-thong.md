@@ -8,9 +8,9 @@
 > - Mô hình chốt `dl-mtl-cafebert-rnn-sal17chunk-h256-s42`: `metrics.json` (dev, 2.422 tin; `best_epoch` 19, `best_epoch_sal` 78), `metrics_test.json` (test, 6.056 tin), `external_37k/metrics.json` (VietJobs-37K).
 > - Phương án thay thế và quy tắc hòa: `docs/adr/0001-mo-hinh-chot.md`; `artifacts/dl-mtl-bamibert-rnn-sal17chunk-h256-s42/metrics.json`.
 > - Dò tuyến tính: dòng `probe-cafebert-cat-sal17chunk`, `probe-cafebert-sal-sal17chunk` trong `docs/04-results.md`. Mốc không dùng mô hình: `artifacts/eda/floors-sal17-11c.json`.
-> - F1 từng lớp của mô hình chốt trên dev: Bảng 4.13, tính từ `predictions_dev.parquet` (`sklearn.metrics.f1_score`, trung bình khớp macro-F1 0,6425).
-> - Đặc điểm dữ liệu: mục 3.2, 3.3 (`artifacts/eda/ch1-v3.json`, `ch3-v3.json`). Cặp ngành nhầm nhiều nhất: Bảng 4.12.
-> - Gần trùng: mục 4.8.1, 4.10; `tasks/T21-trung-gan-test-train.md` (`near_dup_{dev,test}-splits-sal17-11c.json`; các tệp này không có trên máy này).
+> - F1 từng lớp của mô hình chốt trên dev: Bảng 4.12, tính từ `predictions_dev.parquet` (`sklearn.metrics.f1_score`, trung bình khớp macro-F1 0,6425).
+> - Đặc điểm dữ liệu: mục 3.2, 3.3 (`artifacts/eda/ch1-v3.json`, `ch3-v3.json`). Cặp ngành nhầm nhiều nhất: Bảng 4.13.
+> - Gần trùng: mục 4.8.2, 4.10; `tasks/T21-trung-gan-test-train.md` (`near_dup_{dev,test}-splits-sal17-11c.json`; các tệp này không có trên máy này).
 > - Tin thiếu trường phụ: nhật ký `tasks/T30-mtl-rnn-h256.md` (2026-12-02).
 > - Các số còn lại trỏ về bảng của Chương 4.
 
@@ -71,7 +71,7 @@ Mỗi hạn chế nêu đặc điểm đó và ảnh hưởng đã đo được 
 **Nhóm nghề khác gần như không học được.** Lớp lớn nhất gấp 28,9 lần lớp nhỏ nhất (mục
 3.3.1), nhưng cỡ lớp không quyết định lớp nào học kém. Trên dev, hai lớp nhỏ nhất sau nhóm
 nghề khác là nông nghiệp – năng lượng – môi trường và ngôn ngữ – dịch thuật vẫn đạt F1
-0,698 và 0,732. Lớp học kém nhất là nhóm nghề khác, F1 chỉ 0,158 (Bảng 4.13). Lớp này
+0,698 và 0,732. Lớp học kém nhất là nhóm nghề khác, F1 chỉ 0,158 (Bảng 4.12). Lớp này
 không có từ đặc trưng nào trong tiêu đề (mục 3.3.6), cho thấy các tin của lớp không có
 nội dung chung. Chỉ riêng lớp này kéo macro-F1 của mô hình chốt trên dev từ 0,6764 xuống 0,6425
 (Bảng 4.10).
@@ -79,7 +79,7 @@ nội dung chung. Chỉ riêng lớp này kéo macro-F1 của mô hình chốt t
 **Các ngành lớn gần nhau về nội dung.** Tiêu đề của bốn ngành lớn du lịch, kinh doanh,
 sản xuất và logistics đều có từ “nhân viên” ở đầu hoặc gần đầu danh sách từ đặc trưng, và từ riêng của du lịch – nhà
 hàng lại là từ của bán hàng (mục 3.3.6). Lỗi của mô hình dồn vào các cặp ngành gần nhau: riêng
-cặp du lịch – nhà hàng và kinh doanh – bán hàng có 105 lỗi trên dev, và năm cặp có nhiều tin xung đột nhãn nhất trong train chiếm 32,8 % số lỗi (Bảng 4.12).
+cặp du lịch – nhà hàng và kinh doanh – bán hàng có 105 lỗi trên dev, và năm cặp có nhiều tin xung đột nhãn nhất trong train chiếm 32,8 % số lỗi (Bảng 4.13).
 
 **Lương có đuôi dài và một số nhãn có thể sai đơn vị.** 1.948 tin có lương cao bất
 thường theo quy tắc IQR; 13 tin trên 200 triệu và 115 tin dưới 2 triệu có thể do nhập sai
@@ -102,12 +102,12 @@ nhỏ mất thêm tin ở bước lọc này.
 **Hàm che lương còn sót.** Hàm che bỏ sót số không ghi đơn vị (8.000.000) và số viết tắt
 bằng m hoặc k (12m), nên 188 tin (0,62 %) vẫn thấy mức lương của mình (mục 3.2.2). Ảnh
 hưởng đo được là nhỏ: bỏ 25 tin như vậy khỏi dev, MAE đổi từ 3,480 thành 3,488 triệu
-(mục 4.8.2).
+(mục 4.8.3).
 
 **Tin gần trùng giữa các tập.** Bước làm sạch bỏ các tin trùng khớp, nhưng không bỏ tin
 gần trùng (mục 3.2.1). 280 tin dev (11,6 %) và 710 tin test (11,7 %) vẫn gần trùng một tin
 train, với độ tương đồng Jaccard từ 0,9. Trên 280 tin dev này, macro-F1 chỉ 0,4747, so với
-0,6551 trên phần còn lại (mục 4.8.1).
+0,6551 trên phần còn lại (mục 4.8.2).
 
 ## 5.3. Hướng phát triển
 
@@ -115,7 +115,7 @@ Mỗi hướng dưới đây nhắm vào một hạn chế ở mục 5.2.
 
 1. **Xem lại nhóm nghề khác**: gán các tin của lớp này về ngành gần nhất, hoặc tách khỏi
    bài toán phân loại, vì lớp không có dấu hiệu riêng trong tiêu đề.
-2. **Xem lại ranh giới giữa các ngành lớn gần nhau**, bắt đầu từ năm cặp trong Bảng 4.12,
+2. **Xem lại ranh giới giữa các ngành lớn gần nhau**, bắt đầu từ năm cặp trong Bảng 4.13,
    để các tin cùng nội dung được gán cùng một nhóm.
 3. **Kiểm tra các nhãn lương ở hai đầu**, sửa các tin sai đơn vị trước khi huấn luyện, và
    đo lại sai số trên các tin lương cao.
