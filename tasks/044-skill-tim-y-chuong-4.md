@@ -43,3 +43,9 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   shared only during the replace, unshared after (re-checked: none public). Images in the Doc replaced: width 430 pt,
   confusion matrices 451 pt. PDF re-checked: figure text prints at about 9 pt (matrix numbers about 7 pt); Bảng
   4.13 and 4.14 span two pages with the header row repeated.
+- 2026-12-11 — Five page-break fixes on the Doc (author approved): keep-with-next on the one-line paragraph after
+  heading 4.2 (heading now sits with Bảng 4.1), header row pinned on Bảng 4.4, rows of Bảng 4.13/4.14 set to not
+  overflow pages plus keep-with-next on all but the last row, Hình 4.8 re-inserted at 420 pt (temporary Drive
+  share, removed). Re-export: 4.2 with Bảng 4.1 on one page, Bảng 4.13 on one page, Hình 4.8 on the page after
+  Bảng 4.12. Bảng 4.4 and 4.14 still span two pages with the header repeated; side effect: Bảng 4.2 now spans
+  pages 47–48 with its header repeated.
