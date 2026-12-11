@@ -69,3 +69,4 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   Open: Doc MỤC LỤC shows "2.3.1. Phân loại ngành: Cross-Entropy…" and "2.3.2. Dự đoán lương: SmoothL1…"
   with a colon, the body headings have none; AGENTS.md Rule 7 still says papers go in "Table 2.1 in
   03-chuong-2".
+- 2026-12-11 — Colon added to headings 2.3.1 and 2.3.2 in the Doc body and the repo; they now match the MỤC LỤC.

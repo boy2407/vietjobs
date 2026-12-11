@@ -71,7 +71,7 @@ Hàm mất mát là con số đo mô hình đoán sai nhiều hay ít. Mô hình
 | Ngành | Số tin giữa các ngành chênh lệch 30,6 lần | Cross-Entropy | Trọng số lớp theo số mẫu hiệu dụng; làm mịn nhãn 0,05 |
 | Lương | Lương lệch phải, vài tin lương rất cao | SmoothL1, ngưỡng 0,1 | Đổi lương sang thang logarit; trọng số theo bảy khoảng lương |
 
-### 2.3.1. Phân loại ngành Cross-Entropy và trọng số lớp
+### 2.3.1. Phân loại ngành: Cross-Entropy và trọng số lớp
 
 Với mỗi tin, mô hình chia xác suất cho 16 ngành. Cross-Entropy phạt theo xác suất mô hình dành cho ngành ghi trên tin: xác suất càng thấp thì phạt càng nặng, và nặng lên rất nhanh. Nếu mô hình chỉ tin 10 % vào ngành đúng, mức phạt là 2,303. Mức này gấp 21,9 lần so với khi tin 90 %.
 
@@ -81,7 +81,7 @@ Vấn đề. Trong 21.801 tin huấn luyện, ngành kinh doanh có 3.606 tin, c
 
 Ngành nghề chồng lấn nhau: người mã hóa nghề chuyên nghiệp cũng chỉ đồng ý với nhau khoảng 51 % ở mức chi tiết [20], và nhãn gốc của VietJobs được gán không nhất quán [13]. Vì vậy đề tài không dạy mô hình chắc chắn 100 % vào ngành ghi trên tin. Ngành đó giữ 95,3125 % xác suất. Phần còn lại chia đều cho mọi ngành. Mô hình vẫn ưu tiên ngành ghi trên tin, nhưng không bị phạt nặng khi dành một ít xác suất cho ngành gần nghĩa. Đề tài còn thử nhãn mềm cho nhãn không chắc chắn; cách này không được dùng, kết quả ở mục 4.6. Riêng với nhãn mềm, Cross-Entropy là một quy tắc chấm điểm chuẩn [21]: lỗi trung bình nhỏ nhất khi mô hình đoán đúng tỷ lệ thật. Vì vậy, khi dữ liệu đã có các bản lặp của cùng một tin, nhãn một ngành cũng dẫn mô hình tới tỷ lệ ngành của nhóm; các nghiên cứu trước cũng thấy độ chính xác chỉ tăng ít [22], [23].
 
-### 2.3.2. Dự đoán lương SmoothL1 và trọng số theo khoảng lương
+### 2.3.2. Dự đoán lương: SmoothL1 và trọng số theo khoảng lương
 
 Phần lớn tin có mức lương vừa phải, còn số ít tin có lương rất cao kéo dài phân bố về bên phải. Trên dữ liệu đã làm sạch, độ lệch của lương là 12,15. Độ lệch bằng 0 nghĩa là phân bố cân đối hai bên.
 
