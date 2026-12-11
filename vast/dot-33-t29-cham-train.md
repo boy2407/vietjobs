@@ -4,7 +4,7 @@
 **Script:** `scripts/score_train_mtl.py` (chấm lại `dev` làm cổng, rồi chấm `train`; không đọc `test`).
 **Run:** `dl-mtl-cafebert-rnn-sal17chunk-h256-s42` (`best.pt` epoch 19, `best_sal.pt` epoch 78) và 5 run
 `dl-mtl-cafebert-dense-sal17chunk-s42`…`s46` (thân Dense, train trên `cpu`, chấm trên `cpu`).
-**Trạng thái:** XONG, kết quả đã ở Mac, chờ tác giả destroy (2026-12-11).
+**Trạng thái:** XONG, đã destroy (2026-12-11).
 
 **Vì sao cần GPU:** script phải nhúng lại `train` (21.801 tin) và `dev` (2.422 tin) bằng CafeBERT, giữ vectơ
 của 4 tầng cuối, cắt đoạn 512 token. Trên Mac không còn cache này, và Mac chỉ có CPU Intel.
@@ -63,7 +63,7 @@ scp -P PORT root@IP:/workspace/vietjobs/logs/t29-train.txt logs/
 | 3 | Tải lên | xong, 248 MB trong 17 s |
 | 4 | `score_train_mtl.py` trong tmux `t29`: cổng dev khớp `metrics.json` (lệch ≤ 1e-4), rồi chấm train | xong, EXIT=0; 6/6 run qua cổng dev; nhúng 47,6–59,3 tin/s; đĩa dùng 23 GB |
 | 5 | Kéo `metrics_train.json` và log về Mac | xong: 6 tệp `metrics_train.json`, `logs/t29-train.txt` |
-| 6 | Kiểm theo `vast/README.md`, tác giả destroy | chưa |
+| 6 | Kiểm theo `vast/README.md`, tác giả destroy | xong |
 
 ## Kết quả
 
