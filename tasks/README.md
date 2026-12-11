@@ -40,3 +40,4 @@ own rows, status and log; status is authoritative **in the sheet**.
 | 044 | Skill `tim-y` (tìm ý cho chương chưa viết) và dàn ý Chương 4 ([sheet](044-skill-tim-y-chuong-4.md)) | doing (Chương 4 đã lên Doc; chờ tác giả quyết 4.7.4, 4.8.2) | Claude (main session) | 2026-12-09 |
 | 045 | Kiểm tra độ chính xác Chương 4, 5 so với mã và kết quả chạy ([sheet](045-kiem-tra-chinh-xac-chuong-4-5.md)) | done (sửa 4 điểm, giữ 92) | Claude (main session) | 2026-12-10 |
 | 046 | Skill `kiem-tra-trinh-bay` (lề, font, mục lục, ngắt trang bảng, hình mờ, thuật ngữ) ([sheet](046-skill-kiem-tra-trinh-bay.md)) | done (chạy 2026-12-11, chờ tác giả quyết các điểm sửa) | Claude (main session) | 2026-12-11 |
+| 046 | Chấm mô hình chốt trên train cho mục 4.8.3 ([sheet](046-cham-train-bias-variance.md)) | blocked (chờ tác giả thuê GPU, Đợt 33) | Claude (main session) | 2026-12-11 |
