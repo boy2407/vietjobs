@@ -119,3 +119,11 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
 - 2026-12-12 — Ch.3 tables (author approved): Bảng 3.4 header row pinned (it still spans pages 35–36, header now
   repeats); Bảng 3.5 column widths reset (74/50/44/48/44/60/58/59 pt, same 437 pt total) and header row centred,
   so no word breaks mid-word any more ("CafeBERT", "Phân vị"). PDF re-exported (82 pages), pages 35–36, 40 viewed.
+- 2026-12-12 — /kiem-tra-trinh-bay chương 3, fixes applied (author approved): 3.4.1 steps 3–4 lead words bolded;
+  3.4.1 and 3.4.3 lists now auto-numbered with a hanging indent; Bảng 3.3 and 3.6 set to the 437 pt text width;
+  page break before heading 3.3.2 so Bảng 3.4 sits whole on page 36 (first attempt landed on the MỤC LỤC entry
+  "3.3.2." — removed the same session, TOC page checked); Hình 3.1 and 3.4 redrawn by scripts/eda_v3.py with the
+  display names of Bảng 4.12 and 9 pt labels (numbers unchanged, other eda-v3 figures byte-identical), replaced
+  in the Doc through a temporary Drive share, share removed and verified. Layout script: no table splits anywhere,
+  82 pages. Still for the author in the Docs UI: stretched cell text (Bảng 3.2, 3.6, 3.7, 4.1, 4.11–4.13),
+  refresh DANH MỤC HÌNH/BẢNG.
