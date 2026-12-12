@@ -68,7 +68,7 @@ Phần lớn các hạn chế dưới đây đi từ những đặc điểm củ
 và 3.3; hai hạn chế về số lần chạy và về quá khớp thuộc về mô hình. Mỗi hạn chế nêu
 nguyên nhân và ảnh hưởng đã đo được lên mô hình.
 
-**Nhóm nghề khác gần như không học được.** Lớp lớn nhất gấp 28,9 lần lớp nhỏ nhất (mục
+Nhóm nghề khác gần như không học được. Lớp lớn nhất gấp 28,9 lần lớp nhỏ nhất (mục
 3.3.1), nhưng cỡ lớp không quyết định lớp nào học kém. Trên dev, hai lớp nhỏ nhất sau nhóm
 nghề khác là nông nghiệp – năng lượng – môi trường và ngôn ngữ – dịch thuật vẫn đạt F1
 0,698 và 0,732. Lớp học kém nhất là nhóm nghề khác, F1 chỉ 0,158 (Bảng 4.12). Lớp này
@@ -76,47 +76,47 @@ không có từ đặc trưng nào trong tiêu đề (mục 3.3.6), cho thấy c
 nội dung chung. Chỉ riêng lớp này kéo macro-F1 của mô hình chốt trên dev từ 0,6764 xuống 0,6425
 (Bảng 4.10).
 
-**Các ngành lớn gần nhau về nội dung.** Tiêu đề của bốn ngành lớn du lịch, kinh doanh,
+Các ngành lớn gần nhau về nội dung. Tiêu đề của bốn ngành lớn du lịch, kinh doanh,
 sản xuất và logistics đều có từ “nhân viên” ở đầu hoặc gần đầu danh sách từ đặc trưng, và từ riêng của du lịch – nhà
 hàng lại là từ của bán hàng (mục 3.3.6). Lỗi của mô hình dồn vào các cặp ngành gần nhau: riêng
 cặp du lịch – nhà hàng và kinh doanh – bán hàng có 105 lỗi trên dev, và năm cặp có nhiều tin xung đột nhãn nhất trong train chiếm 32,8 % số lỗi (Bảng 4.13).
 
-**Lương có đuôi dài và một số nhãn có thể sai đơn vị.** 1.948 tin có lương cao bất
+Lương có đuôi dài và một số nhãn có thể sai đơn vị. 1.948 tin có lương cao bất
 thường theo quy tắc IQR; 13 tin trên 200 triệu và 115 tin dưới 2 triệu có thể do nhập sai
 đơn vị (mục 3.3.2). Đề tài giữ nguyên các tin này. Trên test, RMSE tăng từ 7,284 lên
 10,911 triệu so với dev, trong khi tỷ lệ tin sai không quá 20 % gần như giữ nguyên, 60,5 %
 và 60,3 % (Bảng 4.10). Điều này cho thấy sai số tăng ở một số ít tin bị đoán lệch xa.
 
-**Lương phụ thuộc vào các trường phụ.** Ngành chỉ giải thích 3,2 % biến thiên của
+Lương phụ thuộc vào các trường phụ. Ngành chỉ giải thích 3,2 % biến thiên của
 log-lương, còn kinh nghiệm yêu cầu giải thích 19,9 % (mục 3.3.3). Kinh nghiệm là một
 trong tám trường phụ. Khi tin chỉ có tiêu đề, mô tả và yêu cầu, MAE trên dev tăng từ
 3,480 lên 5,046 triệu. Trên VietJobs-37K, bộ chỉ có ba cột này, MAE là 5,994 triệu và R²
 trên log1p chỉ còn 0,093 (mục 4.9).
 
-**Chỉ học trên tin có công bố lương.** Trên tệp gốc (47.707 tin), 71,5 % tin công bố
+Chỉ học trên tin có công bố lương. Trên tệp gốc (47.707 tin), 71,5 % tin công bố
 lương, và tỷ lệ này thay đổi từ 58,6 % đến 76,5 % theo ngành; ngành càng nhỏ càng ít công
 bố (mục 3.3.4). Kết quả của đề tài vì vậy chỉ nói về tin có công bố lương, và các ngành
 nhỏ mất thêm tin ở bước lọc này.
 
-**Hàm che lương còn sót.** Hàm che bỏ sót số không ghi đơn vị (8.000.000) và số viết tắt
+Hàm che lương còn sót. Hàm che bỏ sót số không ghi đơn vị (8.000.000) và số viết tắt
 bằng m hoặc k (12m), nên mức lương vẫn còn lộ trong văn bản của 188 tin, tức 0,62 % (mục 3.2.2). Ảnh
 hưởng đo được là nhỏ: bỏ 25 tin như vậy khỏi dev, MAE đổi từ 3,480 thành 3,488 triệu
 (mục 4.8.3).
 
-**Tin gần trùng giữa các tập.** Bước làm sạch bỏ các tin trùng khớp, nhưng không bỏ tin
+Tin gần trùng giữa các tập. Bước làm sạch bỏ các tin trùng khớp, nhưng không bỏ tin
 gần trùng (mục 3.2.1). 280 tin dev (11,6 %) và 710 tin test (11,7 %) vẫn gần trùng một tin
 train, với độ tương đồng Jaccard từ 0,9. Trên 280 tin dev này, macro-F1 chỉ 0,4747, so với
 0,6551 trên phần còn lại (mục 4.8.2).
 
-**Mô hình chốt chỉ chạy một lần.** Các đầu RNN, kể cả mô hình chốt, mỗi cấu hình chỉ
+Mô hình chốt chỉ chạy một lần. Các đầu RNN, kể cả mô hình chốt, mỗi cấu hình chỉ
 chạy một lần. Chỉ đầu Dense được chạy 5 lần; độ lệch chuẩn macro-F1 giữa các lần chạy
 là 0,0023–0,0068 (mục 4.8.1). Vì vậy chưa biết điểm của mô hình chốt dao động bao nhiêu
 khi chạy lại.
 
-**Đầu lương quá khớp.** MAE trên dev gấp 3,3 lần trên train (mục 4.8.1). Đầu lương học
+Đầu lương quá khớp. MAE trên dev gấp 3,3 lần trên train (mục 4.8.1). Đầu lương học
 thuộc nhiều chi tiết của tin train mà không dùng được cho tin mới.
 
-**Bài toán ngành có trần do nhãn.** Trong train, các tin cùng nội dung ba cột chính
+Bài toán ngành có trần do nhãn. Trong train, các tin cùng nội dung ba cột chính
 không phải lúc nào cũng cùng nhãn. Luôn đoán nhãn đa số của mỗi nội dung chỉ đạt
 accuracy 0,8079 (mục 4.6). Đây là mức trần do nhãn không nhất quán gây ra.
 Trần thật có thể còn thấp hơn, vì mốc coi mọi tin không trùng nội dung là đoán đúng được
@@ -126,22 +126,22 @@ Trần thật có thể còn thấp hơn, vì mốc coi mọi tin không trùng 
 
 Mỗi hướng dưới đây nhắm vào một hạn chế ở mục 5.2.
 
-1. **Xem lại nhóm nghề khác**: gán các tin của lớp này về ngành gần nhất, hoặc tách khỏi
+1. Xem lại nhóm nghề khác: gán các tin của lớp này về ngành gần nhất, hoặc tách khỏi
    bài toán phân loại, vì lớp không có dấu hiệu riêng trong tiêu đề.
-2. **Xem lại ranh giới giữa các ngành lớn gần nhau**, bắt đầu từ năm cặp trong Bảng 4.13,
+2. Xem lại ranh giới giữa các ngành lớn gần nhau, bắt đầu từ năm cặp trong Bảng 4.13,
    để các tin cùng nội dung được gán cùng một nhóm.
-3. **Kiểm tra các nhãn lương ở hai đầu**, sửa các tin sai đơn vị trước khi huấn luyện, và
+3. Kiểm tra các nhãn lương ở hai đầu, sửa các tin sai đơn vị trước khi huấn luyện, và
    đo lại sai số trên các tin lương cao.
-4. **Làm mô hình chịu được tin thiếu trường phụ**, ví dụ huấn luyện cả trên các bản tin
+4. Làm mô hình chịu được tin thiếu trường phụ, ví dụ huấn luyện cả trên các bản tin
    chỉ giữ tiêu đề, mô tả và yêu cầu, rồi duyệt bảng quy đổi 60 về 16 nhóm và chấm lại
    trên VietJobs-37K.
-5. **Mở rộng hàm che lương** cho số không ghi đơn vị và số viết tắt bằng m hoặc k.
-6. **Chia dữ liệu theo nhóm tin gần trùng** thay vì chỉ theo tin trùng khớp, để không còn
+5. Mở rộng hàm che lương cho số không ghi đơn vị và số viết tắt bằng m hoặc k.
+6. Chia dữ liệu theo nhóm tin gần trùng thay vì chỉ theo tin trùng khớp, để không còn
    cặp tin gần trùng nằm ở hai tập.
-7. **Chạy lại mô hình chốt và các đầu RNN nhiều lần**, như đã làm với đầu Dense, để đo
+7. Chạy lại mô hình chốt và các đầu RNN nhiều lần, như đã làm với đầu Dense, để đo
    độ dao động của điểm.
-8. **Thêm điều chuẩn cho đầu lương** để thu hẹp khoảng train–dev của MAE (mục 5.2).
-9. **Tinh chỉnh bộ mã hóa** thay vì giữ đóng băng, nhắm vào phần độ lệch của bài toán
+8. Thêm điều chuẩn cho đầu lương để thu hẹp khoảng train–dev của MAE (mục 5.2).
+9. Tinh chỉnh bộ mã hóa thay vì giữ đóng băng, nhắm vào phần độ lệch của bài toán
    ngành.
 
 ---

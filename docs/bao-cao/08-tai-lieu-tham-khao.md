@@ -9,15 +9,15 @@ báo cáo — đúng như các quyển mẫu của trường.
 
 ## Quy tắc bắt buộc của mục này
 
-**1. Không trích dẫn thứ chưa đọc.** Đây là ranh giới giữa tham khảo và đạo văn. Một
+1. Không trích dẫn thứ chưa đọc. Đây là ranh giới giữa tham khảo và đạo văn. Một
 mục trong danh sách dưới đây chỉ hợp lệ khi tác giả đã mở bài báo đó ra, đọc ít nhất
 phần tóm tắt và phần kết luận, và có thể nói được nó đóng góp gì.
 
-**2. Không diễn đạt lại ý người khác mà bỏ trích dẫn.** Viết lại bằng lời của mình
+2. Không diễn đạt lại ý người khác mà bỏ trích dẫn. Viết lại bằng lời của mình
 vẫn phải ghi nguồn. Chỉ những gì là kiến thức phổ thông của ngành hoặc là kết quả đo
 được của chính đề tài mới không cần trích dẫn.
 
-**3. Mọi số liệu trong báo cáo đều là số đo của đề tài**, không mượn từ công trình
+3. Mọi số liệu trong báo cáo đều là số đo của đề tài, không mượn từ công trình
 khác. Nếu có mượn một con số để so sánh, phải ghi rõ nguồn ngay tại chỗ.
 
 ---

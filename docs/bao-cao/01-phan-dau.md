@@ -123,7 +123,7 @@ dự đoán **nhóm ngành nghề**, một mô hình ước lượng **mức lư
 
 Dữ liệu gồm 48.092 tin thô, sau khi loại trùng còn **47.707 tin** thuộc **16 nhóm
 ngành nghề**, trong đó **71,5 %** tin có công bố mức lương. Dữ liệu được chia theo
-**nhóm tin trùng lặp gần** chứ không theo dòng, thành ba tập 34.354 / 3.812 / 9.541
+nhóm tin trùng lặp gần chứ không theo dòng, thành ba tập 34.354 / 3.812 / 9.541
 tin, với **0 nhóm nào bị tách qua hai tập**.
 
 Phương pháp: nội dung tin được đưa qua **PhoBERT** đã tiền huấn luyện để thu vectơ
@@ -145,7 +145,7 @@ thiên của log-lương.
 > [04-results.md](../04-results.md) dòng `dl-cat-s2`, `dl-sal-s2`, `probe-cat-s2` ·
 > [05-phan-tich-du-lieu.md §8](../05-phan-tich-du-lieu.md).
 
-**Từ khoá:** xử lý ngôn ngữ tự nhiên tiếng Việt, phân loại văn bản, hồi quy mức
+Từ khoá: xử lý ngôn ngữ tự nhiên tiếng Việt, phân loại văn bản, hồi quy mức
 lương, PhoBERT, tin tuyển dụng.
 
 ---
