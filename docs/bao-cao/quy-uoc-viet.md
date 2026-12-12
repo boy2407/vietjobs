@@ -37,6 +37,11 @@ chung một bộ. Muốn sửa quy ước thì sửa ở đây.
   macro-F1 0,6425 → 0,6234 (T30). Ghi ở mục hạn chế §5.2.
 - Văn bản nộp cho trường và câu trả lời trong chat đều viết ngắn: nêu việc đã làm
   và kết quả đo được. Không liệt kê công cụ hay thư viện, trừ khi được hỏi.
+- Đây là khóa luận tốt nghiệp, trình bày theo mẫu của trường: chỉ in đậm tiêu đề
+  chương/mục, chú thích hình/bảng và dòng tiêu đề bảng. Không in đậm cụm mở đầu
+  đoạn văn hay mục danh sách ("**Bộ mã hóa tiền huấn luyện.** Năm bộ mã hóa…",
+  "1. **Học đa nhiệm ngành và lương.** Một thân…"); nếu cần tách ý thì viết thành
+  câu thường hoặc đặt tiểu mục. (Tác giả chốt 2026-12-13.)
 
 Kiểm tra từng chương bằng `/kiem-tra-van` và `/kiem-tra-chinh-xac` trước khi ghi
 vào Doc.
