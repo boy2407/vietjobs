@@ -42,6 +42,8 @@ chung một bộ. Muốn sửa quy ước thì sửa ở đây.
   đoạn văn hay mục danh sách ("**Bộ mã hóa tiền huấn luyện.** Năm bộ mã hóa…",
   "1. **Học đa nhiệm ngành và lương.** Một thân…"); nếu cần tách ý thì viết thành
   câu thường hoặc đặt tiểu mục. (Tác giả chốt 2026-12-13.)
+- Sau số chương/mục chỉ có một dấu cách: "4.5. Giai đoạn 2…", "Chương 4. CÀI ĐẶT…".
+  Không dùng tab hay nhiều dấu cách giữa số và tên mục. (Tác giả chốt 2026-12-13.)
 
 Kiểm tra từng chương bằng `/kiem-tra-van` và `/kiem-tra-chinh-xac` trước khi ghi
 vào Doc.
