@@ -101,3 +101,8 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   two limitation pointers 5.1.1 → 4.8.1; VietJobs-37K crosswalk sentence dropped from the salary limitation;
   future-work item 8 no longer repeats 1,051/3,480. Doc re-exported: no old string left; Ch.5 Doc vs repo,
   43 paragraphs match. Doc comment "format lại" on the chapter title left for the author.
+- 2026-12-12 — /kiem-tra-trinh-bay chương 5 (PDF pages 72–76): no bad page break, Bảng 5.1 on one page. Fixed on
+  the Doc (author approved): chapter title "Chương 5." unbolded with a tab, as in Ch.1–3; tab after the number in
+  5.1, 5.2, 5.3; the nine future-work items turned into an auto-numbered list with a hanging indent (PDF
+  re-rendered and viewed). Text unchanged, so repo Ch.5 needs no edit. Left for the author in the Docs UI:
+  refresh DANH MỤC HÌNH/BẢNG (still the old "Bảng 5.1–5.17"), Ch.4 title still in the old manual style.
