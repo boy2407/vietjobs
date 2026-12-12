@@ -516,6 +516,8 @@ Mốc này là trần do nhãn không nhất quán, không phải mức sai tố
 
 Bài toán lương bị giới hạn chủ yếu bởi phương sai (Hình 4.4). MAE trên dev là 3,480 triệu đồng, gấp 3,3 lần trên train (1,051 triệu đồng). Bài toán lương không có mốc tham chiếu như bài toán ngành, nên độ lệch của lương không tính được.
 
+Đầu ngành bắt đầu quá khớp sau epoch 19 (Hình 4.5). Từ đó tới epoch 80, macro-F1 trên dev giảm từ 0,6425 xuống 0,6161, trong khi mất mát phân loại trên train vẫn giảm từ 1,277 xuống 0,891. Đầu lương vẫn cải thiện trên dev tới epoch 78 (Hình 4.6). Vì hai đầu tốt nhất ở hai thời điểm khác nhau, đề tài giữ checkpoint riêng cho từng đầu (mục 4.2.3). Khoảng train–dev của lương vì vậy không do học quá lâu.
+
 ![Hình 4.5](../figures/bv/bv-11b-macro-f1-theo-epoch.png)
 
 **Hình 4.5: Macro-F1 trên dev của mô hình chốt theo epoch; điểm train chấm tại checkpoint chọn**
@@ -523,8 +525,6 @@ Bài toán lương bị giới hạn chủ yếu bởi phương sai (Hình 4.4).
 ![Hình 4.6](../figures/bv/bv-11c-mae-theo-epoch.png)
 
 **Hình 4.6: MAE trên dev của mô hình chốt theo epoch; điểm train chấm tại checkpoint chọn**
-
-Đầu ngành bắt đầu quá khớp sau epoch 19 (Hình 4.5). Từ đó tới epoch 80, macro-F1 trên dev giảm từ 0,6425 xuống 0,6161, trong khi mất mát phân loại trên train vẫn giảm từ 1,277 xuống 0,891. Đầu lương vẫn cải thiện trên dev tới epoch 78 (Hình 4.6). Vì hai đầu tốt nhất ở hai thời điểm khác nhau, đề tài giữ checkpoint riêng cho từng đầu (mục 4.2.3). Khoảng train–dev của lương vì vậy không do học quá lâu.
 
 ![Hình 4.7](../figures/bv/bv-15-giam-sau-epoch-tot-nhat.png)
 
@@ -641,6 +641,8 @@ Mức đoán thấp ở lương cao trên bộ này lớn hơn trên dev. Với 
 
 Để xem từng tin, đề tài rút ngẫu nhiên 1.000 trong 2.814 tin có nhãn ngành. Trong mẫu này, 75 tin có lương trên 30 triệu đồng, nhưng mô hình chỉ đoán lương trên 30 triệu đồng ở 13 tin (Hình 4.11). Với ngành, nhân sự – hành chính là ngành đông nhất của mẫu (185 tin); mô hình đoán đúng 64 tin và đoán sang giáo dục – đào tạo 69 tin (Hình 4.12).
 
+Bộ dữ liệu này chỉ dùng để nêu giới hạn của mô hình, không dùng để chọn mô hình.
+
 ![Hình 4.11](../figures/bv/bv-17b-luong-that-du-doan-ngoai-1k.png)
 
 **Hình 4.11: Lương thật và lương đoán của mô hình chốt trên mẫu 1.000 tin VietJobs-37K, xếp theo lương thật**
@@ -648,8 +650,6 @@ Mức đoán thấp ở lương cao trên bộ này lớn hơn trên dev. Với 
 ![Hình 4.12](../figures/bv/bv-18-ma-tran-nham-lan-ngoai-1k.png)
 
 **Hình 4.12: Ma trận nhầm lẫn của mô hình chốt trên mẫu 1.000 tin VietJobs-37K**
-
-Bộ dữ liệu này chỉ dùng để nêu giới hạn của mô hình, không dùng để chọn mô hình.
 
 > **Nguồn số liệu:** `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/external_37k/metrics.json`;
 > theo khoảng lương: `artifacts/eda/sal-band-final.json` (khóa `vietjobs_37k`); mẫu 1.000 tin:
