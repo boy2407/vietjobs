@@ -12,7 +12,7 @@
 > - Đặc điểm dữ liệu: mục 3.2, 3.3 (`artifacts/eda/ch1-v3.json`, `ch3-v3.json`). Cặp ngành nhầm nhiều nhất: Bảng 4.13.
 > - Gần trùng: mục 4.8.2, 4.10; `tasks/T21-trung-gan-test-train.md` (`near_dup_{dev,test}-splits-sal17-11c.json`; các tệp này không có trên máy này).
 > - Tin thiếu trường phụ: nhật ký `tasks/T30-mtl-rnn-h256.md` (2026-12-02).
-> - Điểm trên train của mô hình chốt: `metrics_train.json` (21.801 tin). Trần do nhãn: `artifacts/eda/t24-ceiling.json`. Độ lệch chuẩn giữa 5 lần chạy Dense: `artifacts/eda/variance-v3.json`.
+> - Điểm trên train của mô hình chốt: `metrics_train.json` (21.801 tin). Trần do nhãn: `artifacts/eda/t24-ceiling.json` (khóa `segmented`, `oracle_accuracy`). Độ lệch chuẩn giữa 5 lần chạy Dense: `artifacts/eda/variance-v3.json`.
 > - Các số còn lại trỏ về bảng của Chương 4.
 
 Chương này tóm tắt những gì đề tài đã làm được, đối chiếu với năm mục tiêu đặt ra ở
@@ -41,7 +41,7 @@ macro-F1, và cả 5 lần chạy đều tăng (Bảng 4.6).
 
 Phần phân tích lỗi cho thấy hai bài toán bị giới hạn theo hai cách khác nhau (mục
 4.8.1). Bài toán ngành bị giới hạn chủ yếu bởi độ lệch: ngay trên train, mô hình chốt
-còn thiếu 0,1157 macro-F1 so với trần do nhãn 0,8133, gấp đôi khoảng train–dev 0,0550.
+còn thiếu 0,1275 accuracy so với trần 0,8079, trong khi khoảng train–dev chỉ 0,0029.
 Bài toán lương bị giới hạn chủ yếu bởi phương sai: MAE là 1,051 triệu trên train và
 3,480 triệu trên dev.
 
@@ -118,9 +118,9 @@ thuộc nhiều chi tiết của tin train mà không dùng được cho tin m�
 
 **Bài toán ngành có trần do nhãn.** Trong train, các tin cùng nội dung ba cột chính
 không phải lúc nào cũng cùng nhãn. Luôn đoán nhãn đa số của mỗi nội dung chỉ đạt
-macro-F1 0,8133 (mục 4.6). Đây là mức trần do nhãn không nhất quán gây ra.
+accuracy 0,8079 (mục 4.6). Đây là mức trần do nhãn không nhất quán gây ra.
 Trần thật có thể còn thấp hơn, vì mốc coi mọi tin không trùng nội dung là đoán đúng được
-(mục 4.8.1). Ngay trên train, mô hình chốt còn cách mốc này 0,1157 (mục 4.8.1).
+(mục 4.8.1). Ngay trên train, mô hình chốt còn cách mốc này 0,1275 (mục 4.8.1).
 
 ## 5.3. Hướng phát triển
 

@@ -92,7 +92,7 @@ Một mô hình đa nhiệm cho cả hai bài toán trên bộ dữ liệu VietJ
 
 So sánh năm bộ mã hóa trên cùng một cấu hình. Với đầu Dense, trung bình 5 lần chạy trên dev, CafeBERT đạt macro-F1 cao nhất (0,6296 ± 0,0023). Với đầu RNN CafeBERT đạt 0,6406, BamiBERT 0,6402, PhoBERT 0,6330, XLM-R 0,6290 và ViSoBERT 0,6210.
 
-Hai phép đo giới hạn của dữ liệu: ngành chỉ giải thích 3,2 % biến thiên của log-lương (mục 3.3.3), và nhãn không nhất quán đặt trần macro-F1 0,8133 (mục 4.6).
+Hai phép đo giới hạn của dữ liệu: ngành chỉ giải thích 3,2 % biến thiên của log-lương (mục 3.3.3), và nhãn không nhất quán đặt trần accuracy 0,8079 trên train (mục 4.6).
 
 Một giao thức thực nghiệm chống rò rỉ dữ liệu: số lương trong 11 cột đầu vào được che; các tin trùng nội dung nhưng khác nhãn được loại trước khi chia.
 

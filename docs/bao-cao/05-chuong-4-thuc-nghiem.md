@@ -438,7 +438,7 @@ Thử nghiệm dùng CafeBERT, đầu Dense, cắt đoạn, mỗi cách chạy 5
 
 Nhãn mềm chỉ tăng 0,0004 macro-F1, không qua ngưỡng, nên không được chạy lại trên mô hình chốt. Mức tăng nhỏ này phù hợp với lý thuyết: Cross-Entropy là một quy tắc chấm điểm chuẩn [21], tức lỗi trung bình nhỏ nhất khi mô hình đoán đúng tỷ lệ thật. Vì vậy, khi dữ liệu đã có các bản lặp của cùng một tin, nhãn một ngành cũng dẫn mô hình tới tỷ lệ ngành của nhóm; các nghiên cứu trước cũng thấy độ chính xác chỉ tăng ít [22], [23].
 
-Để biết mức trần do nhãn gây ra, đề tài đo trên train: với mỗi nội dung ba cột chính, luôn đoán nhãn chiếm đa số của nội dung đó. Cách đoán này cho macro-F1 0,8133.
+Để biết nhãn không nhất quán làm mất bao nhiêu điểm, đề tài đo trên train theo cách tính tỷ lệ bất nhất của Liu và Setiono [24]. Các tin trùng nhau ở ba cột chính (tiêu đề, mô tả, yêu cầu) được gom thành một nhóm, vì ba cột này cho biết người được tuyển làm việc gì. Mỗi tin được đoán là nhãn chiếm đa số trong nhóm của nó; khi hai nhãn bằng nhau, lấy nhãn đứng trước theo thứ tự chữ cái. Hai tin giống nhau ở ba cột thì mô hình chỉ đọc ba cột này phải trả cùng một nhãn, nên không mô hình nào như vậy đạt accuracy trên train cao hơn cách đoán này [25]. Cách đoán này cho accuracy 0,8079 và macro-F1 0,8133. Accuracy không đổi theo cách chọn nhãn khi hai nhãn bằng nhau, còn macro-F1 thì đổi: chọn nhãn của ngành đông tin hơn thì macro-F1 là 0,7879. Vì vậy accuracy 0,8079 là trần, còn macro-F1 0,8133 chỉ là điểm tham chiếu.
 
 ## 4.7. Kết quả của mô hình chốt
 
@@ -500,15 +500,15 @@ Mục này trả lời ba câu hỏi theo thứ tự: phần sai còn lại củ
 
 ### 4.8.1. Độ lệch và phương sai
 
-Mục 2.4.2 chia phần sai của mô hình thành độ lệch và phương sai. Ở đây hai đại lượng được đo bằng khoảng cách: độ lệch là khoảng từ mốc tham chiếu tới điểm trên train, phương sai là khoảng từ điểm trên train tới điểm trên dev. Để có điểm trên train, đề tài chấm lại mô hình chốt trên 21.801 tin train, tại đúng hai checkpoint đã chọn theo dev.
+Mục 2.4.2 chia phần sai của mô hình thành độ lệch và phương sai. Ở đây hai đại lượng được đo bằng khoảng cách, theo cách của Andrew Ng [26]: độ lệch là khoảng từ mốc tham chiếu tới điểm trên train, phương sai là khoảng từ điểm trên train tới điểm trên dev. Để có điểm trên train, đề tài chấm lại mô hình chốt trên 21.801 tin train, tại đúng hai checkpoint đã chọn theo dev.
 
 ![Hình 4.3](../figures/bv/bv-12a-macro-f1-train-dev-test.png)
 
 **Hình 4.3: Macro-F1 của mô hình chốt trên train, dev, test so với mốc tham chiếu (train) và hai mốc cơ sở (dev)**
 
-Bài toán ngành bị giới hạn chủ yếu bởi độ lệch (Hình 4.3). Mốc tham chiếu 0,8133 là trần do nhãn đo ở mục 4.6. Ngay trên train, mô hình chốt còn thiếu 0,1157 so với mốc, gấp đôi khoảng train–dev 0,0550.
+Bài toán ngành bị giới hạn chủ yếu bởi độ lệch (Hình 4.3). Mốc tham chiếu là cách đoán nhãn đa số ở mục 4.6. Tính theo accuracy, mô hình chốt trên train đạt 0,6805, thiếu 0,1275 so với trần 0,8079, trong khi khoảng train–dev chỉ 0,0029. Tính theo macro-F1 (Hình 4.3), mô hình thiếu 0,1157 so với 0,8133, gấp đôi khoảng train–dev 0,0550. Hai độ đo cho cùng một kết luận.
 
-Mốc này là trần do nhãn không nhất quán, không phải mức sai tối thiểu thật của bài toán. Mốc được tính trên train và coi mọi tin không trùng nội dung là đoán đúng được. Trần thật vì vậy có thể thấp hơn 0,8133, và khoảng 0,1157 có thể lớn hơn phần độ lệch thật.
+Mốc này là trần do nhãn không nhất quán, không phải mức sai tối thiểu thật của bài toán. Mốc được tính trên train và coi mọi tin không trùng nội dung là đoán đúng được. Trần thật vì vậy có thể thấp hơn mốc, và khoảng cách tới mốc có thể lớn hơn phần độ lệch thật. Ngoài ra, mốc chỉ gom theo ba cột chính, trong khi mô hình chốt đọc thêm tám trường phụ (mục 3.2.2), nên với mô hình chốt mốc chỉ là tham chiếu gần đúng.
 
 ![Hình 4.4](../figures/bv/bv-12b-mae-train-dev-test.png)
 
@@ -536,7 +536,7 @@ Tóm lại, bài toán ngành bị giới hạn chủ yếu bởi độ lệch, 
 
 > **Nguồn số liệu:** train: `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics_train.json`
 > (`scripts/score_train_mtl.py`, 2026-12-11); dev, test: `metrics.json`, `metrics_test.json` cùng thư mục; độ lệch,
-> phương sai: `artifacts/eda/bias-variance-v3.json`; mốc 0,8133: `artifacts/eda/t24-ceiling.json`; đường học:
+> phương sai: `artifacts/eda/bias-variance-v3.json`; mốc 0,8079 / 0,8133 / 0,7879: `artifacts/eda/t24-ceiling.json` (khóa `segmented`); đường học:
 > `history.jsonl`, epoch 19 / 78 / 80; mức giảm và độ lệch chuẩn: `artifacts/eda/variance-v3.json` (khóa
 > `best_vs_last`, `seed_spread`). Hình 4.3–4.7: `scripts/t29_figs_483.py`.
 
