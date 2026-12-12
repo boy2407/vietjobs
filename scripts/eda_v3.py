@@ -113,8 +113,29 @@ def title_keywords(df: pd.DataFrame) -> dict:
     return out
 
 
+# Tên ngành hiển thị trên hình, viết như Bảng 4.12 của báo cáo.
+NAME = {
+    "công_nghệ_thông_tin_kỹ_thuật_số": "Công nghệ thông tin – kỹ thuật số",
+    "du_lịch_nhà_hàng_khách_sạn_dịch_vụ": "Du lịch – nhà hàng – khách sạn",
+    "giáo_dục_đào_tạo_nghiên_cứu": "Giáo dục – đào tạo – nghiên cứu",
+    "kinh_doanh_bán_hàng_chăm_sóc_khách_hàng": "Kinh doanh – bán hàng – chăm sóc khách hàng",
+    "kỹ_thuật_điện_điện_tử_viễn_thông": "Kỹ thuật điện – điện tử – viễn thông",
+    "logistics_vận_tải_chuỗi_cung_ứng": "Logistics – vận tải – chuỗi cung ứng",
+    "marketing_truyền_thông_quảng_cáo_nội_dung": "Marketing – truyền thông – quảng cáo",
+    "ngôn_ngữ_dịch_thuật": "Ngôn ngữ – dịch thuật",
+    "nhân_sự_hành_chính_pháp_chế_tư_vấn": "Nhân sự – hành chính – pháp chế",
+    "nhóm_nghề_khác": "Nhóm nghề khác",
+    "nông_nghiệp_năng_lượng_môi_trường": "Nông nghiệp – năng lượng – môi trường",
+    "sản_xuất_lao_động_phổ_thông_cơ_khí": "Sản xuất – lao động phổ thông – cơ khí",
+    "thiết_kế_nghệ_thuật_giải_trí_truyền_hình_báo_chí": "Thiết kế – nghệ thuật – giải trí",
+    "tài_chính_kế_toán_ngân_hàng_bảo_hiểm": "Tài chính – kế toán – ngân hàng",
+    "xây_dựng_kiến_trúc_bất_động_sản": "Xây dựng – kiến trúc – bất động sản",
+    "y_tế_dược_chăm_sóc_sức_khỏe_công_nghệ_sinh_học": "Y tế – dược – chăm sóc sức khỏe",
+}
+
+
 def label(cat: str) -> str:
-    return cat.replace("_", " ")
+    return NAME[cat]
 
 
 def figures(df: pd.DataFrame, cats: pd.DataFrame, exp: dict) -> list[str]:
@@ -126,9 +147,12 @@ def figures(df: pd.DataFrame, cats: pd.DataFrame, exp: dict) -> list[str]:
     c = cats.iloc[::-1]
     ax.barh([label(x) for x in c["category"]], c["n"], color=A.INK)
     for y, v in enumerate(c["n"]):
-        ax.text(v + 40, y, f"{v:,}".replace(",", "."), va="center", fontsize=7, color=A.MUTED)
+        ax.text(v + 40, y, f"{v:,}".replace(",", "."), va="center", fontsize=9, color=A.MUTED)
     ax.set_xlabel("Số tin")
-    ax.tick_params(axis="y", labelsize=7)
+    ax.tick_params(axis="y", labelsize=9)
+    ax.set_xlim(0, c["n"].max() * 1.13)  # chừa chỗ cho số của thanh dài nhất
+    ax.set_axisbelow(True)
+    ax.xaxis.set_major_formatter(mpl.ticker.FuncFormatter(lambda v, _: f"{v:,.0f}".replace(",", ".")))
     fig.tight_layout()
     p = FIG / "eda-v3-01-lech-lop.png"; fig.savefig(p, dpi=200); plt.close(fig); out.append(str(p))
 
@@ -150,7 +174,7 @@ def figures(df: pd.DataFrame, cats: pd.DataFrame, exp: dict) -> list[str]:
     fig, ax = plt.subplots(figsize=(6.5, 5.6))
     ax.boxplot([df.loc[df["category"] == k, "salary_mid"] for k in order], orientation="horizontal",
                showfliers=False, widths=0.6, medianprops={"color": A.ACCENT})
-    ax.set_yticklabels([label(k) for k in order], fontsize=7)
+    ax.set_yticklabels([label(k) for k in order], fontsize=9)
     ax.set_xlabel("Lương (triệu đồng/tháng)")
     fig.tight_layout()
     p = FIG / "eda-v3-03-luong-theo-nganh.png"; fig.savefig(p, dpi=200); plt.close(fig); out.append(str(p))
