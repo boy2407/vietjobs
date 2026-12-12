@@ -29,17 +29,9 @@ thành hai đầu ra, một cho ngành và một cho lương. Trên dev, mô hì
 và MAE 3,480 triệu đồng. Trên test, hai con số này là 0,6262 và 3,847 triệu đồng
 (Bảng 4.10).
 
-Mô hình được chọn bằng điểm trên dev. Trong năm mô hình đa nhiệm cùng cấu hình, mô hình
-dùng CafeBERT có điểm cao nhất ở cả hai bài toán. Các mô hình đơn nhiệm tốt nhất đạt
-điểm gần bằng nó, nhưng phải dùng hai mô hình mới làm được hai bài toán. Đề tài coi
-chênh lệch macro-F1 dưới 0,008 là ngang nhau, nên chọn một mô hình đa nhiệm cho gọn.
-BamiBERT có điểm sát nhất với mô hình chốt (0,6420 và 3,510 triệu), nên được ghi là
-phương án thay thế (mục 4.5.2).
+Mô hình được chọn bằng điểm trên dev: trong năm mô hình đa nhiệm cùng cấu hình, mô hình dùng CafeBERT có điểm cao nhất ở cả hai bài toán, và BamiBERT là phương án thay thế (mục 4.5.2).
 
-So với các mốc trên cùng dev, mô hình chốt hơn rõ (Bảng 4.11). Luôn đoán lớp lớn nhất
-chỉ cho macro-F1 0,0203, và luôn đoán trung vị lương cho MAE 5,586 triệu. Dò tuyến tính
-trên cùng vectơ CafeBERT đạt 0,5943 và 4,20 triệu. Mô hình chốt hơn dò tuyến tính
-0,0482 macro-F1 và giảm MAE 0,72 triệu. Như vậy phần đầu mạng phi tuyến đọc thêm được
+Mô hình chốt hơn mọi mốc trên dev; so với dò tuyến tính trên cùng vectơ CafeBERT, macro-F1 tăng 0,0482 và MAE giảm 0,72 triệu (Bảng 4.11). Như vậy phần đầu mạng phi tuyến đọc thêm được
 thông tin mà một mô hình tuyến tính không lấy được.
 
 Hai lựa chọn thiết kế được số đo ủng hộ. Thứ nhất, đầu RNN đọc chuỗi token hơn đầu
@@ -62,9 +54,9 @@ Bảng 5.1 đối chiếu năm mục tiêu cụ thể ở mục 1.6 với kết 
 | Mục tiêu | Mức đạt | Kết quả chính | Mục |
 |---|---|---|---|
 | (1) Biểu diễn tin tuyển dụng bằng vectơ ngữ cảnh | Đạt | Năm bộ mã hóa, giữ đóng băng | 3.4 |
-| (2) So sánh năm bộ mã hóa trên cùng cấu hình | Đạt | CafeBERT cao nhất với cả đầu Dense và đầu RNN | 4.4, 4.5 |
+| (2) So sánh năm bộ mã hóa trên cùng cấu hình | Đạt | CafeBERT cao nhất ở cả hai đầu; với đầu RNN, BamiBERT ngang CafeBERT | 4.4, 4.5 |
 | (3) Thử Dense, RNN, đa nhiệm và chọn trên dev | Đạt | Chọn mô hình đa nhiệm CafeBERT, thân RNN | 4.5.2 |
-| (4) Đối chiếu với mốc không dùng mô hình và đầu Dense trên cùng vectơ | Đạt | Hơn cả hai; hơn đầu Dense CafeBERT 0,0129 macro-F1 | 4.5.1, 4.7.3 |
+| (4) Đối chiếu với mốc không dùng mô hình và dò tuyến tính trên cùng vectơ | Đạt | Hơn cả hai; hơn dò tuyến tính 0,0482 macro-F1 và 0,72 triệu MAE | 4.7.3 |
 | (5) Đánh giá mô hình chốt trên test và VietJobs-37K | Đạt | Test: 0,6262; VietJobs-37K: 0,6291 | 4.7.2, 4.9 |
 
 Cả năm mục tiêu đều đạt. Riêng mục tiêu (5), kết quả trên VietJobs-37K cho thấy giới hạn
@@ -99,8 +91,7 @@ và 60,3 % (Bảng 4.10). Điều này cho thấy sai số tăng ở một số 
 log-lương, còn kinh nghiệm yêu cầu giải thích 19,9 % (mục 3.3.3). Kinh nghiệm là một
 trong tám trường phụ. Khi tin chỉ có tiêu đề, mô tả và yêu cầu, MAE trên dev tăng từ
 3,480 lên 5,046 triệu. Trên VietJobs-37K, bộ chỉ có ba cột này, MAE là 5,994 triệu và R²
-trên log1p chỉ còn 0,093 (mục 4.9). Nhãn ngành của bộ này lại qua một bảng quy đổi 60 về
-16 nhóm chưa được duyệt.
+trên log1p chỉ còn 0,093 (mục 4.9).
 
 **Chỉ học trên tin có công bố lương.** Trên tệp gốc (47.707 tin), 71,5 % tin công bố
 lương, và tỷ lệ này thay đổi từ 58,6 % đến 76,5 % theo ngành; ngành càng nhỏ càng ít công
@@ -108,7 +99,7 @@ bố (mục 3.3.4). Kết quả của đề tài vì vậy chỉ nói về tin c
 nhỏ mất thêm tin ở bước lọc này.
 
 **Hàm che lương còn sót.** Hàm che bỏ sót số không ghi đơn vị (8.000.000) và số viết tắt
-bằng m hoặc k (12m), nên 188 tin (0,62 %) vẫn thấy mức lương của mình (mục 3.2.2). Ảnh
+bằng m hoặc k (12m), nên mức lương vẫn còn lộ trong văn bản của 188 tin, tức 0,62 % (mục 3.2.2). Ảnh
 hưởng đo được là nhỏ: bỏ 25 tin như vậy khỏi dev, MAE đổi từ 3,480 thành 3,488 triệu
 (mục 4.8.3).
 
@@ -122,14 +113,14 @@ chạy một lần. Chỉ đầu Dense được chạy 5 lần; độ lệch chu
 là 0,0023–0,0068 (mục 4.8.1). Vì vậy chưa biết điểm của mô hình chốt dao động bao nhiêu
 khi chạy lại.
 
-**Đầu lương quá khớp.** MAE trên dev gấp 3,3 lần trên train (mục 5.1.1). Đầu lương học
+**Đầu lương quá khớp.** MAE trên dev gấp 3,3 lần trên train (mục 4.8.1). Đầu lương học
 thuộc nhiều chi tiết của tin train mà không dùng được cho tin mới.
 
 **Bài toán ngành có trần do nhãn.** Trong train, các tin cùng nội dung ba cột chính
 không phải lúc nào cũng cùng nhãn. Luôn đoán nhãn đa số của mỗi nội dung chỉ đạt
 macro-F1 0,8133 (mục 4.6). Đây là mức trần do nhãn không nhất quán gây ra.
 Trần thật có thể còn thấp hơn, vì mốc coi mọi tin không trùng nội dung là đoán đúng được
-(mục 4.8.1). Ngay trên train, mô hình chốt còn cách mốc này 0,1157 (mục 5.1.1).
+(mục 4.8.1). Ngay trên train, mô hình chốt còn cách mốc này 0,1157 (mục 4.8.1).
 
 ## 5.3. Hướng phát triển
 
@@ -149,8 +140,7 @@ Mỗi hướng dưới đây nhắm vào một hạn chế ở mục 5.2.
    cặp tin gần trùng nằm ở hai tập.
 7. **Chạy lại mô hình chốt và các đầu RNN nhiều lần**, như đã làm với đầu Dense, để đo
    độ dao động của điểm.
-8. **Thêm điều chuẩn cho đầu lương** để thu hẹp khoảng train–dev của MAE (1,051 so với
-   3,480 triệu).
+8. **Thêm điều chuẩn cho đầu lương** để thu hẹp khoảng train–dev của MAE (mục 5.2).
 9. **Tinh chỉnh bộ mã hóa** thay vì giữ đóng băng, nhắm vào phần độ lệch của bài toán
    ngành.
 
