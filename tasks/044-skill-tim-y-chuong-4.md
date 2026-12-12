@@ -109,3 +109,10 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
 - 2026-12-12 — Ch.4 layout (author approved): title "Chương 4." unbolded with a tab, and a tab after the number
   in the ten level-2 headings 4.1–4.10, matching Ch.1–3 and Ch.5. PDF re-exported (still 80 pages), page 45 viewed.
   Text unchanged; repo needs no edit.
+- 2026-12-12 — /kiem-tra-trinh-bay chương 4, fixes applied (author approved): non-breaking space before "%" after
+  a digit, 91 places across the Doc (checked in the Doc JSON; the text export shows it as a plain space);
+  "cross-entropy" → "Cross-Entropy" in 4.2 (Doc and repo); page break before Bảng 4.2 and Bảng 4.14 captions and
+  before headings 4.4.2, 4.5, 4.5.2, 4.7 so that no Ch.4 table splits (layout script: Ch.4 clean, 82 pages).
+  Cost: pages 52, 54, 55, 57 end with blank space. Table cells re-set to START via the API, but the PDF still
+  stretches wrapped cell text (Bảng 4.1, 4.11, 4.12, 4.13): needs Ctrl+Shift+L in the Docs UI. Seen in passing:
+  Bảng 3.5 header cells too narrow ("Phân vị 95 %" breaks mid-word); Bảng 3.4 header row not pinned.

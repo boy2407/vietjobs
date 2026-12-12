@@ -270,7 +270,7 @@ Mọi cấu trúc dùng chung một bộ siêu tham số (Bảng 4.1).
 | Đầu vào | chuỗi 11 cột đã che lương (mục 3.2.2) |
 | Độ dài tối đa | PhoBERT 256; CafeBERT, XLM-R, ViSoBERT 512; BamiBERT 1.024 token |
 
-Hàm mất mát của bài toán ngành là cross-entropy có trọng số lớp hiệu dụng (β = 0,999) và làm mịn nhãn 0,05. Hàm mất mát của bài toán lương là SmoothL1 với β = 0,1 trên log1p của lương, có trọng số theo bảy khoảng lương (Bảng 4.2). Khoảng lương càng ít tin thì trọng số càng lớn.
+Hàm mất mát của bài toán ngành là Cross-Entropy có trọng số lớp hiệu dụng (β = 0,999) và làm mịn nhãn 0,05. Hàm mất mát của bài toán lương là SmoothL1 với β = 0,1 trên log1p của lương, có trọng số theo bảy khoảng lương (Bảng 4.2). Khoảng lương càng ít tin thì trọng số càng lớn.
 
 **Bảng 4.2: Trọng số theo khoảng lương (train, 21.801 tin)**
 
