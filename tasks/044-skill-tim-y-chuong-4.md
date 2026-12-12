@@ -106,3 +106,6 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   5.1, 5.2, 5.3; the nine future-work items turned into an auto-numbered list with a hanging indent (PDF
   re-rendered and viewed). Text unchanged, so repo Ch.5 needs no edit. Left for the author in the Docs UI:
   refresh DANH MỤC HÌNH/BẢNG (still the old "Bảng 5.1–5.17"), Ch.4 title still in the old manual style.
+- 2026-12-12 — Ch.4 layout (author approved): title "Chương 4." unbolded with a tab, and a tab after the number
+  in the ten level-2 headings 4.1–4.10, matching Ch.1–3 and Ch.5. PDF re-exported (still 80 pages), page 45 viewed.
+  Text unchanged; repo needs no edit.
