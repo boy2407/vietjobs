@@ -134,6 +134,10 @@ Một nửa số tin trả từ 10,5 đến 17,5 triệu. Trung bình (15,57 tri
 
 Vì có đuôi dài bên phải, phân bố lương lệch mạnh, hệ số lệch bằng 12,15 (Hình 3.2). Sau khi lấy log1p, hệ số lệch còn 0,04, phân bố gần như cân đối (Hình 3.3). Vì vậy mô hình học trên log1p của lương, rồi đổi kết quả ngược về triệu đồng.
 
+### 3.3.3. Lương theo ngành và theo kinh nghiệm
+
+Ngành nói rất ít về lương (Hình 3.4). Trung vị lương của các ngành chỉ trải từ 11 triệu (nhóm nghề khác) đến 17 triệu (công nghệ thông tin), và hộp tứ phân vị của các ngành chồng lên nhau gần hết. Phân rã phương sai của log-lương theo 16 ngành cho eta² = 0,032, tức ngành chỉ giải thích 3,2 % biến thiên của lương.
+
 ![Hình 3.2](../figures/eda/eda-v3-02a-luong-thang-tho.png)
 
 **Hình 3.2: Phân bố lương trên thang thô (30.279 tin; trục cắt ở 80 triệu để dễ nhìn)**
@@ -141,10 +145,6 @@ Vì có đuôi dài bên phải, phân bố lương lệch mạnh, hệ số l�
 ![Hình 3.3](../figures/eda/eda-v3-02b-luong-log1p.png)
 
 **Hình 3.3: Phân bố lương sau log1p (30.279 tin)**
-
-### 3.3.3. Lương theo ngành và theo kinh nghiệm
-
-Ngành nói rất ít về lương (Hình 3.4). Trung vị lương của các ngành chỉ trải từ 11 triệu (nhóm nghề khác) đến 17 triệu (công nghệ thông tin), và hộp tứ phân vị của các ngành chồng lên nhau gần hết. Phân rã phương sai của log-lương theo 16 ngành cho eta² = 0,032, tức ngành chỉ giải thích 3,2 % biến thiên của lương.
 
 ![Hình 3.4](../figures/eda/eda-v3-03-luong-theo-nganh.png)
 

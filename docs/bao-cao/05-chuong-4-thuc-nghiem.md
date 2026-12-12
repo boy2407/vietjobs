@@ -297,10 +297,6 @@ Hàm mất mát của bài toán ngành là Cross-Entropy có trọng số lớp
 
 Bộ mã hóa không được huấn luyện, nên chỉ các lớp này được cập nhật. Với CafeBERT, đầu phân loại có 299.408 tham số và đầu lương có 297.473 tham số. Mỗi cấu hình chạy 5 lần, huấn luyện trên CPU.
 
-![Hình 4.1](../figures/08-dense.png)
-
-**Hình 4.1: Đầu Dense: (a) đơn nhiệm, (b) đa nhiệm**
-
 ### 4.2.2. Đầu RNN
 
 Đầu RNN không đọc một vectơ trung bình mà đọc cả dãy vectơ token. Các đoạn của một tin được nối lại theo đúng thứ tự thành một dãy (mục 2.1.4). Dãy đi qua năm bước, vẽ trong khung "thân RNN dùng chung" và hai đầu ra của Hình 4.2:
@@ -311,6 +307,10 @@ Bộ mã hóa không được huấn luyện, nên chỉ các lớp này đượ
 4. gộp trung bình và gộp cực đại trên các token thật của mỗi nhánh, rồi ghép bốn vectơ gộp thành một vectơ;
 5. LayerNorm, một lớp kết nối đầy đủ có số nơ-ron bằng kích thước ẩn, GELU, dropout 0,3, rồi lớp ra.
 
+![Hình 4.1](../figures/08-dense.png)
+
+**Hình 4.1: Đầu Dense: (a) đơn nhiệm, (b) đa nhiệm**
+
 Đề tài dùng hai cỡ đầu RNN. Cỡ nhỏ có kích thước ẩn 100 mỗi chiều và 50 kênh tích chập, nên vectơ ghép ở bước 4 có 4 × 50 = 200 chiều. Cỡ này dùng cho các mô hình RNN đơn nhiệm; với CafeBERT, đầu phân loại cỡ nhỏ có 1.658.616 tham số. Cỡ lớn có kích thước ẩn 256 mỗi chiều và 64 kênh, nên vectơ ghép có 256 chiều. Cỡ lớn dùng cho năm mô hình đa nhiệm ở Bảng 4.8.
 
 ### 4.2.3. Mô hình đa nhiệm
@@ -319,10 +319,6 @@ Mô hình đa nhiệm dùng một thân chung cho hai đầu ra. Với thân Den
 
 Với CafeBERT, mô hình đa nhiệm thân Dense có 332.433 tham số, và mô hình chốt có 4.928.401 tham số. Phần mất mát lương được nhân hệ số α = 5 (công thức 2.1). Mỗi đầu ra giữ checkpoint ở epoch tốt nhất của riêng nó trên dev. Với mô hình chốt, đầu ngành tốt nhất ở epoch 19 theo macro-F1, đầu lương ở epoch 78 theo MAE; mô hình chạy đủ 80 epoch.
 
-![Hình 4.2](../figures/07-mtl-rnn.png)
-
-**Hình 4.2: Mô hình chốt: CafeBERT đóng băng, thân RNN dùng chung và hai đầu ra**
-
 ## 4.3. Môi trường thực nghiệm
 
 Mô hình chốt được huấn luyện trên GPU RTX 5080 16 GB, RAM 61 GB, với Python 3.12 và PyTorch 2.14.1. Quá trình huấn luyện mất 12.715,6 giây, khoảng 3 giờ 32 phút. Các mô hình RNN dùng để so sánh cũng được huấn luyện trên GPU, mỗi mô hình chạy một lần.
@@ -330,6 +326,10 @@ Mô hình chốt được huấn luyện trên GPU RTX 5080 16 GB, RAM 61 GB, v�
 Đầu Dense chạy trên máy có GPU RTX 5060. Văn bản được mã hóa trên GPU, còn đầu Dense huấn luyện trên CPU của máy đó, mỗi lần chạy mất 4,7–30,8 giây.
 
 Trước khi chấm test, mọi mô hình được chấm lại trên dev, và kết quả khớp với lần chấm lúc huấn luyện, sai lệch dưới 0,001.
+
+![Hình 4.2](../figures/07-mtl-rnn.png)
+
+**Hình 4.2: Mô hình chốt: CafeBERT đóng băng, thân RNN dùng chung và hai đầu ra**
 
 ## 4.4. Giai đoạn 1: đầu Dense trên năm bộ mã hóa
 
@@ -522,6 +522,10 @@ Bài toán lương bị giới hạn chủ yếu bởi phương sai (Hình 4.4).
 
 **Hình 4.5: Macro-F1 trên dev của mô hình chốt theo epoch; điểm train chấm tại checkpoint chọn**
 
+Đầu RNN quá khớp theo epoch rõ hơn đầu Dense: mức giảm có trung vị 0,0157 so với 0,0093 (Hình 4.7). Khi chạy lại cùng một cấu hình Dense 5 lần, độ lệch chuẩn macro-F1 chỉ từ 0,0023 đến 0,0068, dưới ngưỡng hòa 0,008. Đây là độ ổn định khi đổi khởi tạo, không phải phương sai khi đổi tập train; mô hình chốt chỉ chạy một lần. Từ dev sang test, macro-F1 giảm 0,016 và MAE tăng 0,37 triệu đồng (mục 4.7.2), nên việc chọn mô hình trên dev không đẩy điểm dev lên rõ rệt.
+
+Tóm lại, bài toán ngành bị giới hạn chủ yếu bởi độ lệch, còn bài toán lương bị giới hạn chủ yếu bởi phương sai. Mục 4.8.2 và 4.8.3 xét lỗi của từng bài toán.
+
 ![Hình 4.6](../figures/bv/bv-11c-mae-theo-epoch.png)
 
 **Hình 4.6: MAE trên dev của mô hình chốt theo epoch; điểm train chấm tại checkpoint chọn**
@@ -529,10 +533,6 @@ Bài toán lương bị giới hạn chủ yếu bởi phương sai (Hình 4.4).
 ![Hình 4.7](../figures/bv/bv-15-giam-sau-epoch-tot-nhat.png)
 
 **Hình 4.7: Mức giảm macro-F1 trên dev từ epoch tốt nhất tới epoch cuối, 65 lần chạy đầu Dense và 15 lần chạy đầu RNN**
-
-Đầu RNN quá khớp theo epoch rõ hơn đầu Dense: mức giảm có trung vị 0,0157 so với 0,0093 (Hình 4.7). Khi chạy lại cùng một cấu hình Dense 5 lần, độ lệch chuẩn macro-F1 chỉ từ 0,0023 đến 0,0068, dưới ngưỡng hòa 0,008. Đây là độ ổn định khi đổi khởi tạo, không phải phương sai khi đổi tập train; mô hình chốt chỉ chạy một lần. Từ dev sang test, macro-F1 giảm 0,016 và MAE tăng 0,37 triệu đồng (mục 4.7.2), nên việc chọn mô hình trên dev không đẩy điểm dev lên rõ rệt.
-
-Tóm lại, bài toán ngành bị giới hạn chủ yếu bởi độ lệch, còn bài toán lương bị giới hạn chủ yếu bởi phương sai. Mục 4.8.2 và 4.8.3 xét lỗi của từng bài toán.
 
 > **Nguồn số liệu:** train: `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics_train.json`
 > (`scripts/score_train_mtl.py`, 2026-12-11); dev, test: `metrics.json`, `metrics_test.json` cùng thư mục; độ lệch,
@@ -569,10 +569,6 @@ Cỡ lớp không quyết định ngành nào bị đoán kém. Hai ngành nhỏ
 
 Hình 4.8 cho ma trận nhầm lẫn đầy đủ trên dev. Mỗi ô ghi số tin; màu càng đậm khi tỷ lệ của ô trong hàng ngành thật càng lớn.
 
-![Hình 4.8](../figures/bv/bv-14-ma-tran-nham-lan.png)
-
-**Hình 4.8: Ma trận nhầm lẫn của mô hình chốt trên dev (2.422 tin)**
-
 **Bảng 4.13: Năm cặp ngành có nhiều nhóm tin xung đột nhãn nhất trong train và số lỗi của cặp đó trên dev**
 
 | Cặp ngành | Lỗi trên dev (hai chiều) | Nhóm tin xung đột trong train |
@@ -584,6 +580,10 @@ Hình 4.8 cho ma trận nhầm lẫn đầy đủ trên dev. Mỗi ô ghi số t
 | Kinh doanh – bán hàng ↔ sản xuất – lao động phổ thông | 21 + 23 | 26 |
 
 Năm cặp này chiếm 256 lỗi, tức 32,8 %. Nhóm tin xung đột là các tin giống hệt nhau trên chuỗi 11 cột mà mô hình đọc nhưng mang nhãn khác nhau. Train có 507 nhóm như vậy, gồm 1.034 tin, tức 4,7 % số tin train.
+
+![Hình 4.8](../figures/bv/bv-14-ma-tran-nham-lan.png)
+
+**Hình 4.8: Ma trận nhầm lẫn của mô hình chốt trên dev (2.422 tin)**
 
 ![Hình 4.9](../figures/bv/bv-16b-ty-le-loi-xung-dot.png)
 
