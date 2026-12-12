@@ -94,3 +94,10 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   second baseline = dò tuyến tính in 1.6 and 1.8; typo "Giai đo2ạn"; only nhãn mềm in 1.8; "5 lần chạy";
   third contribution states 3,2 % and the 0,8133 ceiling. Repo Ch.1 (old 9-section layout) rebuilt from the Doc:
   10 sections, 34 paragraphs match. Note: AGENTS.md Rule 11 still points objectives to "§1.2" (now §1.6).
+- 2026-12-12 — /kiem-tra-van chương 5: 9 findings, all applied on the Doc and the repo (author approved):
+  5.1.1 paragraphs on model choice and baselines cut to one sentence each (pointers to 4.5.2, Bảng 4.11);
+  Bảng 5.1 row (4) now dò tuyến tính (+0,0482 macro-F1, −0,72 triệu MAE, mục 4.7.3) instead of the unsourced
+  0,0129 vs Dense; row (2) notes BamiBERT ties CafeBERT on the RNN head; masking wording as in 3.2.2/4.8.3;
+  two limitation pointers 5.1.1 → 4.8.1; VietJobs-37K crosswalk sentence dropped from the salary limitation;
+  future-work item 8 no longer repeats 1,051/3,480. Doc re-exported: no old string left; Ch.5 Doc vs repo,
+  43 paragraphs match. Doc comment "format lại" on the chapter title left for the author.
