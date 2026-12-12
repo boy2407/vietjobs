@@ -43,3 +43,4 @@ own rows, status and log; status is authoritative **in the sheet**.
 | 047 | Chấm mô hình chốt trên train cho mục 4.8.3 ([sheet](047-cham-train-bias-variance.md)) | doing (đã có số train; còn viết lại 4.8.3) | Claude (main session) | 2026-12-11 |
 | 048 | Bỏ phần PHỤ LỤC khỏi Doc và repo ([sheet](048-bo-phu-luc.md)) | done | Claude (main session) | 2026-12-11 |
 | 049 | Dàn ý và viết lại Chương 5 theo gợi ý tim-y, đồng bộ Doc ([sheet](049-viet-lai-chuong-5.md)) | done | Claude (main session) | 2026-12-11 |
+| 050 | Viết lại mốc trần do nhãn ở 4.6, 4.8.1 và câu kéo theo ([sheet](050-tran-nhan-4-6-4-8-1.md)) | doing (chờ tác giả duyệt nháp) | Claude (main session) | 2026-12-13 |
