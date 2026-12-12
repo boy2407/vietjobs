@@ -116,3 +116,6 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   Cost: pages 52, 54, 55, 57 end with blank space. Table cells re-set to START via the API, but the PDF still
   stretches wrapped cell text (Bảng 4.1, 4.11, 4.12, 4.13): needs Ctrl+Shift+L in the Docs UI. Seen in passing:
   Bảng 3.5 header cells too narrow ("Phân vị 95 %" breaks mid-word); Bảng 3.4 header row not pinned.
+- 2026-12-12 — Ch.3 tables (author approved): Bảng 3.4 header row pinned (it still spans pages 35–36, header now
+  repeats); Bảng 3.5 column widths reset (74/50/44/48/44/60/58/59 pt, same 437 pt total) and header row centred,
+  so no word breaks mid-word any more ("CafeBERT", "Phân vị"). PDF re-exported (82 pages), pages 35–36, 40 viewed.
