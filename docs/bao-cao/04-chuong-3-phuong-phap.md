@@ -106,11 +106,11 @@ Mọi con số trong mục này đo trên bộ dữ liệu đã làm sạch, g�
 
 Hình 3.1 cho số tin của 16 nhóm ngành. Lớp lớn nhất là kinh doanh – bán hàng với 5.286 tin, lớp nhỏ nhất là nông nghiệp – năng lượng – môi trường với 183 tin, tỷ lệ lệch 28,9:1. Bốn lớp lớn nhất chiếm 55,5 % dữ liệu, bốn lớp nhỏ nhất chỉ 4,0 %.
 
+Vì các lớp lệch mạnh như vậy, độ đo chính của bài toán phân loại là macro-F1, và hàm mất mát có trọng số lớp (mục 2.3.1).
+
 ![Hình 3.1](../figures/eda/eda-v3-01-lech-lop.png)
 
 **Hình 3.1: Số tin của 16 nhóm ngành nghề (30.279 tin)**
-
-Vì các lớp lệch mạnh như vậy, độ đo chính của bài toán phân loại là macro-F1, và hàm mất mát có trọng số lớp (mục 2.3.1).
 
 ### 3.3.2. Phân bố mức lương
 
