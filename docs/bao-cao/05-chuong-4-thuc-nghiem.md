@@ -317,6 +317,10 @@ Bộ mã hóa không được huấn luyện, nên chỉ các lớp này đượ
 
 Mô hình đa nhiệm dùng một thân chung cho hai đầu ra. Với thân Dense, phần chung là LayerNorm và lớp 256 nơ-ron; mỗi đầu ra có lớp 128 nơ-ron và lớp ra riêng (Hình 4.1b). Với thân RNN, phần chung là bước 1 đến bước 4 ở mục 4.2.2; mỗi đầu ra có bước 5 riêng. Hình 4.2 vẽ mô hình chốt theo cách này.
 
+![Hình 4.2](../figures/07-mtl-rnn.png)
+
+**Hình 4.2: Mô hình chốt: CafeBERT đóng băng, thân RNN dùng chung và hai đầu ra**
+
 Với CafeBERT, mô hình đa nhiệm thân Dense có 332.433 tham số, và mô hình chốt có 4.928.401 tham số. Phần mất mát lương được nhân hệ số α = 5 (công thức 2.1). Mỗi đầu ra giữ checkpoint ở epoch tốt nhất của riêng nó trên dev. Với mô hình chốt, đầu ngành tốt nhất ở epoch 19 theo macro-F1, đầu lương ở epoch 78 theo MAE; mô hình chạy đủ 80 epoch.
 
 ## 4.3. Môi trường thực nghiệm
@@ -326,10 +330,6 @@ Mô hình chốt được huấn luyện trên GPU RTX 5080 16 GB, RAM 61 GB, v�
 Đầu Dense chạy trên máy có GPU RTX 5060. Văn bản được mã hóa trên GPU, còn đầu Dense huấn luyện trên CPU của máy đó, mỗi lần chạy mất 4,7–30,8 giây.
 
 Trước khi chấm test, mọi mô hình được chấm lại trên dev, và kết quả khớp với lần chấm lúc huấn luyện, sai lệch dưới 0,001.
-
-![Hình 4.2](../figures/07-mtl-rnn.png)
-
-**Hình 4.2: Mô hình chốt: CafeBERT đóng băng, thân RNN dùng chung và hai đầu ra**
 
 ## 4.4. Giai đoạn 1: đầu Dense trên năm bộ mã hóa
 
@@ -502,13 +502,13 @@ Mục này trả lời ba câu hỏi theo thứ tự: phần sai còn lại củ
 
 Mục 2.4.2 chia phần sai của mô hình thành độ lệch và phương sai. Ở đây hai đại lượng được đo bằng khoảng cách, theo cách của Andrew Ng [26]: độ lệch là khoảng từ mốc tham chiếu tới điểm trên train, phương sai là khoảng từ điểm trên train tới điểm trên dev. Để có điểm trên train, đề tài chấm lại mô hình chốt trên 21.801 tin train, tại đúng hai checkpoint đã chọn theo dev.
 
-![Hình 4.3](../figures/bv/bv-12a-macro-f1-train-dev-test.png)
-
-**Hình 4.3: Macro-F1 của mô hình chốt trên train, dev, test so với mốc tham chiếu (train) và hai mốc cơ sở (dev)**
-
 Bài toán ngành bị giới hạn chủ yếu bởi độ lệch (Hình 4.3). Mốc tham chiếu là cách đoán nhãn đa số ở mục 4.6. Tính theo accuracy, mô hình chốt trên train đạt 0,6805, thiếu 0,1275 so với trần 0,8079, trong khi khoảng train–dev chỉ 0,0029. Tính theo macro-F1 (Hình 4.3), mô hình thiếu 0,1157 so với 0,8133, gấp đôi khoảng train–dev 0,0550. Hai độ đo cho cùng một kết luận.
 
 Mốc này là trần do nhãn không nhất quán, không phải mức sai tối thiểu thật của bài toán. Mốc được tính trên train và coi mọi tin không trùng nội dung là đoán đúng được. Trần thật vì vậy có thể thấp hơn mốc, và khoảng cách tới mốc có thể lớn hơn phần độ lệch thật. Ngoài ra, mốc chỉ gom theo ba cột chính, trong khi mô hình chốt đọc thêm tám trường phụ (mục 3.2.2), nên với mô hình chốt mốc chỉ là tham chiếu gần đúng.
+
+![Hình 4.3](../figures/bv/bv-12a-macro-f1-train-dev-test.png)
+
+**Hình 4.3: Macro-F1 của mô hình chốt trên train, dev, test so với mốc tham chiếu (train) và hai mốc cơ sở (dev)**
 
 ![Hình 4.4](../figures/bv/bv-12b-mae-train-dev-test.png)
 
@@ -639,13 +639,13 @@ Trên bộ này, mô hình chốt đạt macro-F1 0,6291 nhưng MAE tăng lên 5
 
 Mức đoán thấp ở lương cao trên bộ này lớn hơn trên dev. Với tin từ 30 đến 50 triệu đồng, lương đoán thấp hơn lương thật trung bình 16,28 triệu (dev: 9,57). Với 117 tin từ 50 triệu đồng, mức đoán thấp trung bình là 40,99 triệu.
 
-Để xem từng tin, đề tài rút ngẫu nhiên 1.000 trong 2.814 tin có nhãn ngành. Trong mẫu này, 75 tin có lương trên 30 triệu đồng, nhưng mô hình chỉ đoán lương trên 30 triệu đồng ở 13 tin (Hình 4.11). Với ngành, nhân sự – hành chính là ngành đông nhất của mẫu (185 tin); mô hình đoán đúng 64 tin và đoán sang giáo dục – đào tạo 69 tin (Hình 4.12).
-
-Bộ dữ liệu này chỉ dùng để nêu giới hạn của mô hình, không dùng để chọn mô hình.
-
 ![Hình 4.11](../figures/bv/bv-17b-luong-that-du-doan-ngoai-1k.png)
 
 **Hình 4.11: Lương thật và lương đoán của mô hình chốt trên mẫu 1.000 tin VietJobs-37K, xếp theo lương thật**
+
+Để xem từng tin, đề tài rút ngẫu nhiên 1.000 trong 2.814 tin có nhãn ngành. Trong mẫu này, 75 tin có lương trên 30 triệu đồng, nhưng mô hình chỉ đoán lương trên 30 triệu đồng ở 13 tin (Hình 4.11). Với ngành, nhân sự – hành chính là ngành đông nhất của mẫu (185 tin); mô hình đoán đúng 64 tin và đoán sang giáo dục – đào tạo 69 tin (Hình 4.12).
+
+Bộ dữ liệu này chỉ dùng để nêu giới hạn của mô hình, không dùng để chọn mô hình.
 
 ![Hình 4.12](../figures/bv/bv-18-ma-tran-nham-lan-ngoai-1k.png)
 
