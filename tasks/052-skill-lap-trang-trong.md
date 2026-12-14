@@ -1,4 +1,4 @@
-# 051 — Skill `lap-trang-trong`: lấp trang trống trên Doc khóa luận
+# 052 — Skill `lap-trang-trong`: lấp trang trống trên Doc khóa luận
 
 ## Goal
 Tác giả thấy nhiều trang giữa chương trống nhiều trong trình soạn Google Docs (trang in 24, 26, 36, 37, 38, 39, 47, 48, 51). Làm skill đo trang trống đúng như trình soạn và sửa với ít thay đổi nội dung nhất; viết lại hoặc rút gọn đoạn văn chỉ khi tác giả duyệt từng đoạn.
