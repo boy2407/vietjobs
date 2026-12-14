@@ -127,3 +127,10 @@ Mục tiêu: Chương 4 trên Doc chỉ có đề mục. Tác giả yêu cầu (
   in the Doc through a temporary Drive share, share removed and verified. Layout script: no table splits anywhere,
   82 pages. Still for the author in the Docs UI: stretched cell text (Bảng 3.2, 3.6, 3.7, 4.1, 4.11–4.13),
   refresh DANH MỤC HÌNH/BẢNG.
+- 2026-12-14 — TÓM TẮT KHÓA LUẬN cut to one page (author approved): 414 → 329 words; dropped the repeated 71,5 %;
+  fixed three mismatches with the chapters (split was described as "theo nhóm tin đăng lại" — 3.2.3 stratifies by
+  ngành; second baseline = dò tuyến tính; masking applies to the model input, not only the salary model); MAE
+  written 3,480 / 3,847 / 5,994 / 5,586 as in Ch.4. Written to the Doc with the red phrase kept; PDF page 13
+  holds the whole abstract with "Từ khóa", Ch.1 starts on page 14. Repo 01-phan-dau.md: stale abstract replaced
+  by the Doc text (5 paragraphs match). Noted: the page breaks set on 2026-12-12 (3.3.2, 4.4.2, 4.5, 4.5.2, 4.7,
+  Bảng 4.2/4.14 captions) are no longer in the Doc — not touched; the Doc is now 78 pages.
