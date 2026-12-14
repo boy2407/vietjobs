@@ -46,4 +46,5 @@ own rows, status and log; status is authoritative **in the sheet**.
 | 050 | Viết lại mốc trần do nhãn ở 4.6, 4.8.1 và câu kéo theo ([sheet](050-tran-nhan-4-6-4-8-1.md)) | done | Claude (main session) | 2026-12-13 |
 | 051 | Chia mục 5.2 Hạn chế thành bốn tiểu mục, cập nhật MỤC LỤC ([sheet](051-chia-muc-5-2.md)) | done | Claude (main session) | 2026-12-14 |
 | 053 | Rút gọn 2.3.1, 2.3.2 và thêm công thức ([sheet](053-rut-gon-2-3.md)) | done (đã ghi lên Doc, đọc lại khớp repo) | Claude (main session) | 2026-12-14 |
+| 055 | Viết lại Chương 5 ngắn gọn, dễ đọc ([sheet](055-chuong-5-ngan-gon.md)) | done (đã ghi Doc, đối chiếu khớp) | Claude (main session) | 2026-12-14 |
 | 052 | Skill `lap-trang-trong`: đo trang trống trong trình soạn Docs, dời/đổi cỡ hình, rút gọn đoạn khi tác giả duyệt ([sheet](052-skill-lap-trang-trong.md)) | doing | Claude (main session) | 2026-12-14 |
