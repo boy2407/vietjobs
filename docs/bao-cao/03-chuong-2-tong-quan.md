@@ -73,25 +73,44 @@ Hàm mất mát là con số đo mô hình đoán sai nhiều hay ít. Mô hình
 
 ### 2.3.1. Phân loại ngành: Cross-Entropy và trọng số lớp
 
-Với mỗi tin, mô hình chia xác suất cho 16 ngành. Cross-Entropy phạt theo xác suất mô hình dành cho ngành ghi trên tin: xác suất càng thấp thì phạt càng nặng, và nặng lên rất nhanh. Nếu mô hình chỉ tin 10 % vào ngành đúng, mức phạt là 2,303. Mức này gấp 21,9 lần so với khi tin 90 %.
+Mô hình đoán xác suất cho từng ngành. Nếu p là xác suất nó dành cho ngành đúng, mức phạt là:
 
-Vấn đề. Trong 21.801 tin huấn luyện, ngành kinh doanh có 3.606 tin, còn ngành nông nghiệp chỉ có 118 tin, ít hơn 30,6 lần. Khi mỗi tin được tính như nhau, ngành đông tin chiếm phần lớn tổng lỗi, nên mô hình nghiêng về các ngành đông.
+![Công thức (2.2)](cong-thuc-2-3-binh-dan/cong-thuc-2-2-cross-entropy.png)        (2.2)
 
-Đề tài nhân mức phạt của mỗi tin với trọng số của ngành chứa tin đó. Ngành càng ít tin thì trọng số càng lớn. Trọng số không tính thẳng theo số tin mà theo số mẫu hiệu dụng: các tin cùng ngành lặp lại thông tin của nhau, giống hỏi 100 người cùng một nhóm thì nhiều câu trả lời trùng nhau, nên thêm tin thì thông tin mới tăng chậm dần. Khi hệ số bằng 0,999 thì 118 tin nông nghiệp có giá trị như 111,4 tin, còn 3.606 tin kinh doanh chỉ như 972,9 tin. Một tin nông nghiệp nhận trọng số 6,405. Một tin kinh doanh nhận 0,733. Chênh lệch ảnh hưởng giữa hai ngành giảm từ 30,6 lần xuống 3,5 lần. Các trọng số được chia cho mức trung bình để tổng mức phạt giữ nguyên độ lớn.
+Đoán đúng chắc chắn (p gần 1) thì gần như không bị phạt; đoán ngành đúng chỉ 10 % thì bị phạt
+gấp 21,9 lần so với 90 %.
 
-Ngành nghề chồng lấn nhau: người mã hóa nghề chuyên nghiệp cũng chỉ đồng ý với nhau khoảng 51 % ở mức chi tiết [20], và nhãn gốc của VietJobs được gán không nhất quán [13]. Vì vậy đề tài dùng làm mịn nhãn (label smoothing) với hệ số 0,05: mô hình không được dạy chắc chắn 100 % vào ngành ghi trên tin. 5 % xác suất được chia đều cho cả 16 ngành, nên ngành ghi trên tin giữ 1 − 0,05 + 0,05/16 = 95,3125 %. Mô hình vẫn ưu tiên ngành ghi trên tin, nhưng không bị phạt nặng khi dành một ít xác suất cho ngành gần nghĩa. Đề tài còn thử nhãn mềm: các tin trong train trùng nhau ở ba cột chính học theo tỷ lệ các ngành của cả nhóm, thay vì một ngành duy nhất. Cách này không được dùng; kết quả ở mục 4.6.
+Trọng số lớp. Ngành kinh doanh có 3.606 tin train, ngành nông nghiệp chỉ 118 tin. Để mô hình
+không bỏ quên ngành ít tin, mỗi tin được nhân thêm trọng số w của ngành nó: ngành càng ít tin,
+w càng lớn (n là số tin của ngành):
+
+![Công thức (2.3)](cong-thuc-2-3-binh-dan/cong-thuc-2-3-trong-so-lop.png)        (2.3)
+
+Kết quả: một tin nông nghiệp nặng 6,405 còn một tin kinh doanh chỉ 0,733.
+
+Làm mịn nhãn. Nhãn ngành không hoàn toàn đúng: chính người mã hóa nghề chuyên nghiệp chỉ đồng
+ý với nhau khoảng 51 % [20], và nhãn VietJobs được gán không nhất quán [13]. Vì vậy mô hình được
+dạy tin 95,3 % vào ngành ghi trên tin, phần còn lại chia đều cho các ngành:
+
+![Công thức (2.4)](cong-thuc-2-3-binh-dan/cong-thuc-2-4-lam-min-nhan.png)        (2.4)
 
 ### 2.3.2. Dự đoán lương: SmoothL1 và trọng số theo khoảng lương
 
-Phần lớn tin có mức lương vừa phải, còn số ít tin có lương rất cao kéo dài phân bố về bên phải. Mức lệch này đo bằng hệ số lệch (skewness); hệ số bằng 0 nghĩa là phân bố cân đối hai bên. Trên dữ liệu đã làm sạch, hệ số lệch của lương là 12,15 (mục 3.3.2).
+Vài tin có lương rất cao làm phân bố lương lệch hẳn về một phía (mục 3.3.2). Vì vậy lương được đổi
+sang thang logarit, để "gấp đôi" luôn cách nhau như nhau, dù là 10 lên 20 triệu hay 50 lên 100 triệu:
 
-Trước khi học, lương được đổi sang thang logarit. Thang này so lương theo "gấp mấy lần" thay vì "hơn bao nhiêu tiền": từ 10 lên 20 triệu và từ 50 lên 100 triệu đều là gấp đôi, nên trên thang mới hai khoảng này gần bằng nhau (0,65 và 0,68). Hệ số lệch của lương giảm từ 12,15 xuống 0,04. Khi báo kết quả, dự đoán được đổi ngược về triệu đồng.
+![Công thức (2.5)](cong-thuc-2-3-binh-dan/cong-thuc-2-5-logarit.png)        (2.5)
 
-SmoothL1 đo khoảng cách giữa lương đoán và lương thật trên thang logarit. Đây là một dạng của hàm mất mát Huber [8]. Khi sai lệch nhỏ hơn ngưỡng 0,1 thì mức phạt tăng theo bình phương, nên mô hình được tinh chỉnh kỹ ở gần đáp án. Khi sai lệch vượt ngưỡng, mức phạt chỉ tăng đều theo độ lớn sai lệch, nên vài tin bị đoán lệch rất xa không chi phối việc học. Khi sai lệch tăng từ 0,5 lên 2 thì phạt bình phương tăng 16 lần, còn SmoothL1 chỉ tăng 4,3 lần.
+Sai lệch d giữa lương đoán và lương thật được phạt bằng SmoothL1, một dạng hàm Huber [8]:
 
-Trọng số theo khoảng lương. Số tin cũng chênh lệch giữa các mức lương. Đề tài chia lương thành bảy khoảng theo các mốc 6; 10; 15; 20; 30 và 50 triệu đồng, rồi tính trọng số mỗi khoảng theo cùng cách với trọng số ngành ở mục 2.3.1. Với cùng một sai lệch, một tin ở khoảng ít tin nhất (từ 50 triệu trở lên) được tính nặng gấp 4,24 lần một tin ở khoảng đông tin nhất (10 đến dưới 15 triệu). Trọng số của từng khoảng nằm ở Bảng 4.2.
+![Công thức (2.6)](cong-thuc-2-3-binh-dan/cong-thuc-2-6-smoothl1.png)        (2.6)
 
-Phần mất mát ngành và phần mất mát lương được cộng lại theo công thức (2.1) ở mục 2.2.3.
+Sai ít thì phạt theo bình phương, để mô hình chỉnh kỹ gần đáp án. Sai nhiều thì phạt tăng đều, để
+vài tin lệch xa không kéo cả mô hình theo.
+
+Trọng số theo khoảng lương. Lương được chia bảy khoảng (mốc 6; 10; 15; 20; 30 và 50 triệu), và
+khoảng ít tin được nhân trọng số lớn hơn theo cùng công thức (2.3) (Bảng 4.2). Phần phạt ngành và
+phần phạt lương được cộng lại theo (2.1).
 
 ## 2.4. Đánh giá và chẩn đoán mô hình
 
