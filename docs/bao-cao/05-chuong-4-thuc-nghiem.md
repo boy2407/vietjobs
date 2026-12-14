@@ -518,11 +518,11 @@ Bài toán lương bị giới hạn chủ yếu bởi phương sai (Hình 4.4).
 
 Đầu ngành bắt đầu quá khớp sau epoch 19 (Hình 4.5). Từ đó tới epoch 80, macro-F1 trên dev giảm từ 0,6425 xuống 0,6161, trong khi mất mát phân loại trên train vẫn giảm từ 1,277 xuống 0,891. Đầu lương vẫn cải thiện trên dev tới epoch 78 (Hình 4.6). Vì hai đầu tốt nhất ở hai thời điểm khác nhau, đề tài giữ checkpoint riêng cho từng đầu (mục 4.2.3). Khoảng train–dev của lương vì vậy không do học quá lâu.
 
+Đầu RNN quá khớp theo epoch rõ hơn đầu Dense: mức giảm có trung vị 0,0157 so với 0,0093 (Hình 4.7). Khi chạy lại cùng một cấu hình Dense 5 lần, độ lệch chuẩn macro-F1 chỉ từ 0,0023 đến 0,0068, dưới ngưỡng hòa 0,008. Đây là độ ổn định khi đổi khởi tạo, không phải phương sai khi đổi tập train; mô hình chốt chỉ chạy một lần. Từ dev sang test, macro-F1 giảm 0,016 và MAE tăng 0,37 triệu đồng (mục 4.7.2), nên việc chọn mô hình trên dev không đẩy điểm dev lên rõ rệt.
+
 ![Hình 4.5](../figures/bv/bv-11b-macro-f1-theo-epoch.png)
 
 **Hình 4.5: Macro-F1 trên dev của mô hình chốt theo epoch; điểm train chấm tại checkpoint chọn**
-
-Đầu RNN quá khớp theo epoch rõ hơn đầu Dense: mức giảm có trung vị 0,0157 so với 0,0093 (Hình 4.7). Khi chạy lại cùng một cấu hình Dense 5 lần, độ lệch chuẩn macro-F1 chỉ từ 0,0023 đến 0,0068, dưới ngưỡng hòa 0,008. Đây là độ ổn định khi đổi khởi tạo, không phải phương sai khi đổi tập train; mô hình chốt chỉ chạy một lần. Từ dev sang test, macro-F1 giảm 0,016 và MAE tăng 0,37 triệu đồng (mục 4.7.2), nên việc chọn mô hình trên dev không đẩy điểm dev lên rõ rệt.
 
 Tóm lại, bài toán ngành bị giới hạn chủ yếu bởi độ lệch, còn bài toán lương bị giới hạn chủ yếu bởi phương sai. Mục 4.8.2 và 4.8.3 xét lỗi của từng bài toán.
 
@@ -585,11 +585,11 @@ Năm cặp này chiếm 256 lỗi, tức 32,8 %. Nhóm tin xung đột là các 
 
 **Hình 4.8: Ma trận nhầm lẫn của mô hình chốt trên dev (2.422 tin)**
 
+62 trong 120 cặp ngành có ít nhất một nhóm tin xung đột, và 733 trên 781 lỗi (93,9 %) nằm ở các cặp này (Hình 4.9). Vì hơn một nửa số cặp ngành được tính, con số này cho thấy lỗi đi cùng nhãn không nhất quán, chưa chứng minh nhãn là nguyên nhân của từng lỗi.
+
 ![Hình 4.9](../figures/bv/bv-16b-ty-le-loi-xung-dot.png)
 
 **Hình 4.9: Số lỗi phân loại trên dev thuộc và không thuộc các cặp ngành có tin xung đột nhãn trong train**
-
-62 trong 120 cặp ngành có ít nhất một nhóm tin xung đột, và 733 trên 781 lỗi (93,9 %) nằm ở các cặp này (Hình 4.9). Vì hơn một nửa số cặp ngành được tính, con số này cho thấy lỗi đi cùng nhãn không nhất quán, chưa chứng minh nhãn là nguyên nhân của từng lỗi.
 
 48 lỗi còn lại rải trên 30 cặp ngành, nhiều nhất 6 lỗi một cặp. Đọc tiêu đề của 48 tin này thấy ba kiểu lỗi; ba kiểu này chưa được đếm. Kiểu thứ nhất là nhãn đi theo ngành của doanh nghiệp, còn mô hình đoán theo công việc: tin "Data Engineer" mang nhãn tài chính – kế toán và được đoán là công nghệ thông tin. Kiểu thứ hai là tin kiểm thử phần mềm bị đoán sang sản xuất – cơ khí. Kiểu thứ ba là tin bán hàng thuộc một ngành cụ thể bị đoán sang ngành khác.
 

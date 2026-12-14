@@ -14,7 +14,7 @@ await (async () => {
   if (!first) return 'FAIL: no .kix-page-paginated';
   const pageH = first.offsetHeight;
   scroller.scrollTop = 0; await sleep(400);
-  const tops = [...document.querySelectorAll('.kix-page-paginated')].map(p => p.offsetTop);
+  const tops = [...document.querySelectorAll('.kix-page-paginated')].map(p => p.offsetTop).sort((a, b) => a - b);
   const step = tops.length > 1 ? tops[1] - tops[0] : pageH + 10;
   const n = Math.round(scroller.scrollHeight / step);
   const rows = [];

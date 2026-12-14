@@ -138,6 +138,8 @@ Vì có đuôi dài bên phải, phân bố lương lệch mạnh, hệ số l�
 
 Ngành nói rất ít về lương (Hình 3.4). Trung vị lương của các ngành chỉ trải từ 11 triệu (nhóm nghề khác) đến 17 triệu (công nghệ thông tin), và hộp tứ phân vị của các ngành chồng lên nhau gần hết. Phân rã phương sai của log-lương theo 16 ngành cho eta² = 0,032, tức ngành chỉ giải thích 3,2 % biến thiên của lương.
 
+Kinh nghiệm nói nhiều hơn (Hình 3.5). Trung vị lương tăng đều theo số năm kinh nghiệm yêu cầu, từ 11 triệu ở tin không yêu cầu kinh nghiệm lên 25 triệu ở tin yêu cầu trên 3 năm. Sáu nhóm kinh nghiệm giải thích 19,9 % biến thiên của log-lương, gấp 6,2 lần ngành; hệ số tương quan hạng Spearman giữa số tháng kinh nghiệm và lương là 0,45.
+
 ![Hình 3.2](../figures/eda/eda-v3-02a-luong-thang-tho.png)
 
 **Hình 3.2: Phân bố lương trên thang thô (30.279 tin; trục cắt ở 80 triệu để dễ nhìn)**
@@ -149,8 +151,6 @@ Ngành nói rất ít về lương (Hình 3.4). Trung vị lương của các ng
 ![Hình 3.4](../figures/eda/eda-v3-03-luong-theo-nganh.png)
 
 **Hình 3.4: Lương theo ngành (30.279 tin; hộp là khoảng tứ phân vị, vạch giữa là trung vị, không vẽ điểm ngoại lai)**
-
-Kinh nghiệm nói nhiều hơn (Hình 3.5). Trung vị lương tăng đều theo số năm kinh nghiệm yêu cầu, từ 11 triệu ở tin không yêu cầu kinh nghiệm lên 25 triệu ở tin yêu cầu trên 3 năm. Sáu nhóm kinh nghiệm giải thích 19,9 % biến thiên của log-lương, gấp 6,2 lần ngành; hệ số tương quan hạng Spearman giữa số tháng kinh nghiệm và lương là 0,45.
 
 ![Hình 3.5](../figures/eda/eda-v3-04-luong-theo-kinh-nghiem.png)
 

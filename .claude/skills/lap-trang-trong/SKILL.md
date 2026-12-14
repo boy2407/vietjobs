@@ -28,6 +28,10 @@ only. The final file is Word, which paginates differently again: say so in every
    If it returns `FAIL…` or `null` rows, scroll to the page and judge a screenshot by eye.
    Spot-check the worst page on a screenshot every run.
 
+   To re-measure without pasting the file again, define it once per page load as
+   `window.__m = async () => {…}` (the file body) and call `await window.__m()`; the
+   viewer picks up edits live within a few seconds, a reload drops the function.
+
    A **gap** is a page more than **10 %** blank. Not gaps: front matter, the last page of a
    chapter, and a page whose next page starts with "Chương n.".
 
@@ -58,7 +62,13 @@ only. The final file is Word, which paginates differently again: say so in every
    removes any list bullet the moved figure would inherit (that bug once printed "6." and
    "7. Hình 4.1").
 
-   After each change, **reload the browser tab** (the viewer may lag) and run step 2 again.
+   After each change, wait a few seconds and run step 2 again. If a move makes a later
+   page worse, move the figure back (`fig-down`/`fig-up` to its old neighbour) and record
+   that the gap cannot be closed by layout.
+
+   A page that turns **100 % blank right before "Chương n."** is an empty paragraph before
+   the chapter heading spilling onto its own page (the heading already breaks the page):
+   delete that empty paragraph with a revision-pinned `deleteContentRange`.
 
 5. **Text changes (option 6) — only with approval.** For each paragraph, show the author:
    the page, the current text, the proposed text, and how many lines it saves. Rules:
