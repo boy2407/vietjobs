@@ -286,7 +286,7 @@ Hàm mất mát của bài toán ngành là Cross-Entropy có trọng số lớp
 
 ### 4.2.1. Đầu Dense
 
-Đầu Dense nhận một vectơ duy nhất cho mỗi tin. Vectơ này là trung bình vectơ của mọi token trong mọi đoạn của tin (mục 2.1.4). Vectơ có 1.024 chiều với CafeBERT và 768 chiều với bốn bộ mã hóa còn lại. Trước khi vào mạng, mỗi chiều được chuẩn hóa về trung bình 0 và độ lệch chuẩn 1; trung bình và độ lệch chuẩn tính trên train.
+Đầu Dense nhận một vectơ cho mỗi tin: trung bình vectơ của mọi token trong mọi đoạn (mục 2.1.4), có 1.024 chiều với CafeBERT và 768 chiều với bốn bộ mã hóa còn lại. Trước khi vào mạng, mỗi chiều được chuẩn hóa về trung bình 0 và độ lệch chuẩn 1, tính trên train.
 
 Đầu Dense đơn nhiệm gồm bốn lớp, theo thứ tự (Hình 4.1a):
 
@@ -295,11 +295,11 @@ Hàm mất mát của bài toán ngành là Cross-Entropy có trọng số lớp
 3. lớp kết nối đầy đủ 128 nơ-ron, GELU, dropout 0,3;
 4. lớp ra: 16 giá trị cho ngành, hoặc một giá trị là log1p của lương.
 
-Bộ mã hóa không được huấn luyện, nên chỉ các lớp này được cập nhật. Với CafeBERT, đầu phân loại có 299.408 tham số và đầu lương có 297.473 tham số. Mỗi cấu hình chạy 5 lần, huấn luyện trên CPU.
+Bộ mã hóa không được huấn luyện, nên chỉ các lớp này được cập nhật: với CafeBERT, đầu phân loại có 299.408 tham số, đầu lương 297.473. Mỗi cấu hình chạy 5 lần trên CPU.
 
 ### 4.2.2. Đầu RNN
 
-Đầu RNN không đọc một vectơ trung bình mà đọc cả dãy vectơ token. Các đoạn của một tin được nối lại theo đúng thứ tự thành một dãy (mục 2.1.4). Dãy đi qua năm bước, vẽ trong khung "thân RNN dùng chung" và hai đầu ra của Hình 4.2:
+Đầu RNN đọc cả dãy vectơ token thay vì một vectơ trung bình. Các đoạn của tin được nối theo đúng thứ tự thành một dãy (mục 2.1.4), rồi đi qua năm bước, vẽ trong khung "thân RNN dùng chung" và hai đầu ra của Hình 4.2:
 
 1. SpatialDropout 0,2: mỗi lần học, mỗi chiều của vectơ bị tắt với xác suất 0,2, và bị tắt trên mọi token cùng lúc, để mạng không dựa vào vài chiều riêng lẻ;
 2. hai nhánh song song, BiGRU và BiLSTM, mỗi nhánh đọc dãy theo cả hai chiều; phần đệm bị bỏ qua, nên chiều ngược bắt đầu từ token thật cuối cùng;
