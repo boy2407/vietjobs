@@ -87,6 +87,9 @@ at the top of `check_layout.py` copy those values; when §4 changes, change them
 
 ## Fixing
 
+Pages left partly empty (a figure or table pushed to the next page) go to
+[/lap-trang-trong](../lap-trang-trong/SKILL.md), which measures them in the editor.
+
 Only on the user's request, and only through
 [quy-uoc-viet.md](../../../docs/bao-cao/quy-uoc-viet.md) §3 (revision-pinned
 `batchUpdate`, `replaceAllText` when the text is unique). A repeating header row is
