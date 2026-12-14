@@ -114,39 +114,22 @@ TÀI LIỆU THAM KHẢO
 
 ---
 
-## Tóm tắt nội dung khoá luận
+## Tóm tắt khóa luận
 
-Tin tuyển dụng trực tuyến tại Việt Nam được đăng tự do, không theo một chuẩn chung.
-Ngành nghề bị gán sai hoặc để trống, mức lương nhiều khi không được công bố. Khoá
-luận này xây dựng hai mô hình đọc nội dung một tin tuyển dụng tiếng Việt: một mô hình
-dự đoán **nhóm ngành nghề**, một mô hình ước lượng **mức lương**.
+Tin tuyển dụng trực tuyến tại Việt Nam được đăng tự do: nhóm ngành nghề do người đăng tự chọn, và hơn một phần tư số tin không công bố mức lương. Khóa luận xây dựng mô hình học sâu đọc nội dung một tin tuyển dụng tiếng Việt để phân loại nhóm ngành nghề (16 lớp) và ước lượng mức lương (triệu đồng mỗi tháng).
 
-Dữ liệu gồm 48.092 tin thô, sau khi loại trùng còn **47.707 tin** thuộc **16 nhóm
-ngành nghề**, trong đó **71,5 %** tin có công bố mức lương. Dữ liệu được chia theo
-nhóm tin trùng lặp gần chứ không theo dòng, thành ba tập 34.354 / 3.812 / 9.541
-tin, với **0 nhóm nào bị tách qua hai tập**.
+Dữ liệu gồm 48.092 tin thô, còn 47.707 tin sau khi loại trùng khớp hoàn toàn. Sau khi loại 5.220 tin trùng nội dung nhưng khác nhãn ngành và chỉ giữ tin có công bố lương, còn 30.279 tin, chia thành ba tập train / dev / test gồm 21.801 / 2.422 / 6.056 tin. Mọi con số lương trong văn bản được che trước khi đưa vào mô hình để tránh rò rỉ nhãn.
 
-Phương pháp: nội dung tin được đưa qua **PhoBERT** đã tiền huấn luyện để thu vectơ
-ngữ nghĩa 768 chiều, rồi qua hai mạng kết nối đầy đủ riêng — một mạng phân loại 16
-lớp, một mạng hồi quy mức lương trên thang `log1p` chỉ đọc văn bản đã che số lương. Toàn bộ
-được đối chiếu với hai loại mốc cơ sở: mốc ngây thơ không dùng mô hình và mốc dò
-tuyến tính trên chính vectơ đó.
+Tin tuyển dụng được biểu diễn bằng vectơ của các bộ mã hóa tiền huấn luyện được giữ đóng băng. Giai đoạn 1 so sánh đầu Dense trên năm bộ mã hóa PhoBERT, CafeBERT, ViSoBERT, XLM-R và BamiBERT. Giai đoạn 2 dùng đầu RNN (hai nhánh BiGRU và BiLSTM, mỗi nhánh có một lớp tích chập) và mô hình đa nhiệm dùng chung phần thân cho hai bài toán. Mọi lựa chọn dựa trên tập dev, có đối chiếu với mốc không dùng mô hình và với dò tuyến tính trên cùng vectơ.
 
-Trên tập `dev`, mạng hồi quy lương giảm sai số tuyệt đối trung bình từ mốc **5,70
-triệu** xuống **4,13 triệu** đồng/tháng (R² trên thang log 0,515), còn mạng phân loại
-đạt macro-F1 **0,6030** và F1 có trọng số **0,6413**, so với **0,5898** và **0,6271**
-của mốc dò tuyến tính trên cùng bộ vectơ.
+Mô hình chốt là mô hình đa nhiệm gồm bộ mã hóa CafeBERT và phần thân RNN. Trên tập dev, mô hình đạt macro-F1 0,6425 và MAE 3,480 triệu, thấp hơn 37,7 % so với mốc đoán trung vị (5,586 triệu). Trên tập test, hai con số này là 0,6262 và 3,847 triệu. Trên bộ dữ liệu ngoài VietJobs-37K, mô hình đạt macro-F1 0,6291 (2.814 tin) và MAE 5,994 triệu (6.114 tin). Nhãn ngành chỉ giải thích 3,2 % biến thiên của log-lương, nên mô hình lương phải đọc tín hiệu từ chính văn bản.
 
-Một phát hiện quan trọng: **nhãn ngành nghề gần như không nói gì về mức lương** —
-phân rã phương sai cho eta² = **0,032**, tức ngành nghề chỉ giải thích 3,2 % biến
-thiên của log-lương.
+Từ khóa: xử lý ngôn ngữ tự nhiên tiếng Việt, phân loại văn bản, ước lượng mức lương,
+học đa nhiệm, CafeBERT, PhoBERT, tin tuyển dụng.
 
-> **Nguồn số liệu:** `data/processed/manifest.json` · `artifacts/eda/summary.json` ·
-> [04-results.md](../04-results.md) dòng `dl-cat-s2`, `dl-sal-s2`, `probe-cat-s2` ·
-> [05-phan-tich-du-lieu.md §8](../05-phan-tich-du-lieu.md).
-
-Từ khoá: xử lý ngôn ngữ tự nhiên tiếng Việt, phân loại văn bản, hồi quy mức
-lương, PhoBERT, tin tuyển dụng.
+> **Nguồn số liệu:** `artifacts/eda/summary.json` (48.092, 47.707) ·
+> `data/processed/splits-sal17-11c` (30.279; 21.801 / 2.422 / 6.056) · `artifacts/eda/eda-v3.json` (3,2 %) ·
+> `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics.json` và Chương 4 (Bảng 4.10, 4.11, mục 4.9).
 
 ---
 
