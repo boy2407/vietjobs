@@ -166,14 +166,12 @@ def split_bars(series, ylabel, nd, ylim, name, loc: str = "upper right") -> None
 
 def fig2(m, tr, te) -> None:
     floors = load(ART / "eda/floors-sal17-11c.json")
-    ref = load(ART / "eda/t24-ceiling.json")["segmented"]["oracle_macro_f1"]
     split_bars([
         ("Mô hình chốt", INK, {"Train": tr["train"]["metrics_cat"]["f1_macro"], "Dev": m["metrics_cat"]["f1_macro"],
                               "Test": te["metrics_cat"]["f1_macro"]}),
-        ("Mốc tham chiếu (nhãn đa số theo nội dung)", ACCENT, {"Train": ref}),
         ("Dò tuyến tính (CafeBERT)", LIGHT, {"Dev": probe("probe-cafebert-cat-sal17chunk", "macroF1")}),
         ("Luôn đoán lớp đông nhất", BASE, {"Dev": floors["category_majority"]["macro_f1"]}),
-    ], "Macro-F1", 4, (0, 1), "bv-12a-macro-f1-train-dev-test")
+    ], "Macro-F1", 4, (0, 1), "bv-12c-macro-f1-train-dev-test-khong-tran")
     split_bars([
         ("Mô hình chốt", INK, {"Train": tr["train"]["metrics_sal"]["mae_trieu"], "Dev": m["metrics_sal"]["mae_trieu"],
                               "Test": te["metrics_sal"]["mae_trieu"]}),
