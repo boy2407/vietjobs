@@ -1,9 +1,0 @@
-{
-  "same_n_everywhere": true,
-  "ir_plus_ceiling_is_1": true,
-  "A_exp3_reproduces_0.8079": true,
-  "A_seg_unmasked_ir_non_increasing_exp1_4": true,
-  "A_seg_unmasked_groups_non_decreasing_exp1_4": true,
-  "M_model_input_ir_non_increasing_exp1_4": true,
-  "M_model_input_groups_non_decreasing_exp1_4": true
-}
