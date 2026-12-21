@@ -217,7 +217,7 @@ sai trên cùng những tin mơ hồ, nên phép so ghép cặp nhạy hơn hẳ
 > - Đầu Dense, 5 lần chạy: `artifacts/dl-{cat,sal,mtl}-*-dense-sal17{,chunk}-s4{2..6}/metrics.json` (trung bình ± độ lệch chuẩn tính từ các tệp này).
 > - Đầu RNN: `artifacts/dl-{cat,sal,mtl}-*-rnn-sal17chunk{,-h256}-s42/metrics.json`; các dòng tương ứng trong `docs/04-results.md`.
 > - Trọng số khoảng lương: `artifacts/eda/salary-bin-weights-train-v3.json`. Mốc không mô hình: `artifacts/eda/floors-sal17-11c.json`. Dò tuyến tính: dòng `probe-cafebert-{cat,sal}-sal17chunk` trong `docs/04-results.md`.
-> - Nhãn nhiễu: `artifacts/dl-cat-cafebert-dense-sal17chunk-t24{base,soft,sce,gce}-s4{2..6}/metrics.json`; trần do nhãn `artifacts/eda/t24-ceiling.json`; quy tắc và quyết định: `tasks/T24-tran-nhan-11c.md`.
+> - Nhãn nhiễu: `artifacts/dl-cat-cafebert-dense-sal17chunk-t24{base,soft,sce,gce}-s4{2..6}/metrics.json`; quy tắc và quyết định: `tasks/T24-tran-nhan-11c.md`.
 > - Phân tích lỗi: `artifacts/eda/loi-xung-dot-dev.json`, `artifacts/eda/xung-dot-11c.json`, `artifacts/eda/near_dup_dev_score-splits-sal17-11c.json`, `artifacts/eda/near_dup_test-splits-sal17-11c.json`, `artifacts/eda/mask-leak-impact-dev.json`.
 > - VietJobs-37K: `docs/10-danh-gia-ngoai.md` §4.1. Môi trường: `metrics.json` (`env`, `seconds`), `vast/dot-30-t28-cham-test.md`, `tasks/T23-train-lai.md`, `tasks/T28-cham-test-vast.md`. Chọn mô hình: `docs/adr/0001-mo-hinh-chot.md`.
 
@@ -427,7 +427,11 @@ Giai đoạn 2 thay đầu Dense bằng đầu RNN. Mọi số trong mục này 
 
 ## 4.6. Thử nghiệm xử lý nhãn nhiễu
 
-Thử nghiệm dùng CafeBERT, đầu Dense, cắt đoạn, mỗi cách chạy 5 lần trên CPU. Trước khi chạy, đề tài đặt ngưỡng: một cách chỉ được giữ nếu tăng ít nhất 0,01 macro-F1 trung bình so với cách gốc.
+Mục 1.2 cho thấy cùng một kiểu công việc có thể mang các nhãn ngành khác nhau. Thử nghiệm này kiểm tra xem dạy mô hình bằng nhãn mềm, thay cho một nhãn duy nhất, có giúp bài toán phân loại ngành hay không.
+
+Với nhãn mềm, đích học của mỗi tin train không còn là một ngành duy nhất, mà là tỷ lệ các ngành trong nhóm tin train có cùng tiêu đề, mô tả và yêu cầu với nó. Tin không trùng với tin nào, hoặc thuộc nhóm chỉ có một nhãn, giữ nguyên nhãn cũ. Nhãn ghi trên tin không bị sửa; chỉ đích của hàm mất mát thay đổi, và tập dev vẫn được chấm theo nhãn gốc.
+
+Thử nghiệm dùng CafeBERT, đầu Dense, cắt đoạn, với các siêu tham số ở mục 4.2; mỗi cách chạy 5 lần trên CPU. Trước khi chạy, đề tài đặt ngưỡng: một cách chỉ được giữ nếu tăng ít nhất 0,01 macro-F1 trung bình so với cách gốc. Bảng 4.9 cho kết quả trên dev.
 
 **Bảng 4.9: Nhãn mềm so với cách gốc (CafeBERT, đầu Dense, dev)**
 
@@ -436,9 +440,7 @@ Thử nghiệm dùng CafeBERT, đầu Dense, cắt đoạn, mỗi cách chạy 5
 | Gốc | 0,6296 ± 0,0023 | 0,6634 |
 | Nhãn mềm | 0,6300 ± 0,0029 | 0,6663 |
 
-Nhãn mềm chỉ tăng 0,0004 macro-F1, không qua ngưỡng, nên không được chạy lại trên mô hình chốt. Mức tăng nhỏ này phù hợp với lý thuyết: Cross-Entropy là một quy tắc chấm điểm chuẩn [21], tức lỗi trung bình nhỏ nhất khi mô hình đoán đúng tỷ lệ thật. Vì vậy, khi dữ liệu đã có các bản lặp của cùng một tin, nhãn một ngành cũng dẫn mô hình tới tỷ lệ ngành của nhóm; các nghiên cứu trước cũng thấy độ chính xác chỉ tăng ít [22], [23].
-
-Để biết nhãn không nhất quán làm mất bao nhiêu điểm, đề tài đo trên train theo cách tính tỷ lệ bất nhất của Liu và Setiono [24]. Các tin trùng nhau ở ba cột chính (tiêu đề, mô tả, yêu cầu) được gom thành một nhóm, vì ba cột này cho biết người được tuyển làm việc gì. Mỗi tin được đoán là nhãn chiếm đa số trong nhóm của nó; khi hai nhãn bằng nhau, lấy nhãn đứng trước theo thứ tự chữ cái. Hai tin giống nhau ở ba cột thì mô hình chỉ đọc ba cột này phải trả cùng một nhãn, nên không mô hình nào như vậy đạt accuracy trên train cao hơn cách đoán này [25]. Cách đoán này cho accuracy 0,8079 và macro-F1 0,8133. Accuracy không đổi theo cách chọn nhãn khi hai nhãn bằng nhau, còn macro-F1 thì đổi: chọn nhãn của ngành đông tin hơn thì macro-F1 là 0,7879. Vì vậy accuracy 0,8079 là trần, còn macro-F1 0,8133 chỉ là điểm tham chiếu.
+Nhãn mềm tăng macro-F1 trung bình 0,0004 và accuracy 0,0029; 4 trên 5 lần chạy có macro-F1 tăng. Mức tăng không qua ngưỡng, nên nhãn mềm không được chạy lại trên mô hình chốt. Mức tăng nhỏ này phù hợp với lý thuyết: Cross-Entropy là một quy tắc chấm điểm chuẩn [21], tức lỗi trung bình nhỏ nhất khi mô hình đoán đúng tỷ lệ thật. Vì vậy, khi dữ liệu đã có các bản lặp của cùng một tin, nhãn một ngành cũng dẫn mô hình tới tỷ lệ ngành của nhóm; các nghiên cứu trước cũng thấy độ chính xác chỉ tăng ít [22], [23].
 
 ## 4.7. Kết quả của mô hình chốt
 
@@ -496,35 +498,35 @@ Tin thứ hai thuộc kiểu lỗi nhầm cặp ngành được phân tích ở 
 
 ## 4.8. Phân tích lỗi
 
-Mục này trả lời ba câu hỏi theo thứ tự: phần sai còn lại của mô hình chốt thuộc độ lệch hay phương sai (mục 4.8.1), bài toán ngành sai ở đâu (mục 4.8.2), và bài toán lương sai ở khoảng lương nào (mục 4.8.3).
+Mục này trả lời ba câu hỏi theo thứ tự: mô hình chốt khớp tập huấn luyện và tổng quát hóa sang tin chưa thấy đến đâu (mục 4.8.1), bài toán ngành sai ở đâu (mục 4.8.2), và bài toán lương sai ở khoảng lương nào (mục 4.8.3).
 
-### 4.8.1. Độ lệch và phương sai
+### 4.8.1. Phân tích quá trình huấn luyện và khả năng tổng quát hóa
 
-Mục 2.4.2 chia phần sai của mô hình thành độ lệch và phương sai. Ở đây hai đại lượng được đo bằng khoảng cách, theo cách của Andrew Ng [26]: độ lệch là khoảng từ mốc tham chiếu tới điểm trên train, phương sai là khoảng từ điểm trên train tới điểm trên dev. Để có điểm trên train, đề tài chấm lại mô hình chốt trên 21.801 tin train, tại đúng hai checkpoint đã chọn theo dev.
+Mục này dùng các đại lượng ở mục 2.4.2. Để có điểm trên train, đề tài chấm lại mô hình chốt trên 21.801 tin train, tại đúng hai checkpoint đã chọn theo dev: epoch 19 cho đầu ngành và epoch 78 cho đầu lương. Điểm trên dev và test lấy từ mục 4.7.
 
-Bài toán ngành bị giới hạn chủ yếu bởi độ lệch (Hình 4.3). Mốc tham chiếu là cách đoán nhãn đa số ở mục 4.6. Tính theo accuracy, mô hình chốt trên train đạt 0,6805, thiếu 0,1275 so với trần 0,8079, trong khi khoảng train–dev chỉ 0,0029. Tính theo macro-F1 (Hình 4.3), mô hình thiếu 0,1157 so với 0,8133, gấp đôi khoảng train–dev 0,0550. Hai độ đo cho cùng một kết luận.
+Với bài toán ngành, accuracy trên train, dev và test lần lượt là 0,6805; 0,6775 và 0,6684. Macro-F1 trên ba tập là 0,6976; 0,6425 và 0,6262 (Hình 4.3). Theo công thức (2.7) và (2.8), Gap_Acc = 0,0029 còn Gap_F1 = 0,0550, lớn gần 19 lần.
 
-Mốc này là trần do nhãn không nhất quán, không phải mức sai tối thiểu thật của bài toán. Mốc được tính trên train và coi mọi tin không trùng nội dung là đoán đúng được. Trần thật vì vậy có thể thấp hơn mốc, và khoảng cách tới mốc có thể lớn hơn phần độ lệch thật. Ngoài ra, mốc chỉ gom theo ba cột chính, trong khi mô hình chốt đọc thêm tám trường phụ (mục 3.2.2), nên với mô hình chốt mốc chỉ là tham chiếu gần đúng.
+Hai khoảng cách khác nhau vì hai độ đo cân các lớp khác nhau. Accuracy đếm từng tin, nên do các ngành đông tin chi phối; macro-F1 lấy trung bình F1 của 16 ngành, mỗi ngành nặng như nhau. Accuracy gần như không đổi từ train sang dev, tức số tin đoán đúng trên toàn tập giữ được; phần giảm của macro-F1 vì vậy nhiều khả năng nằm ở các ngành ít tin, nơi vài tin đoán sai đã làm F1 của ngành thay đổi nhiều. Đề tài chưa chấm F1 từng ngành trên train, nên chưa chỉ ra được ngành nào giảm. Ngoài ra, ngay trên train, accuracy chỉ 0,6805: gần một phần ba số tin mô hình đã học vẫn bị đoán sai. Từ các số hiện có, đề tài không tách được phần nào của sai số này do mô hình chưa đủ mạnh và phần nào do nhãn nhiễu.
 
-![Hình 4.3](../figures/bv/bv-12a-macro-f1-train-dev-test.png)
+![Hình 4.3](../figures/bv/bv-12c-macro-f1-train-dev-test-khong-tran.png)
 
-**Hình 4.3: Macro-F1 của mô hình chốt trên train, dev, test so với mốc tham chiếu (train) và hai mốc cơ sở (dev)**
+**Hình 4.3: Macro-F1 của mô hình chốt trên train, dev, test và hai mốc cơ sở (dev)**
 
 ![Hình 4.4](../figures/bv/bv-12b-mae-train-dev-test.png)
 
 **Hình 4.4: MAE của mô hình chốt trên train, dev, test so với hai mốc cơ sở (dev)**
 
-Bài toán lương bị giới hạn chủ yếu bởi phương sai (Hình 4.4). MAE trên dev là 3,480 triệu đồng, gấp 3,3 lần trên train (1,051 triệu đồng). Bài toán lương không có mốc tham chiếu như bài toán ngành, nên độ lệch của lương không tính được.
+Với bài toán lương, MAE trên train, dev và test lần lượt là 1,051; 3,480 và 3,847 triệu đồng (Hình 4.4). Theo công thức (2.9), Gap_MAE = 2,429 triệu đồng: MAE trên dev gấp 3,3 lần trên train. R² trên log1p là 0,970 trên train và 0,667 trên dev. Đầu lương khớp tin train sát hơn nhiều so với tin chưa thấy, tức có dấu hiệu quá khớp rõ hơn bài toán ngành.
 
-Đầu ngành bắt đầu quá khớp sau epoch 19 (Hình 4.5). Từ đó tới epoch 80, macro-F1 trên dev giảm từ 0,6425 xuống 0,6161, trong khi mất mát phân loại trên train vẫn giảm từ 1,277 xuống 0,891. Đầu lương vẫn cải thiện trên dev tới epoch 78 (Hình 4.6). Vì hai đầu tốt nhất ở hai thời điểm khác nhau, đề tài giữ checkpoint riêng cho từng đầu (mục 4.2.3). Khoảng train–dev của lương vì vậy không do học quá lâu.
+Hai đầu ra đạt kết quả tốt nhất ở hai thời điểm khác nhau. Đầu ngành tốt nhất ở epoch 19 (Hình 4.5). Từ đó tới epoch 80, macro-F1 trên dev giảm từ 0,6425 xuống 0,6161, trong khi mất mát phân loại trên train vẫn giảm từ 1,277 xuống 0,891: nếu học tiếp, đầu ngành quá khớp. Đầu lương vẫn cải thiện trên dev tới epoch 78 (Hình 4.6). Vì vậy đề tài giữ checkpoint riêng cho từng đầu (mục 4.2.3). Khoảng cách train–dev của lương có ngay tại checkpoint tốt nhất trên dev, nên không do học quá lâu.
 
-Đầu RNN quá khớp theo epoch rõ hơn đầu Dense: mức giảm có trung vị 0,0157 so với 0,0093 (Hình 4.7). Khi chạy lại cùng một cấu hình Dense 5 lần, độ lệch chuẩn macro-F1 chỉ từ 0,0023 đến 0,0068, dưới ngưỡng hòa 0,008. Đây là độ ổn định khi đổi khởi tạo, không phải phương sai khi đổi tập train; mô hình chốt chỉ chạy một lần. Từ dev sang test, macro-F1 giảm 0,016 và MAE tăng 0,37 triệu đồng (mục 4.7.2), nên việc chọn mô hình trên dev không đẩy điểm dev lên rõ rệt.
+Đầu RNN quá khớp theo epoch rõ hơn đầu Dense: mức giảm macro-F1 trên dev từ epoch tốt nhất tới epoch cuối có trung vị 0,0157 so với 0,0093 (Hình 4.7). Mô hình chốt chỉ chạy một lần. Với mô hình đa nhiệm thân Dense trên CafeBERT chạy 5 lần, khoảng cách train–dev là 0,0321 ± 0,0120 về macro-F1 và 1,386 ± 0,517 triệu đồng về MAE; độ lệch chuẩn macro-F1 trên dev của các cấu hình Dense chạy 5 lần nằm trong khoảng 0,0023–0,0068. Khoảng cách đo từ một lần chạy vì vậy có thể dao động đáng kể giữa các hạt giống. Từ dev sang test, macro-F1 giảm 0,016 và MAE tăng 0,37 triệu đồng (mục 4.7.2), nên việc chọn mô hình trên dev không đẩy điểm dev lên rõ rệt.
 
 ![Hình 4.5](../figures/bv/bv-11b-macro-f1-theo-epoch.png)
 
 **Hình 4.5: Macro-F1 trên dev của mô hình chốt theo epoch; điểm train chấm tại checkpoint chọn**
 
-Tóm lại, bài toán ngành bị giới hạn chủ yếu bởi độ lệch, còn bài toán lương bị giới hạn chủ yếu bởi phương sai. Mục 4.8.2 và 4.8.3 xét lỗi của từng bài toán.
+Tóm lại, bài toán ngành có khoảng cách train–dev nhỏ về accuracy nhưng lớn hơn về macro-F1, và đạt tốt nhất sớm rồi giảm nếu học tiếp. Bài toán lương có khoảng cách train–dev lớn, tức dấu hiệu quá khớp rõ hơn, dù vẫn cải thiện trên dev tới gần epoch cuối. Mục 4.8.2 và 4.8.3 xét lỗi của từng bài toán.
 
 ![Hình 4.6](../figures/bv/bv-11c-mae-theo-epoch.png)
 
@@ -535,8 +537,8 @@ Tóm lại, bài toán ngành bị giới hạn chủ yếu bởi độ lệch, 
 **Hình 4.7: Mức giảm macro-F1 trên dev từ epoch tốt nhất tới epoch cuối, 65 lần chạy đầu Dense và 15 lần chạy đầu RNN**
 
 > **Nguồn số liệu:** train: `artifacts/dl-mtl-cafebert-rnn-sal17chunk-h256-s42/metrics_train.json`
-> (`scripts/score_train_mtl.py`, 2026-12-11); dev, test: `metrics.json`, `metrics_test.json` cùng thư mục; độ lệch,
-> phương sai: `artifacts/eda/bias-variance-v3.json`; mốc 0,8079 / 0,8133 / 0,7879: `artifacts/eda/t24-ceiling.json` (khóa `segmented`); đường học:
+> (`scripts/score_train_mtl.py`, 2026-12-11); dev, test: `metrics.json`, `metrics_test.json` cùng thư mục; khoảng cách
+> train–dev: `artifacts/eda/bias-variance-v3.json`; đường học:
 > `history.jsonl`, epoch 19 / 78 / 80; mức giảm và độ lệch chuẩn: `artifacts/eda/variance-v3.json` (khóa
 > `best_vs_last`, `seed_spread`). Hình 4.3–4.7: `scripts/t29_figs_483.py`.
 
@@ -658,15 +660,21 @@ Bộ dữ liệu này chỉ dùng để nêu giới hạn của mô hình, khôn
 
 ## 4.10. Thảo luận
 
-Đầu RNN hơn đầu Dense ở cả năm bộ mã hóa: so với đầu Dense, macro-F1 tăng 1,7–6,9 % và MAE giảm 12,0–18,0 % (mục 4.5.1).
+Mục này xét ý nghĩa và giới hạn của các kết quả trên theo bảy câu hỏi: bộ mã hóa, đầu mạng, học đa nhiệm, xử lý tin dài, quá khớp, tổng quát hóa và hạn chế.
 
-Bài toán ngành bị giới hạn chủ yếu bởi độ lệch, còn bài toán lương bị giới hạn chủ yếu bởi phương sai (mục 4.8.1).
+Về bộ mã hóa, CafeBERT cho macro-F1 cao nhất với cả đầu Dense (0,6296, cắt đoạn) và đầu RNN đơn nhiệm (0,6406), và cho kết quả tốt nhất ở cả hai bài toán trong năm mô hình đa nhiệm thân RNN (mục 4.5.2). Khoảng cách giữa CafeBERT và BamiBERT nhỏ hơn ngưỡng hòa 0,008, nên hai bộ mã hóa này tương đương trong các cấu hình đã khảo sát. Với bài toán lương ở mô hình đơn nhiệm, PhoBERT có MAE thấp nhất (3,540 triệu với đầu RNN), nên không bộ mã hóa nào tốt nhất ở mọi cấu hình. ViSoBERT thấp nhất ở mọi cấu hình đã chạy.
 
-Hai đầu ra học với tốc độ khác nhau: đầu ngành đạt đỉnh sớm rồi giảm, còn đầu lương cải thiện tới gần epoch cuối (mục 4.8.1).
+Về đầu mạng, đầu RNN tốt hơn đầu Dense ở cả năm bộ mã hóa: macro-F1 tăng 1,7–6,9 % và MAE giảm 12,0–18,0 % (mục 4.5.1). Khác biệt chính giữa hai đầu là đầu RNN đọc chuỗi token theo thứ tự, còn đầu Dense đọc một vectơ trung bình (mục 2.2); đề tài không tách riêng phần cải thiện do từng yếu tố. Cái giá là đầu RNN quá khớp theo epoch rõ hơn (mục 4.8.1), và mỗi cấu hình RNN chỉ chạy một lần.
 
-Độ dao động giữa 5 lần chạy của đầu Dense nhỏ hơn ngưỡng hòa (mục 4.8.1). Đầu RNN và mô hình chốt chỉ chạy một lần, nên độ dao động của chúng chưa đo được.
+Về học đa nhiệm, mô hình đa nhiệm không làm kém hai bài toán so với mô hình đơn nhiệm của CafeBERT. Với thân Dense, hai cách ngang nhau (macro-F1 0,6248 so với 0,6231; MAE 4,092 so với 4,122 triệu, mục 4.4.3). Với thân RNN, mô hình đa nhiệm đạt macro-F1 0,6425 so với 0,6406 và MAE 3,480 so với 3,610 triệu. Chênh lệch macro-F1 dưới ngưỡng hòa, nên lợi ích rõ nhất là một mô hình làm được cả hai bài toán. Kết quả không đồng đều giữa các bộ mã hóa: với ViSoBERT, macro-F1 đa nhiệm thấp hơn đơn nhiệm (0,6117 so với 0,6210); với XLM-R, MAE đa nhiệm cao hơn (3,598 so với 3,556 triệu). Ngoài ra, mô hình đa nhiệm thân RNN dùng đầu cỡ lớn còn mô hình đơn nhiệm dùng cỡ nhỏ (mục 4.2.2), nên phép so sánh này đổi cùng lúc hai yếu tố.
 
-Trên test, 710 tin (11,7 %) gần trùng một tin train (độ tương đồng Jaccard từ 0,9).
+Về xử lý tin dài, cắt đoạn có lợi rõ với CafeBERT (tăng 0,0064 macro-F1) và với bài toán lương của PhoBERT (giảm 0,059 triệu MAE), cả 5 lần chạy đều theo cùng chiều (mục 4.4.4). XLM-R và ViSoBERT chỉ tăng 0,0012 macro-F1. BamiBERT gần như không phải cắt tin nào (0,24 % số tin, Bảng 3.5), nên hai cách cho kết quả gần như nhau. Mức lợi của cắt đoạn nhỏ so với mức lợi khi đổi đầu Dense sang đầu RNN.
+
+Về quá khớp, bài toán lương có dấu hiệu rõ nhất: MAE trên dev gấp 3,3 lần trên train (mục 4.8.1). Bài toán ngành có khoảng cách nhỏ về accuracy (0,0029) nhưng lớn hơn về macro-F1 (0,0550), và đầu ngành giảm trên dev sau epoch 19 nếu học tiếp; việc giữ checkpoint theo dev tránh được phần giảm này.
+
+Về tổng quát hóa, trên VietJobs-37K macro-F1 của mô hình chốt (0,6291) gần với trên test (0,6262), nhưng MAE tăng từ 3,847 lên 5,994 triệu và R² trên log1p chỉ còn 0,093 (mục 4.9). Bài toán ngành giữ được kết quả, còn bài toán lương phụ thuộc nhiều vào tám trường phụ mà bộ ngoài không có. Kết quả ngành trên bộ này còn phụ thuộc bảng quy đổi 60 ngành về 16 nhóm chưa được duyệt.
+
+Về hạn chế, các kết quả thực nghiệm chỉ ra: nhóm nghề khác có F1 chỉ 0,158 (mục 4.8.2); lỗi phân loại dồn vào vài cặp ngành gần nhau; cả 26 tin dev có lương từ 50 triệu đồng đều bị đoán thấp (mục 4.8.3); trên 280 tin dev gần trùng một tin train, macro-F1 chỉ 0,4747, và trên test có 710 tin (11,7 %) gần trùng một tin train (độ tương đồng Jaccard từ 0,9); các mô hình RNN và mô hình chốt chỉ chạy một lần, nên độ dao động của chúng chưa đo được. Chương 5 tổng hợp các hạn chế này.
 
 ---
 
