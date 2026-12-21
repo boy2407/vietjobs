@@ -122,13 +122,7 @@ Mốc so sánh trả lời câu hỏi “mô hình có hơn cách đoán mò kh�
 
 Khi mô hình còn sai, cần biết nó sai vì học chưa đủ hay vì học thuộc tập huấn luyện. Hai trường hợp này cần cách sửa ngược nhau, và được nhận ra bằng cách so sai số trên hai tập.
 
-Sai số huấn luyện là sai số trên chính các tin mô hình đã học (tập train). Sai số kiểm định là sai số trên tập dev, gồm các tin mô hình chưa thấy khi học. So hai sai số này là cách chẩn đoán thông dụng khi mô hình còn sai [24]. Khoảng cách giữa chúng gọi là khoảng cách tổng quát hóa (generalization gap). Với accuracy và macro-F1, độ đo càng cao càng tốt, khoảng cách là điểm trên train trừ điểm trên dev; với MAE, độ đo càng thấp càng tốt, khoảng cách là MAE trên dev trừ MAE trên train:
-
-Gap_Acc = Accuracy_train − Accuracy_dev        (2.7)
-
-Gap_F1 = MacroF1_train − MacroF1_dev        (2.8)
-
-Gap_MAE = MAE_dev − MAE_train        (2.9)
+Sai số huấn luyện là sai số trên chính các tin mô hình đã học (tập train). Sai số kiểm định là sai số trên tập dev, gồm các tin mô hình chưa thấy khi học. So hai sai số này là cách chẩn đoán thông dụng khi mô hình còn sai [24]. Khoảng cách giữa chúng gọi là khoảng cách tổng quát hóa (generalization gap). Với accuracy và macro-F1, độ đo càng cao càng tốt, khoảng cách là điểm trên train trừ điểm trên dev; với MAE, độ đo càng thấp càng tốt, khoảng cách là MAE trên dev trừ MAE trên train.
 
 Chưa khớp (underfitting) là khi sai số huấn luyện còn cao: mô hình chưa học được bài ngay trên dữ liệu nó đã thấy. Quá khớp (overfitting) là khi sai số huấn luyện thấp nhưng khoảng cách tổng quát hóa lớn: mô hình học thuộc cả những chi tiết riêng của tập huấn luyện. Chưa khớp cần mô hình mạnh hơn hoặc học lâu hơn; quá khớp cần các biện pháp chống học thuộc như dropout, suy giảm trọng số (weight decay: phạt các trọng số lớn), hoặc dừng sớm khi kết quả trên tập dev không còn tăng.
 

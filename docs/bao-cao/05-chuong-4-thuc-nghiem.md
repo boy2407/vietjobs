@@ -504,7 +504,7 @@ Mục này trả lời ba câu hỏi theo thứ tự: mô hình chốt khớp t�
 
 Mục này dùng các đại lượng ở mục 2.4.2. Để có điểm trên train, đề tài chấm lại mô hình chốt trên 21.801 tin train, tại đúng hai checkpoint đã chọn theo dev: epoch 19 cho đầu ngành và epoch 78 cho đầu lương. Điểm trên dev và test lấy từ mục 4.7.
 
-Với bài toán ngành, accuracy trên train, dev và test lần lượt là 0,6805; 0,6775 và 0,6684. Macro-F1 trên ba tập là 0,6976; 0,6425 và 0,6262 (Hình 4.3). Theo công thức (2.7) và (2.8), Gap_Acc = 0,0029 còn Gap_F1 = 0,0550, lớn gần 19 lần.
+Với bài toán ngành, accuracy trên train, dev và test lần lượt là 0,6805; 0,6775 và 0,6684. Macro-F1 trên ba tập là 0,6976; 0,6425 và 0,6262 (Hình 4.3). Khoảng cách train–dev (mục 2.4.2) là 0,0029 về accuracy và 0,0550 về macro-F1; khoảng cách theo macro-F1 lớn gần 19 lần.
 
 Hai khoảng cách khác nhau vì hai độ đo cân các lớp khác nhau. Accuracy đếm từng tin, nên do các ngành đông tin chi phối; macro-F1 lấy trung bình F1 của 16 ngành, mỗi ngành nặng như nhau. Accuracy gần như không đổi từ train sang dev, tức số tin đoán đúng trên toàn tập giữ được; phần giảm của macro-F1 vì vậy nhiều khả năng nằm ở các ngành ít tin, nơi vài tin đoán sai đã làm F1 của ngành thay đổi nhiều. Đề tài chưa chấm F1 từng ngành trên train, nên chưa chỉ ra được ngành nào giảm. Ngoài ra, ngay trên train, accuracy chỉ 0,6805: gần một phần ba số tin mô hình đã học vẫn bị đoán sai. Từ các số hiện có, đề tài không tách được phần nào của sai số này do mô hình chưa đủ mạnh và phần nào do nhãn nhiễu.
 
@@ -516,7 +516,7 @@ Hai khoảng cách khác nhau vì hai độ đo cân các lớp khác nhau. Accu
 
 **Hình 4.4: MAE của mô hình chốt trên train, dev, test so với hai mốc cơ sở (dev)**
 
-Với bài toán lương, MAE trên train, dev và test lần lượt là 1,051; 3,480 và 3,847 triệu đồng (Hình 4.4). Theo công thức (2.9), Gap_MAE = 2,429 triệu đồng: MAE trên dev gấp 3,3 lần trên train. R² trên log1p là 0,970 trên train và 0,667 trên dev. Đầu lương khớp tin train sát hơn nhiều so với tin chưa thấy, tức có dấu hiệu quá khớp rõ hơn bài toán ngành.
+Với bài toán lương, MAE trên train, dev và test lần lượt là 1,051; 3,480 và 3,847 triệu đồng (Hình 4.4). Khoảng cách train–dev về MAE là 2,429 triệu đồng: MAE trên dev gấp 3,3 lần trên train. R² trên log1p là 0,970 trên train và 0,667 trên dev. Đầu lương khớp tin train sát hơn nhiều so với tin chưa thấy, tức có dấu hiệu quá khớp rõ hơn bài toán ngành.
 
 Hai đầu ra đạt kết quả tốt nhất ở hai thời điểm khác nhau. Đầu ngành tốt nhất ở epoch 19 (Hình 4.5). Từ đó tới epoch 80, macro-F1 trên dev giảm từ 0,6425 xuống 0,6161, trong khi mất mát phân loại trên train vẫn giảm từ 1,277 xuống 0,891: nếu học tiếp, đầu ngành quá khớp. Đầu lương vẫn cải thiện trên dev tới epoch 78 (Hình 4.6). Vì vậy đề tài giữ checkpoint riêng cho từng đầu (mục 4.2.3). Khoảng cách train–dev của lương có ngay tại checkpoint tốt nhất trên dev, nên không do học quá lâu.
 
