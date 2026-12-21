@@ -24,3 +24,4 @@ Tác giả duyệt bản sao và repo được đồng bộ theo bản đã duy�
 - 2026-12-21 — Tạo bản sao, áp 102 lệnh sửa + thêm dòng (6) Bảng 5.1 + thay ảnh Hình 4.3. Rà từ khóa:
   không còn IR, trần, 0,8079, 0,8133, 0,7879, 0,1275, 0,1157, nhãn đa số, Liu–Setiono. Xóa [24], [25];
   [26] → [24]. Chờ tác giả duyệt.
+- 2026-12-21 — Tác giả quyết: giữ Bảng 4.13 và Hình 4.9 (4.8.2) như hiện tại; không sửa thêm bản sao.

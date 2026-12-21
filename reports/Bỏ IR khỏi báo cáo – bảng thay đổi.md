@@ -76,7 +76,7 @@ lời bảy câu hỏi → 5.1 / 5.2 / 5.3 khớp với 4.10 và Bảng 5.1 kh�
 
 Các điểm mình đã tự quyết, cần tác giả xem:
 
-1. **Bảng 4.13 và Hình 4.9 (4.8.2) được giữ.** Chúng đếm nhóm tin trùng cả 11 cột mà khác nhãn trong
+1. **Bảng 4.13 và Hình 4.9 (4.8.2) được giữ** (tác giả xác nhận 2026-12-21). Chúng đếm nhóm tin trùng cả 11 cột mà khác nhãn trong
    train, theo từng cặp ngành. Đây không phải IR hay trần, và đoạn văn đã có câu “chưa chứng minh nhãn là
    nguyên nhân”. Nếu tác giả coi phép đếm này là “Inconsistency Count” cần bỏ, phải đổi Bảng 4.13 thành
    bảng cặp ngành bị nhầm nhiều nhất và bỏ Hình 4.9, rồi sửa 5.2.1 và hướng 2 ở 5.3 cho khớp.
