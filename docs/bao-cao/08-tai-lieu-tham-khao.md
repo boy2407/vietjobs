@@ -136,22 +136,15 @@ Vision (ICCV)*, 2019, pp. 9616–9625, doi: 10.1109/ICCV.2019.00971.
 loss functions," in *Proc. AAAI Conf. Human Computation and Crowdsourcing (HCOMP)*,
 vol. 8, no. 1, 2020, pp. 173–177, doi: 10.1609/hcomp.v8i1.7478.
 
-[24] H. Liu and R. Setiono, "Feature selection via discretization," *IEEE Transactions on
-Knowledge and Data Engineering*, vol. 9, no. 4, pp. 642–645, 1997.
-
-[25] M. L. Gordon, K. Zhou, K. Patel, T. Hashimoto, and M. S. Bernstein, "The disagreement
-deconvolution: Bringing machine learning performance metrics in line with reality," in
-*Proc. CHI Conf. Human Factors in Computing Systems (CHI '21)*, 2021,
-doi: 10.1145/3411764.3445423.
-
-[26] A. Ng, *Machine Learning Yearning* (bản nháp), 2018. [Online]. Available:
+[24] A. Ng, *Machine Learning Yearning* (bản nháp), 2018. [Online]. Available:
 https://home-wordpress.deeplearning.ai/wp-content/uploads/2022/03/andrew-ng-machine-learning-yearning.pdf
 
 > **Nguồn mục tham khảo:** [20]–[23] lấy từ ghi chép đã mở đọc trong
 > `research_notes/Nhãn mâu thuẫn tin đăng lại/` (`occupation_coding.md`, `taxonomy.md`,
 > `methods.md`), 2026-12-07; trước đó Doc ghi các số này là [23], [27], [25], [26].
-> [24]–[26] lấy từ ghi chép đã mở đọc trong `research_notes/Trần nhãn từ tin trùng nội dung/`
-> (`bayes_error_duplicates.md`, `label_noise_ceiling.md`, `bias_variance_macro_f1.md`), 2026-12-12.
+> [24] lấy từ ghi chép đã mở đọc trong `research_notes/Trần nhãn từ tin trùng nội dung/`
+> (`bias_variance_macro_f1.md`), 2026-12-12. Hai mục Liu–Setiono và Gordon trước đây là [24], [25]
+> được bỏ ngày 2026-12-21 cùng phần tỷ lệ bất nhất nhãn; Ng đổi từ [26] thành [24].
 >
 > **Nguồn mục tham khảo (tiếp):** [13], [14] đọc từ trang đầu bản PDF arXiv; [15]–[18] đọc
 > từ trang arXiv, ACL Anthology và trang mô hình Hugging Face (2026-11-22). Số trang
