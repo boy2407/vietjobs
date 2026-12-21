@@ -44,7 +44,7 @@
 | Hình | Hình 4.4–4.12 | Không đổi (không có đường trần hay số IR) |
 | Bảng | Bảng 4.9 | Giữ, chỉ sắp lại văn bản quanh bảng |
 | Bảng | Bảng 5.1 | Thêm dòng (6), sửa dòng (2)–(5), chú thích “sáu mục tiêu” |
-| Công thức | (2.7), (2.8), (2.9) | Mới: Gap_Acc, Gap_F1, Gap_MAE, căn giữa như (2.1) |
+| Công thức | (2.7), (2.8), (2.9) | Đã thêm rồi bỏ lại (2026-12-21, tác giả quyết): định nghĩa khoảng cách train–dev viết bằng lời ở 2.4.2, 4.8.1 nêu số bằng lời |
 | Công thức | IR, Inconsistency Count, Accuracy Ceiling | Không có trong Doc dưới dạng công thức (chỉ có văn xuôi ở 4.6, đã xóa) |
 
 Không bảng hay hình nào bị xóa, nên số thứ tự bảng / hình không đổi.
@@ -71,7 +71,7 @@ Abstract tiếng Anh, và không có phụ lục (đã bỏ ở task 048).
 ## 6. Tính nhất quán sau khi sửa và các điểm cần tác giả quyết
 
 Mạch lập luận sau khi sửa: Chương 1 nêu năm thách thức từ dữ liệu → Chương 2 định nghĩa khoảng cách
-tổng quát hóa (2.7)–(2.9) → 4.8.1 dùng đúng ba công thức đó trên số train / dev / test đã đo → 4.10 trả
+tổng quát hóa (định nghĩa bằng lời) → 4.8.1 dùng đúng định nghĩa đó trên số train / dev / test đã đo → 4.10 trả
 lời bảy câu hỏi → 5.1 / 5.2 / 5.3 khớp với 4.10 và Bảng 5.1 khớp sáu mục tiêu ở 1.6.
 
 Các điểm mình đã tự quyết, cần tác giả xem:
