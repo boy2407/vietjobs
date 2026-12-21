@@ -131,6 +131,31 @@ def run() -> pd.DataFrame:
     return pd.DataFrame(rows)
 
 
+def step_deltas(res: pd.DataFrame) -> pd.DataFrame:
+    """Change of each statistic when one field group is added (Exp1 -> Exp2 -> ...)."""
+    cols = ["groups", "singleton_groups", "duplicate_coverage", "conflict_groups",
+            "ir", "accuracy_ceiling", "conditional_ir"]
+    out = []
+    for fam in res.family.unique():
+        f = res[(res.family == fam) & (res.experiment != "Exp4_string")].reset_index(drop=True)
+        for i in range(1, len(f)):
+            d = {"family": fam, "step": f"{f.experiment[i-1]}->{f.experiment[i]}"}
+            d.update({f"d_{c}": f[c][i] - f[c][i - 1] for c in cols})
+            out.append(d)
+    return pd.DataFrame(out)
+
+
+def size_distribution(df: pd.DataFrame) -> pd.DataFrame:
+    """Groups and rows per group size, for every configuration."""
+    out = []
+    for fam, confs in configurations(df).items():
+        for exp, key in confs.items():
+            vc = key.value_counts().value_counts().sort_index()
+            out += [{"family": fam, "experiment": exp, "group_size": int(k),
+                     "groups": int(v), "rows": int(k * v)} for k, v in vc.items()]
+    return pd.DataFrame(out)
+
+
 def checks(res: pd.DataFrame) -> Dict[str, bool]:
     out = {
         "same_n_everywhere": bool(res.n_rows.nunique() == 1),
@@ -171,6 +196,9 @@ def main() -> None:
     (HERE / "results").mkdir(exist_ok=True)
     (HERE / "figures").mkdir(exist_ok=True)
     res.to_csv(HERE / "results/ir_results.csv", index=False)
+    step_deltas(res).to_csv(HERE / "results/ir_step_deltas.csv", index=False)
+    size_distribution(pd.read_csv(TRAIN, dtype=str, keep_default_na=False)).to_csv(
+        HERE / "results/group_size_distribution.csv", index=False)
     chk = checks(res)
     (HERE / "results/checks.json").write_text(json.dumps(chk, indent=2))
     figures(res)
