@@ -62,15 +62,19 @@ Chưa công trình nào trong ba công trình trên huấn luyện chung một m
 
 Dữ liệu lệch lớp mạnh: lớp lớn nhất (kinh doanh – bán hàng, 5.286 tin trên dữ liệu đã làm sạch) gấp 28,9 lần lớp nhỏ nhất (nông nghiệp – năng lượng – môi trường). Một mô hình nghiêng về các lớp lớn có thể có accuracy cao hơn hẳn macro-F1, vì các lớp nhỏ bị bỏ rơi; vì vậy đề tài dùng macro-F1 làm độ đo chính.
 
-Nhãn nhiễu và các ngành chồng lấn: trên tập dev, mô hình chốt nhầm giữa du lịch – nhà hàng và kinh doanh – bán hàng 105 lần theo cả hai chiều. Đây cũng là cặp ngành có nhiều nhóm tin cùng văn bản nhưng khác nhãn nhất trong tập train (mục 4.8.2).
+Nội dung các nhóm ngành chồng lấn nhau: nhiều tin thuộc các ngành khác nhau mô tả những công việc rất giống nhau. Trong tiêu đề, từ “nhân viên” đứng đầu hoặc gần đầu ở bốn ngành lớn là du lịch – nhà hàng, kinh doanh – bán hàng, sản xuất – lao động phổ thông và logistics – vận tải, đồng thời có mặt trong hơn 40 % tiêu đề của các ngành khác; nhóm nghề khác không có từ đặc trưng riêng nào (mục 3.3.6). Cùng một tiêu đề cũng có thể mang các nhãn ngành khác nhau (mục 1.2).
 
-Lương lệch và tin dài: phân bố lương lệch phải mạnh, với một đuôi dài các tin lương rất cao. Sau khi ghép 11 cột, tin tuyển dụng dài hơn giới hạn của nhiều bộ mã hóa: với giới hạn 256 token, PhoBERT phải cắt 67,4 % số tin train và mất 21,6 % số token (Bảng 3.5).
+Tin dài hơn giới hạn đầu vào của bộ mã hóa: sau khi ghép 11 cột, với giới hạn 256 token, PhoBERT phải cắt 67,4 % số tin train và mất 21,6 % số token; với giới hạn 512 token, CafeBERT vẫn phải cắt 18,7 % số tin (Bảng 3.5).
+
+Phân bố mức lương lệch phải: hệ số lệch của lương thô là 12,15, với một đuôi dài các tin lương rất cao; 99 % số tin trả không quá 50 triệu nhưng tin cao nhất ghi 500 triệu (mục 3.3.2).
+
+Thông tin đầu vào khác nhau giữa các bộ dữ liệu: mô hình đọc 11 cột của VietJobs, trong khi bộ dữ liệu ngoài VietJobs-37K chỉ có ba cột tiêu đề, mô tả và yêu cầu (mục 4.9). Mô hình học trên đầu vào đầy đủ vì vậy phải được đánh giá trên một bộ thiếu tám trường phụ.
 
 ## 1.6. Mục tiêu của đề tài
 
 Mục tiêu tổng quát: xây dựng mô hình học sâu phân loại ngành nghề và ước lượng mức lương từ nội dung tin tuyển dụng tiếng Việt.
 
-Mục tiêu cụ thể: (1) biểu diễn tin tuyển dụng bằng vectơ ngữ cảnh từ các mô hình ngôn ngữ tiền huấn luyện; (2) so sánh năm bộ mã hóa PhoBERT, CafeBERT, XLM-R, ViSoBERT và BamiBERT trên cùng một cấu hình; (3) thử lần lượt đầu Dense, đầu RNN và mô hình đa nhiệm để chọn cấu hình tốt nhất trên tập dev; (4) đối chiếu với mốc không dùng mô hình và với dò tuyến tính trên cùng vectơ; (5) đánh giá mô hình chốt trên tập test và trên bộ dữ liệu ngoài VietJobs-37K.
+Mục tiêu cụ thể: (1) biểu diễn tin tuyển dụng bằng vectơ ngữ cảnh từ các mô hình ngôn ngữ tiền huấn luyện; (2) so sánh năm bộ mã hóa PhoBERT, CafeBERT, XLM-R, ViSoBERT và BamiBERT trên cùng một cấu hình; (3) so sánh đầu Dense và đầu RNN trên cùng vectơ biểu diễn; (4) so sánh học đơn nhiệm và học đa nhiệm cho hai bài toán, rồi chọn cấu hình tốt nhất trên tập dev; (5) đối chiếu với mốc không dùng mô hình và với dò tuyến tính trên cùng vectơ; (6) đánh giá mô hình chốt trên tập test và khả năng tổng quát hóa trên bộ dữ liệu ngoài VietJobs-37K.
 
 ## 1.7. Đối tượng và phạm vi nghiên cứu
 
@@ -88,11 +92,13 @@ Mọi lựa chọn mô hình và siêu tham số đều dựa trên tập dev. T
 
 ## 1.9. Những đóng góp của đề tài
 
-Một mô hình đa nhiệm cho cả hai bài toán trên bộ dữ liệu VietJobs, gồm bộ mã hóa CafeBERT và phần thân RNN. Trên tập dev, mô hình đạt macro-F1 0,6425 cho phân loại và MAE 3,48 triệu cho ước lượng lương. Trên tập test, hai con số này là 0,6262 và 3,85 triệu. Trên bộ dữ liệu ngoài VietJobs-37K, mô hình đạt macro-F1 0,6291 cho phân loại (2.814 tin) và MAE 5,99 triệu cho ước lượng lương (6.114 tin).
+Một mô hình học đa nhiệm cho cả hai bài toán trên bộ dữ liệu VietJobs, gồm bộ mã hóa CafeBERT và phần thân RNN dùng chung. Trên tập dev, mô hình đạt macro-F1 0,6425 cho phân loại và MAE 3,48 triệu cho ước lượng lương. Trên tập test, hai con số này là 0,6262 và 3,85 triệu.
 
-So sánh năm bộ mã hóa trên cùng một cấu hình. Với đầu Dense, trung bình 5 lần chạy trên dev, CafeBERT đạt macro-F1 cao nhất (0,6296 ± 0,0023). Với đầu RNN CafeBERT đạt 0,6406, BamiBERT 0,6402, PhoBERT 0,6330, XLM-R 0,6290 và ViSoBERT 0,6210.
+So sánh có hệ thống năm bộ mã hóa và hai kiến trúc đầu mạng trên cùng một cấu hình. Với đầu Dense, trung bình 5 lần chạy trên dev, CafeBERT đạt macro-F1 cao nhất (0,6296 ± 0,0023). Với đầu RNN, CafeBERT đạt 0,6406, BamiBERT 0,6402, PhoBERT 0,6330, XLM-R 0,6290 và ViSoBERT 0,6210. Ở cả năm bộ mã hóa, đầu RNN cao hơn đầu Dense 0,011–0,040 macro-F1 và giảm MAE 0,49–0,81 triệu.
 
-Hai phép đo giới hạn của dữ liệu: ngành chỉ giải thích 3,2 % biến thiên của log-lương (mục 3.3.3), và nhãn không nhất quán đặt trần accuracy 0,8079 trên train (mục 4.6).
+Đánh giá hai cách xử lý tin dài vượt giới hạn của bộ mã hóa. Cắt đoạn thay cho cắt bỏ tăng macro-F1 của CafeBERT thêm 0,0064 và giảm MAE của PhoBERT 0,059 triệu, cả 5 lần chạy đều theo cùng chiều; với BamiBERT, bộ mã hóa gần như không phải cắt tin nào, hai cách cho kết quả gần như nhau (mục 4.4.4).
+
+Đánh giá khả năng tổng quát hóa trên bộ dữ liệu ngoài VietJobs-37K. Mô hình chốt đạt macro-F1 0,6291 cho phân loại (2.814 tin) nhưng MAE lương tăng lên 5,99 triệu (6.114 tin). Khi bỏ tám trường phụ khỏi dev, MAE tăng từ 3,480 lên 5,046 triệu, cho thấy mức tăng này gắn với việc bộ ngoài chỉ có ba cột văn bản (mục 4.9).
 
 Một giao thức thực nghiệm chống rò rỉ dữ liệu: số lương trong 11 cột đầu vào được che; các tin trùng nội dung nhưng khác nhãn được loại trước khi chia.
 

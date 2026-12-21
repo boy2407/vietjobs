@@ -118,22 +118,30 @@ phần phạt lương được cộng lại theo (2.1).
 
 Mốc so sánh trả lời câu hỏi “mô hình có hơn cách đoán mò không?”. Đề tài dùng hai mức. Mức thứ nhất không cần mô hình: luôn đoán ngành đông nhất, hoặc luôn đoán mức lương trung vị của tập huấn luyện. Mức thứ hai là dò tuyến tính: một bộ phân loại hoặc hồi quy tuyến tính đặt trên cùng vectơ CafeBERT. Mô hình chốt phải vượt cả hai mới đáng kể.
 
-### 2.4.2. Độ lệch và phương sai
+### 2.4.2. Sai số huấn luyện và khả năng tổng quát hóa
 
-Khi mô hình còn sai, cần biết nó sai vì học chưa đủ hay vì học thuộc lòng. Hai trường hợp này cần cách sửa ngược nhau.
+Khi mô hình còn sai, cần biết nó sai vì học chưa đủ hay vì học thuộc tập huấn luyện. Hai trường hợp này cần cách sửa ngược nhau, và được nhận ra bằng cách so sai số trên hai tập.
 
-Độ lệch (bias) là phần sai còn lại ngay trên tập huấn luyện, tức trên chính những tin mô hình đã được học. Độ lệch cao nghĩa là mô hình chưa học được bài: thiếu khớp. Phương sai (variance) là phần sai tăng thêm khi chuyển sang tin chưa thấy. Phương sai cao nghĩa là mô hình học thuộc cả những chi tiết vụn vặt của tập huấn luyện: quá khớp.
+Sai số huấn luyện là sai số trên chính các tin mô hình đã học (tập train). Sai số kiểm định là sai số trên tập dev, gồm các tin mô hình chưa thấy khi học. So hai sai số này là cách chẩn đoán thông dụng khi mô hình còn sai [24]. Khoảng cách giữa chúng gọi là khoảng cách tổng quát hóa (generalization gap). Với accuracy và macro-F1, độ đo càng cao càng tốt, khoảng cách là điểm trên train trừ điểm trên dev; với MAE, độ đo càng thấp càng tốt, khoảng cách là MAE trên dev trừ MAE trên train:
 
-Nếu độ lệch lớn, cần mô hình mạnh hơn hoặc học lâu hơn. Nếu phương sai lớn, cần các biện pháp chống học thuộc như dropout, suy giảm trọng số (weight decay: phạt các trọng số lớn), hoặc dừng sớm khi kết quả trên tập dev không còn tăng. Đề tài đo độ lệch bằng khoảng từ mốc tham chiếu, tức điểm cao nhất mà nhãn hiện có cho phép (mục 4.6), tới điểm trên train. Phương sai được đo bằng khoảng từ điểm trên train tới điểm trên dev. Mức giảm trên dev từ epoch tốt nhất tới epoch cuối cho biết thêm mô hình quá khớp khi học lâu. Độ dao động khi chạy lại nhiều lần là một đại lượng riêng: nó đo độ ổn định khi đổi khởi tạo, không phải phương sai khi đổi tập huấn luyện.
+Gap_Acc = Accuracy_train − Accuracy_dev        (2.7)
+
+Gap_F1 = MacroF1_train − MacroF1_dev        (2.8)
+
+Gap_MAE = MAE_dev − MAE_train        (2.9)
+
+Chưa khớp (underfitting) là khi sai số huấn luyện còn cao: mô hình chưa học được bài ngay trên dữ liệu nó đã thấy. Quá khớp (overfitting) là khi sai số huấn luyện thấp nhưng khoảng cách tổng quát hóa lớn: mô hình học thuộc cả những chi tiết riêng của tập huấn luyện. Chưa khớp cần mô hình mạnh hơn hoặc học lâu hơn; quá khớp cần các biện pháp chống học thuộc như dropout, suy giảm trọng số (weight decay: phạt các trọng số lớn), hoặc dừng sớm khi kết quả trên tập dev không còn tăng.
+
+Đường học (learning curve) cho thấy quá trình này theo thời gian: kết quả trên train và trên dev được ghi sau mỗi epoch. Khi mất mát trên train vẫn giảm mà kết quả trên dev bắt đầu xấu đi, mô hình đã bắt đầu quá khớp, và epoch có kết quả tốt nhất trên dev là điểm nên giữ lại. Độ dao động khi chạy lại cùng một cấu hình với hạt giống ngẫu nhiên khác là một đại lượng riêng: nó đo độ ổn định của kết quả, không phải khoảng cách tổng quát hóa.
 
 ### 2.4.3. Phân tích lỗi, nhãn sai và lệch dữ liệu
 
-Phân tích lỗi nghĩa là mở các tin mô hình đoán sai ra đọc, thay vì chỉ nhìn con số tổng. Công cụ chính là ma trận nhầm lẫn, cho biết ngành nào hay bị nhầm sang ngành nào, cùng F1 của từng ngành đặt cạnh số tin của ngành đó.
+Phân tích lỗi nghĩa là mở các tin mô hình đoán sai ra đọc, thay vì chỉ nhìn con số tổng. Công cụ chính là ma trận nhầm lẫn, cho biết ngành nào hay bị nhầm sang ngành nào, cùng F1 của từng ngành đặt cạnh số tin của ngành đó, để xem các ngành ít tin có bị đoán kém hơn không (lệch lớp).
 
-Khi đọc lỗi, cần phân biệt mô hình sai với nhãn sai. Nếu một kiểu tin thường bị gán lúc vào ngành này, lúc vào ngành kia, thì mô hình sẽ “nhầm” đúng ở chỗ đó, và chính con số đánh giá cũng bị kéo xuống. Đề tài không sửa nhãn, để mọi cải thiện đến từ mô hình chứ không từ việc sửa dữ liệu. Các nhóm tin xung đột nhãn chỉ bị bỏ ở bước làm sạch (mục 3.2.1), và trần do nhãn được đo ở mục 4.6.
+Khi đọc lỗi, cần phân biệt mô hình sai với nhãn sai. Nếu một kiểu tin thường bị gán lúc vào ngành này, lúc vào ngành kia, thì mô hình sẽ “nhầm” đúng ở chỗ đó, và chính con số đánh giá cũng bị kéo xuống. Đề tài không sửa nhãn, để mọi cải thiện đến từ mô hình chứ không từ việc sửa dữ liệu. Các nhóm tin xung đột nhãn chỉ bị bỏ ở bước làm sạch (mục 3.2.1). Vì đề tài không có đánh giá nhãn độc lập, một lỗi rơi vào cặp ngành có nhãn nhiễu chỉ cho thấy lỗi và nhãn nhiễu đi cùng nhau, không chứng minh lỗi đó do nhãn sai.
 
 Lệch dữ liệu xảy ra khi tập huấn luyện và tập đánh giá không giống nhau về phân phối. Khi đó, kết quả trên dev thấp hơn trên train chưa chắc do học thuộc, mà có thể do hai tập vốn khác nhau. Đề tài so tỷ lệ các ngành giữa các tập, và chấm thêm trên một bộ dữ liệu bên ngoài, VietJobs-37K, để xem mô hình có giữ được kết quả trên dữ liệu không dùng khi huấn luyện (mục 3.2.3 và 4.9).
 
 ### 2.4.4. Chiến lược cải thiện trực giao
 
-Khi sửa mô hình, mỗi lần chỉ nên đổi một thứ. Nếu cùng lúc đổi bộ mã hóa và đổi hàm mất mát mà kết quả tăng thì không biết được thay đổi nào có tác dụng. Nguyên tắc này gọi là trực giao hóa: mỗi thay đổi nhắm vào đúng một phần lỗi đã chẩn đoán ở mục 2.4.2, và trong mỗi lần thử, dữ liệu, cách chia tập và các siêu tham số khác được giữ nguyên. Tập test không được dùng để chọn mô hình hay siêu tham số; mọi lựa chọn đều dựa trên tập dev.
+Khi sửa mô hình, mỗi lần chỉ nên đổi một thứ. Nếu cùng lúc đổi bộ mã hóa và đổi hàm mất mát mà kết quả tăng thì không biết được thay đổi nào có tác dụng. Nguyên tắc này gọi là trực giao hóa: mỗi thay đổi nhắm vào đúng một vấn đề đã chẩn đoán, như chưa khớp hay quá khớp ở mục 2.4.2, và trong mỗi lần thử, dữ liệu, cách chia tập và các siêu tham số khác được giữ nguyên. Tập test không được dùng để chọn mô hình hay siêu tham số; mọi lựa chọn đều dựa trên tập dev.
