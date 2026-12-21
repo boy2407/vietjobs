@@ -25,3 +25,4 @@ Tác giả duyệt bản sao và repo được đồng bộ theo bản đã duy�
   không còn IR, trần, 0,8079, 0,8133, 0,7879, 0,1275, 0,1157, nhãn đa số, Liu–Setiono. Xóa [24], [25];
   [26] → [24]. Chờ tác giả duyệt.
 - 2026-12-21 — Tác giả quyết: giữ Bảng 4.13 và Hình 4.9 (4.8.2) như hiện tại; không sửa thêm bản sao.
+- 2026-12-21 — 5.2.1 trong bản sao: bỏ ba gạch đầu dòng có câu dẫn in đậm, viết lại thành ba đoạn văn thường; số liệu giữ nguyên.
