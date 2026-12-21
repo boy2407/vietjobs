@@ -26,3 +26,4 @@ Tác giả duyệt bản sao và repo được đồng bộ theo bản đã duy�
   [26] → [24]. Chờ tác giả duyệt.
 - 2026-12-21 — Tác giả quyết: giữ Bảng 4.13 và Hình 4.9 (4.8.2) như hiện tại; không sửa thêm bản sao.
 - 2026-12-21 — 5.2.1 trong bản sao: bỏ ba gạch đầu dòng có câu dẫn in đậm, viết lại thành ba đoạn văn thường; số liệu giữ nguyên.
+- 2026-12-21 — Đổi thuật ngữ "thiếu khớp" thành "chưa khớp" (underfitting) ở 2.4.2 và 2.4.3 của bản sao (3 chỗ), sửa "sai số huấn luyện đã cao" thành "còn cao".
