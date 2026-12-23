@@ -54,7 +54,7 @@ Bước thứ ba chỉ giữ tin có công bố lương. Tin không công bố k
 
 ### 3.2.2. Chuẩn bị văn bản đầu vào
 
-Các bộ mã hóa tách văn bản thành đơn vị con rồi tra trong bảng nhúng đã học từ kho văn bản đã chuẩn hóa. Văn bản lệch khỏi dạng đó không gây lỗi, nó chỉ vỡ thành những mảnh hiếm và cho vectơ kém hơn. Các bước ở Bảng 3.2 đưa văn bản về đúng dạng mà bộ mã hóa đã học, theo đúng thứ tự trong bảng. Các bước này dùng chung cho cả năm bộ mã hóa PhoBERT, CafeBERT, ViSoBERT, XLM-R và BamiBERT; chỉ khác ở bước 5 (tách từ, chỉ cho PhoBERT) và ở độ dài tối đa của bước 7. Không bước nào bỏ dòng.
+Bộ mã hóa chỉ đọc tốt văn bản đúng dạng nó đã học; văn bản lệch khỏi dạng đó vỡ thành mảnh hiếm và cho vectơ kém. Bảng 3.2 đưa văn bản về đúng dạng đó, theo đúng thứ tự. Năm bộ mã hóa dùng chung các bước này. Chỉ bước 5 (tách từ) là riêng cho PhoBERT, và độ dài tối đa ở bước 7 theo Bảng 3.5. Không bước nào bỏ dòng.
 
 **Bảng 3.2: Các bước xử lý văn bản trước khi vào bộ mã hóa**
 
@@ -68,19 +68,11 @@ Các bộ mã hóa tách văn bản thành đơn vị con rồi tra trong bảng
 | 6 | Ghép 11 cột: tiêu đề . mô tả . yêu cầu, rồi tám trường phụ có nhãn, phúc lợi đứng cuối | … yêu cầu . Địa điểm: … . Phúc lợi: … | Mọi bộ mã hóa |
 | 7 | Tách đơn vị con, chia đoạn theo độ dài tối đa | — | Mọi bộ mã hóa (độ dài tối đa ở Bảng 3.5) |
 
-Thứ tự này là bắt buộc. Che lương chạy sau mở rộng viết tắt, vì “8tr” phải thành một con số trước khi che được. Che lương chạy trước tách từ, vì ký hiệu `<SALARY>` không được bị tách.
+Thứ tự là bắt buộc. Che lương chạy sau mở rộng viết tắt để “8tr” thành một con số trước khi che, và chạy trước tách từ để `<SALARY>` không bị tách. Ba trường chính giữ chữ hoa vì bộ tách token phân biệt hoa thường; các trường danh sách được đưa về chữ thường. Tiêu đề đứng đầu và phúc lợi đứng cuối, để phần nhận dạng nghề nằm ở đoạn đầu (mục 3.4.1).
 
-Ba trường chính giữ nguyên chữ hoa, vì các bộ tách token phân biệt hoa thường; các trường dạng danh sách (bằng cấp, kỹ năng kỹ thuật, phúc lợi) được đưa về chữ thường khi trải phẳng.
+Bước 4 chống rò rỉ dữ liệu. Con số lương thường được nhắc lại trong văn bản tin đăng; nếu để lại, mô hình đọc được đáp án. Rò rỉ không gây lỗi nên phải kiểm tra riêng. Mỗi cột văn bản có thêm một bản đã che. `features.resolve_column` là nơi duy nhất chọn bản nào cho bài toán nào, và tám trường phụ cũng được che trước khi nối vì cột phúc lợi thường nhắc lại lương. Hai bộ kiểm thử `tests/test_no_leak.py` và `tests/test_dl_text.py` giữ ràng buộc này. Sau khi che, biểu thức chính quy không còn tìm thấy con số kèm đồng hoặc USD trong 11 cột.
 
-Tiêu đề đứng đầu chuỗi và phúc lợi đứng cuối, để phần nhận dạng nghề luôn nằm ở đoạn đầu. Bước 7 được mô tả ở mục 3.4.1.
-
-Bước 4 là cơ chế chống rò rỉ dữ liệu. Rò rỉ dữ liệu là khi mô hình nhìn thấy thông tin mà lúc dự đoán thật nó không có. Với bài toán lương, đường rò rỉ là chính con số lương được nhắc lại trong văn bản tin đăng. Rò rỉ không làm chương trình báo lỗi, nên chỉ phát hiện được bằng kiểm tra riêng. Điểm số đo khi có rò rỉ không phản ánh khả năng thật của mô hình.
-
-Mỗi cột văn bản vì vậy có thêm một bản đã che (masked), trong đó mọi con số lương được thay bằng ký hiệu `<SALARY>`. Hàm `features.resolve_column` là nơi duy nhất quyết định bài toán nào đọc bản nào. Cả hai bài toán đọc cùng chuỗi đã che, và tám trường phụ cũng được che trước khi nối vào chuỗi đầu vào, vì cột phúc lợi thường nhắc lại con số lương.
-
-Ràng buộc này được giữ bằng hai bộ kiểm thử tự động, `tests/test_no_leak.py` và `tests/test_dl_text.py`. Sau khi che, kiểm tra lại 11 cột bằng biểu thức chính quy cho 0 tin còn con số kèm đồng hoặc USD.
-
-Phép kiểm tra này chưa phủ hết các cách viết lương, và đây là một hạn chế của đề tài. Hàm che nhận ra con số đi kèm đơn vị đồng, triệu hoặc USD. Hàm bỏ sót hai dạng: số tách hàng nghìn không ghi đơn vị (ví dụ 8.000.000) và số viết tắt bằng m hoặc k (ví dụ 12m). Khi đối chiếu văn bản đã che với nhãn lương của chính tin đó, mức lương vẫn còn lộ trong văn bản của 188 trên 30.279 tin (0,62 %): 127 tin ở train, 25 ở dev, 36 ở test.
+Đây là hạn chế của đề tài. Hàm che bỏ sót số tách hàng nghìn không có đơn vị (8.000.000) và số viết tắt bằng m hoặc k (12m). Đối chiếu với nhãn lương, mức lương vẫn lộ trong 188 trên 30.279 tin (0,62 %): 127 ở train, 25 ở dev, 36 ở test.
 
 ### 3.2.3. Phân chia tập dữ liệu
 
