@@ -56,4 +56,34 @@ Thu Hình 4.2 còn 85 % (330 × 449 pt → 281 × 382 pt).
 
 - Trang 21–22 (11 %, 21 %): Hình 3.1 cao 344 pt. Muốn hình lên trang 22 phải cắt khoảng 8–12 dòng ở mục 3.3.1, nhiều quá. Đề xuất để nguyên.
 - Trang 25 (15 %): trang chỉ có Hình 3.2 và 3.3, không có chữ để rút. Đề xuất để nguyên.
-- Trang 38 (19 %) và 42 (14 %): sẽ xê dịch sau khi sửa cụm 35–37. Đo lại rồi mới soạn đề xuất.
+- Trang 38 và 42: xem mục dưới (đo lại sau khi ghi A, C, D).
+
+## Trang in 38 (trống 19 %, mục 4.4.2–4.4.4)
+
+Bảng 4.6 (tên bảng, dòng tiêu đề hai dòng chữ và 5 dòng số) bị đẩy sang trang 39. Muốn bảng lên trang 38 thì chữ ở trang 38 phải ngắn đi khoảng 1–2 dòng. Hai đoạn "CafeBERT có MAE thấp nhất…" và "Với CafeBERT, một mô hình đa nhiệm…" đều dài 2 dòng; rút xuống 1 dòng thì phải bỏ số, nên không đề xuất.
+
+### E — đoạn đầu 4.4.4 (4 dòng → 3, sát giới hạn)
+
+Cũ:
+> Khi cắt bỏ phần vượt độ dài tối đa, PhoBERT mất 21,6 % số token của train, các bộ mã hóa 512 token mất khoảng 5 %, BamiBERT mất 0,10 % (Bảng 3.5). Cắt đoạn chia tin dài thành nhiều đoạn, nên không mất token nào. Bảng 4.6 so hai cách trên các mô hình đơn nhiệm.
+
+Mới:
+> Cắt bỏ phần vượt độ dài tối đa làm PhoBERT mất 21,6 % số token train, các bộ mã hóa 512 token mất khoảng 5 %, BamiBERT mất 0,10 % (Bảng 3.5). Cắt đoạn (mục 2.1.4) không mất token nào. Bảng 4.6 so hai cách trên các mô hình đơn nhiệm.
+
+Câu giải thích "chia tin dài thành nhiều đoạn" được thay bằng tham chiếu mục 2.1.4, nơi cắt đoạn đã được định nghĩa.
+
+### G — bố cục, không đổi chữ (tùy chọn nếu E chưa đủ)
+
+Sau Bảng 4.4 và Bảng 4.5 có một dòng trống, mỗi dòng cao bằng một dòng chữ. Đặt cỡ chữ của hai dòng trống này còn 6 pt thì tiết kiệm khoảng 1 dòng. Đổi lại, khoảng cách sau hai bảng này sẽ hẹp hơn sau các bảng khác.
+
+## Trang in 42 (trống 14 %, mục 4.7.3–4.7.4)
+
+Sau đoạn mở đầu 4.7.4 còn trống khoảng 4 dòng, nhưng đoạn "Tin thứ nhất…" (5 dòng) bị đẩy trọn sang trang 43. Rút một đoạn trên trang 42 đi một dòng thì đoạn này có thêm chỗ để tách, phần đầu ở lại trang 42. Đoạn "Luôn đoán lớp lớn nhất…" dài 3 dòng, rút xuống 2 thì phải bỏ số, nên không đề xuất.
+
+### F — đoạn mở đầu 4.7.4 (3 dòng → 2)
+
+Cũ:
+> Mục này lấy ba tin của dev để xem mô hình chốt làm việc trên từng tin. Ba tin ứng với ba tình huống: đoán đúng cả ngành và lương, đoán sai ngành, và đoán sai lương nhiều.
+
+Mới:
+> Mục này xem mô hình chốt làm việc trên ba tin của dev, ứng với ba tình huống: đoán đúng cả ngành và lương, đoán sai ngành, và đoán sai lương nhiều.
