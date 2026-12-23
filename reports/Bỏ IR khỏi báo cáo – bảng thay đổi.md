@@ -2,7 +2,7 @@
 
 ## 1. Bản sao đã chỉnh sửa
 
-- Bản sao: [Báo Cáo Khoá Luận Tốt Nghiệp – bản sửa bỏ IR (2026-12-21)](https://docs.google.com/document/d/1zS4u85OlAnNJp6h6Ie5XgzqjnmLCt1dorU7pkjgztM0/edit),
+- Bản sao: [Báo Cáo Khoá Luận Tốt Nghiệp – bản sửa bỏ IR (2026-12-21)](https://docs.google.com/document/d/1zS4u85OlAnNJp6h6Ie5XgzqjnmLCt1dorU7pkjgztM0/edit), — đã chuyển vào thùng rác Drive ngày 2026-12-23; mọi thay đổi đã nằm trong Doc gốc.
   cùng thư mục Drive với Doc gốc.
 - Doc gốc `18Dee72OQjqRkTHYu-vMBZmSZ1FKdpAOzrM3lQlo3pTw` **không bị sửa**. Bản sao được tạo từ bản gốc
   sửa lần cuối lúc 2026-12-21 10:08 (giờ VN).
